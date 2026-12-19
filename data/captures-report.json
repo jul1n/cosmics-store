@@ -1,0 +1,349 @@
+{
+  "capturedAt": "2026-12-19",
+  "apps": {
+    "slideslim": {
+      "url": "https://jul1n.github.io/SlideSlim/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 5,
+        "transferredKb": 130.0,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 69.4
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 5,
+        "transferredKb": 130.0,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 80.4
+      }
+    },
+    "monphy": {
+      "url": "https://houss.in/Fit",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 39,
+        "transferredKb": 1022.8,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 68.0
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 35,
+        "transferredKb": 1010.6,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 81.0
+      }
+    },
+    "geodam": {
+      "url": "https://jul1n.github.io/GeoDam/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 21,
+        "transferredKb": 4248.3,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 84.7
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 21,
+        "transferredKb": 4248.3,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 94.4
+      }
+    },
+    "audiolivreur": {
+      "url": "https://jul1n.github.io/AudioLivreur/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 8,
+        "transferredKb": 240.0,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 109.8
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 8,
+        "transferredKb": 240.0,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 113.1
+      }
+    },
+    "bloqueur": {
+      "url": "https://jul1n.github.io/bloqueur/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 6,
+        "transferredKb": 180.7,
+        "thirdPartyHosts": [
+          "api.github.com",
+          "raw.githubusercontent.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 83.1
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 6,
+        "transferredKb": 180.7,
+        "thirdPartyHosts": [
+          "api.github.com",
+          "raw.githubusercontent.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 81.7
+      }
+    },
+    "7familles": {
+      "url": "https://jul1n.github.io/7familles/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 60,
+        "transferredKb": 3423.7,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 141.6
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 35,
+        "transferredKb": 1889.5,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 133.2
+      }
+    },
+    "habita-scope": {
+      "url": "https://habita.cosmics.fr",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 8,
+        "transferredKb": 15379.6,
+        "thirdPartyHosts": [
+          "cdn.jsdelivr.net",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 54.9
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 8,
+        "transferredKb": 15379.6,
+        "thirdPartyHosts": [
+          "cdn.jsdelivr.net",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 68.9
+      }
+    },
+    "rebond-veille": {
+      "url": "https://jul1n.github.io/rebond-veille/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 29,
+        "transferredKb": 477.9,
+        "thirdPartyHosts": [
+          "bodacc-datadila.opendatasoft.com",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com",
+          "pouralex.houss.in",
+          "raw.githubusercontent.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 136.2
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 29,
+        "transferredKb": 477.9,
+        "thirdPartyHosts": [
+          "bodacc-datadila.opendatasoft.com",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com",
+          "pouralex.houss.in",
+          "raw.githubusercontent.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 117.4
+      }
+    },
+    "compil": {
+      "url": "https://jul1n.github.io/compil/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 28,
+        "transferredKb": 1860.9,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 84.4
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 22,
+        "transferredKb": 1530.5,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 85.2
+      }
+    },
+    "energenie6p": {
+      "url": "https://jul1n.github.io/energenie6p/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 4,
+        "transferredKb": 1473.5,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 23.0
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 4,
+        "transferredKb": 1473.5,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 31.3
+      }
+    },
+    "concours-photo-cfbr": {
+      "url": "https://houss.in/Cfbr/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 19,
+        "transferredKb": 4918.8,
+        "thirdPartyHosts": [
+          "cdn.tailwindcss.com",
+          "cdnjs.cloudflare.com",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 114.1
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 19,
+        "transferredKb": 4691.8,
+        "thirdPartyHosts": [
+          "cdn.tailwindcss.com",
+          "cdnjs.cloudflare.com",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 73.1
+      }
+    },
+    "bailance-maquette": {
+      "url": "https://jul1n.github.io/baillance/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 7,
+        "transferredKb": 1221.2,
+        "thirdPartyHosts": [
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 76.4
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 7,
+        "transferredKb": 1221.2,
+        "thirdPartyHosts": [
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 45.2
+      }
+    },
+    "oracle-demo": {
+      "url": "https://jul1n.github.io/oracle-demo/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 5,
+        "transferredKb": 512.5,
+        "thirdPartyHosts": [
+          "cdn.tailwindcss.com",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 154.0
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 5,
+        "transferredKb": 512.5,
+        "thirdPartyHosts": [
+          "cdn.tailwindcss.com",
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 105.1
+      }
+    },
+    "bibi-epub": {
+      "url": "https://jul1n.github.io/bibi-lecteur/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 9,
+        "transferredKb": 592.4,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 27.4
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 9,
+        "transferredKb": 592.4,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 32.0
+      }
+    }
+  }
+}

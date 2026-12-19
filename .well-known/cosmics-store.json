@@ -1,0 +1,7 @@
+{
+  "protocolVersion": "cosmics-store/1.0",
+  "catalogUrl": "./data/store.json",
+  "harnessUrl": "./data/harness.json",
+  "llmsTxtUrl": "./llms.txt",
+  "schemaUrl": "./data/store.schema.json"
+}

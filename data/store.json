@@ -1,0 +1,1455 @@
+{
+  "$schema": "./store.schema.json",
+  "protocolVersion": "cosmics-store/1.0",
+  "store": {
+    "id": "cosmics-jul1n",
+    "name": "Cosmics Store",
+    "tagline": "Des webapps open-source légères, prêtes à utiliser, à personnaliser et à auto-héberger.",
+    "owner": {
+      "name": "Julien",
+      "github": "https://github.com/jul1n",
+      "contact": "information@cosmics.fr",
+      "site": "https://cosmics.fr"
+    },
+    "templateRepo": "https://github.com/jul1n/cosmics-store",
+    "harnessUrl": "./data/harness.json",
+    "llmsTxtUrl": "./llms.txt",
+    "updatedAt": "2026-12-19",
+    "theme": {
+      "accent": "#247958",
+      "surface": "#f5f4ee"
+    }
+  },
+  "federation": {
+    "discoverable": true,
+    "wellKnownPath": "/.well-known/cosmics-store.json",
+    "peers": [
+      {
+        "id": "atelier-commun-demo",
+        "name": "Atelier Commun (Démo Pair)",
+        "catalogUrl": "./data/peer-demo-store.json",
+        "owner": "Collectif Exemple",
+        "focus": "Exemples de forks communautaires (SlideSlim Enseignants, Bloqueur Famille)",
+        "trust": "community"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "Tout découvrir",
+      "icon": "✦"
+    },
+    {
+      "id": "outils",
+      "label": "Outils & Productivité",
+      "icon": "⚙"
+    },
+    {
+      "id": "jeux",
+      "label": "Jeux & Pédagogie",
+      "icon": "◈"
+    },
+    {
+      "id": "audio",
+      "label": "Livres & Audio",
+      "icon": "♪"
+    },
+    {
+      "id": "territoire",
+      "label": "Habitat & Territoire",
+      "icon": "⌖"
+    },
+    {
+      "id": "sante",
+      "label": "Santé & Nutrition",
+      "icon": "♥"
+    }
+  ],
+  "apps": [
+    {
+      "id": "slideslim",
+      "name": "SlideSlim",
+      "tagline": "Compressez les images de vos PowerPoint à leur taille utile, 100 % dans le navigateur.",
+      "description": "Allégez vos présentations PPTX sans jamais envoyer vos fichiers sur un serveur. SlideSlim analyse chaque image selon sa taille réelle affichée sur la diapositive et la recompressse localement en quelques secondes.",
+      "category": "outils",
+      "featured": true,
+      "featuredRank": 1,
+      "accent": "#247958",
+      "iconBg": "#e4f2d9",
+      "iconGlyph": "SL",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/SlideSlim/",
+      "presentationUrl": "https://jul1n.github.io/SlideSlim/presentation.html",
+      "repoUrl": "https://github.com/jul1n/SlideSlim",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript",
+        "C#",
+        "PPTX / ZIP client-side"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Glisser-déposer direct de fichiers .pptx lourds",
+            "Tableau comparatif avant/après par diapositive",
+            "Export instantané sans quitter le bureau"
+          ],
+          "previewNotes": "Interface large avec zone de dépôt, jauge de gain de poids et aperçu des réglages de qualité."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Sélection depuis Fichiers / Drive mobile",
+            "Interface verticale épurée et boutons tactiles",
+            "Traitement local même en mobilité hors-ligne"
+          ],
+          "previewNotes": "Parcours simplifié en 3 étapes : choisir le PPTX, régler la compression, télécharger."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Site 100 % statique, déployable par simple fork."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Copie FTP simple sur tout hébergement mutualisé."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Servi directement par Nginx/Caddy sans backend."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fonctionne en local et hors-ligne après chargement."
+        }
+      },
+      "harness": {
+        "profile": "static-zero-backend",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 140,
+        "dependencies": "Minimales (compression ZIP client)",
+        "speed": "Instantané (< 1s)",
+        "privacy": "Zéro envoi serveur · Sans compte · Sans tracker",
+        "security": [
+          "Traitement 100 % local",
+          "Aucune clé API requise",
+          "Pas de cookies tiers"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 130.0,
+          "pcRequests": 5,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter de nouveaux formats (ODP, Keynote)",
+          "Améliorer les profils de compression",
+          "Traduire l'interface"
+        ],
+        "customizeTip": "Modifiez les presets de résolution (DPI écran / impression) dans la configuration front."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/slideslim-pc.jpg",
+        "mobile": "../assets/screenshots/slideslim-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "monphy",
+      "name": "MonPhy (Fit)",
+      "tagline": "Planificateur nutritionnel sans compte : vitamines, minéraux et liste de courses chiffrée.",
+      "description": "Ajustez automatiquement les quantités de vos repas pour atteindre vos cibles en macronutriments, vitamines et minéraux. Préparez une semaine optimisée, générez une liste de courses avec les prix et personnalisez « Mes produits ». Toutes vos données restent dans votre navigateur.",
+      "category": "sante",
+      "featured": true,
+      "featuredRank": 2,
+      "accent": "#1e6b52",
+      "iconBg": "#d9efe4",
+      "iconGlyph": "MP",
+      "appType": "webapp",
+      "liveUrl": "https://houss.in/Fit",
+      "presentationUrl": "https://houss.in/Fit",
+      "repoUrl": "https://github.com/jul1n/monphy-web",
+      "license": "Export web ouvert (sources privées)",
+      "openSource": false,
+      "forkable": false,
+      "stack": [
+        "TypeScript",
+        "LocalStorage",
+        "Optimisation nutritionnelle"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Vue hebdomadaire complète et tableaux nutritionnels détaillés",
+            "Édition rapide du catalogue « Mes produits » et des prix",
+            "Jauges de vitamines et minéraux en temps réel"
+          ],
+          "previewNotes": "Tableau de bord multi-colonnes : planning de la semaine, bilans micro-nutriments et budget."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Liste de courses cochable en magasin avec budget estimé",
+            "Consultation rapide des repas du jour",
+            "Données locales persistantes sans connexion"
+          ],
+          "previewNotes": "Mode courses et vue journalière conçus pour l'utilisation à une main."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "export",
+          "note": "Export statique compatible GitHub Pages (monphy-web)."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déployable sur mutualisé en fichiers statiques."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Hébergement applicatif ou statique classique."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Données stockées dans le navigateur (export/import JSON)."
+        }
+      },
+      "harness": {
+        "profile": "local-first-app",
+        "footprint": "Faible",
+        "estimatedSizeKb": 320,
+        "dependencies": "Modérées (build TypeScript statique)",
+        "speed": "Rapide (~1.2s)",
+        "privacy": "Sans compte · Stockage local uniquement",
+        "security": [
+          "Aucune télémétrie",
+          "Export/import local des données",
+          "Pas de base de données externe"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 1022.8,
+          "pcRequests": 39,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Suggérer de nouveaux aliments et prix moyens",
+          "Signaler un besoin nutritionnel spécifique"
+        ],
+        "customizeTip": "Importez votre propre fichier JSON « Mes produits » directement dans l'application."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/monphy-pc.jpg",
+        "mobile": "../assets/screenshots/monphy-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "geodam",
+      "name": "GéoDam",
+      "tagline": "Une photo, des indices et une carte pour retrouver les grands barrages du monde.",
+      "description": "Jeu géographique pédagogique autour des barrages hydroélectriques et hydrauliques. Observez le paysage, débloquez des indices techniques et placez votre épingle sur la carte interactive Leaflet. Les scores sont conservés localement.",
+      "category": "jeux",
+      "featured": true,
+      "featuredRank": 3,
+      "accent": "#2563eb",
+      "iconBg": "#dcebff",
+      "iconGlyph": "GD",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/GeoDam/",
+      "presentationUrl": "https://jul1n.github.io/GeoDam/presentation.html",
+      "repoUrl": "https://github.com/jul1n/GeoDam",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript Vanilla",
+        "Leaflet",
+        "OpenStreetMap"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Affichage split-screen photo haute résolution + carte Leaflet",
+            "Raccourcis souris pour zoomer et valider rapidement",
+            "Idéal en classe ou en projection collective"
+          ],
+          "previewNotes": "Grande photo panoramique à gauche, carte interactive et panneau d'indices à droite."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Pinch-to-zoom fluide sur la carte tactile",
+            "Bascule instantanée photo / carte en plein écran",
+            "Parties rapides de 2 minutes dans les transports"
+          ],
+          "previewNotes": "Carte tactile en bas, photo et indices accessibles au pouce."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déployé en natif sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "HTML/CSS/JS pur, aucun serveur requis."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichiers statiques simples."
+        },
+        "local": {
+          "compatible": true,
+          "level": "partiel",
+          "note": "Nécessite accès réseau pour les tuiles cartographiques."
+        }
+      },
+      "harness": {
+        "profile": "vanilla-light",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 95,
+        "dependencies": "1 dépendance (Leaflet)",
+        "speed": "Très rapide (< 0.8s)",
+        "privacy": "Scores stockés en localStorage · Sans compte",
+        "security": [
+          "Zero backend",
+          "Tuiles cartographiques publiques",
+          "Code lisible sans build complexe"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 4248.3,
+          "pcRequests": 21,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter de nouveaux barrages (photos libres + coordonnées)",
+          "Créer des packs thématiques (ponts, phares, montagnes)"
+        ],
+        "customizeTip": "Forkez le dépôt et remplacez le jeu de données JSON pour créer votre propre jeu géo en 10 minutes."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/geodam-pc.jpg",
+        "mobile": "../assets/screenshots/geodam-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "audiolivreur",
+      "name": "AudioLivreur",
+      "tagline": "Donnez une voix à vos livres EPUB avec les voix de votre navigateur ou en version bureau.",
+      "description": "Transformez vos lectures numériques en livres audio. La version web utilise la synthèse vocale native de votre navigateur sans envoyer vos livres, tandis que la version bureau permet une conversion avancée chapitre par chapitre.",
+      "category": "audio",
+      "featured": true,
+      "featuredRank": 4,
+      "accent": "#c2571a",
+      "iconBg": "#fde6d8",
+      "iconGlyph": "AL",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/AudioLivreur/",
+      "presentationUrl": "https://jul1n.github.io/AudioLivreur/presentation.html",
+      "repoUrl": "https://github.com/jul1n/AudioLivreur",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript",
+        "Web Speech API",
+        "EPUB parser"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Accès aux voix système haute qualité (Windows/macOS/Edge)",
+            "Navigation par chapitres et vitesse de lecture fine",
+            "Passerelle vers la version bureau pour l'export M4B"
+          ],
+          "previewNotes": "Lecteur complet avec sommaire latéral, texte suivi et contrôleur de voix."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Écoute immédiate d'un EPUB stocké sur le téléphone",
+            "Commandes audio larges adaptées à la mobilité",
+            "Sans abonnement ni upload de fichiers"
+          ],
+          "previewNotes": "Interface lecteur audio centrée avec réglages de vitesse et sélection de chapitre."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Version web 100 % statique sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Aucun backend nécessaire pour la version navigateur."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Hébergement statique classique."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Version web locale + version bureau disponible."
+        }
+      },
+      "harness": {
+        "profile": "vanilla-light",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 110,
+        "dependencies": "Minimales (lecture EPUB client)",
+        "speed": "Instantané (< 1s)",
+        "privacy": "Vos livres restent sur votre appareil",
+        "security": [
+          "API Web Speech native",
+          "Aucune clé API requise",
+          "Zéro tracking"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 240.0,
+          "pcRequests": 8,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Améliorer le nettoyage typographique avant lecture",
+          "Ajouter des raccourcis clavier / média"
+        ],
+        "customizeTip": "Adaptez les règles de pause et de prononciation pour vos propres corpus techniques."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/audiolivreur-pc.jpg",
+        "mobile": "../assets/screenshots/audiolivreur-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "bloqueur",
+      "name": "Bloqueur",
+      "tagline": "Listes de blocage publicitaire et anti-pisteurs agrégées chaque nuit pour Pi-hole, AdGuard et uBlock.",
+      "description": "Choisissez facilement les listes de blocage adaptées à votre profil et copiez les URL prêtes à l'emploi pour Pi-hole, AdGuard Home ou uBlock Origin. Un pipeline Python agrège et dédoublonne automatiquement une centaine de sources chaque nuit.",
+      "category": "outils",
+      "featured": true,
+      "featuredRank": 5,
+      "accent": "#7c3aed",
+      "iconBg": "#efe3ff",
+      "iconGlyph": "BL",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/bloqueur/",
+      "presentationUrl": "https://jul1n.github.io/bloqueur/presentation.html",
+      "repoUrl": "https://github.com/jul1n/bloqueur",
+      "license": "MIT",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "Python",
+        "GitHub Actions",
+        "HTML/CSS/JS statique"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Comparateur de listes et copie en un clic vers Pi-hole / AdGuard",
+            "Guide pas-à-pas illustré pour uBlock Origin",
+            "Transparence totale sur les sources agrégées"
+          ],
+          "previewNotes": "Sélecteur de profils de protection, compteurs de domaines bloqués et guides de configuration."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Accès rapide aux URL de listes pour DNS privé mobile",
+            "Navigation claire par cartes d'outils",
+            "Poids plume, chargement instantané en 4G"
+          ],
+          "previewNotes": "Cartes empilées avec bouton « Copier l'URL » accessible au pouce."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Site + mise à jour nocturne gratuite via GitHub Actions."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Les fichiers statiques générés peuvent être servis partout."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Cron Python + serveur statique."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Exécution locale du script Python d'agrégation."
+        }
+      },
+      "harness": {
+        "profile": "static-ci-pipeline",
+        "footprint": "Ultra-faible",
+        "estimatedSizeKb": 38,
+        "dependencies": "0 dépendance front · Python stdlib en CI",
+        "speed": "Instantané (< 0.5s)",
+        "privacy": "Zéro script tiers · Licence MIT",
+        "security": [
+          "Pipeline transparent GitHub Actions",
+          "Audit direct des listes sources",
+          "Licence MIT"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 180.7,
+          "pcRequests": 6,
+          "thirdPartyHostCount": 2,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Proposer des sources de blocage fiables",
+          "Signaler un faux positif dans la liste blanche"
+        ],
+        "customizeTip": "Forkez le dépôt, éditez la liste des sources et activez GitHub Actions pour maintenir votre propre liste."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/bloqueur-pc.jpg",
+        "mobile": "../assets/screenshots/bloqueur-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "7familles",
+      "name": "7 Familles des Barrages",
+      "tagline": "42 cartes illustrées, récits audio, quiz et version imprimable pour apprendre en jouant.",
+      "description": "Un jeu pédagogique complet destiné aux curieux petits et grands : découvrez les différents types de barrages, leurs usages et leur fonctionnement grâce à 42 cartes illustrées, des narrations audio et un mode quiz.",
+      "category": "jeux",
+      "featured": false,
+      "accent": "#3f7d20",
+      "iconBg": "#e5f5cf",
+      "iconGlyph": "7F",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/7familles/",
+      "presentationUrl": "https://jul1n.github.io/7familles/presentation.html",
+      "repoUrl": "https://github.com/jul1n/7familles",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "TypeScript",
+        "Next.js (export statique)",
+        "Audio"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Exploration fluide des 7 familles et 42 fiches",
+            "Génération et impression directe du jeu de cartes",
+            "Mode quiz idéal sur grand écran"
+          ],
+          "previewNotes": "Grille de cartes illustrées, lecteur audio intégré et export PDF/impression."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Cartes feuilletables au doigt",
+            "Écoute des récits audio façon audioguide",
+            "Quiz rapide sur smartphone ou tablette"
+          ],
+          "previewNotes": "Vue carte plein écran avec bouton audio et navigation par famille."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Export statique Next.js sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Compatible après export statique."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Servi en statique ou via Node."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Build statique consultable localement."
+        }
+      },
+      "harness": {
+        "profile": "static-framework-export",
+        "footprint": "Modérée",
+        "estimatedSizeKb": 480,
+        "dependencies": "Next.js (compilé en statique)",
+        "speed": "Rapide (~1.3s)",
+        "privacy": "Sans compte · Aucune donnée personnelle",
+        "security": [
+          "Export 100 % statique",
+          "Pas de backend exposé"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 3423.7,
+          "pcRequests": 60,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Enrichir les fiches pédagogiques",
+          "Créer un autre jeu des 7 familles thématique"
+        ],
+        "customizeTip": "Réutilisez le moteur de cartes pour n'importe quel sujet éducatif (planètes, arbres, métiers...)."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/7familles-pc.jpg",
+        "mobile": "../assets/screenshots/7familles-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "habita-scope",
+      "name": "Habita Scope",
+      "tagline": "Observatoire cartographique du logement en Île-de-France et simulateur d'éligibilité.",
+      "description": "Visualisez la tension immobilière, les données communales et réalisez une simulation théorique d'éligibilité au logement social sur une carte interactive claire.",
+      "category": "territoire",
+      "featured": false,
+      "accent": "#0f766e",
+      "iconBg": "#d6f3ef",
+      "iconGlyph": "HS",
+      "appType": "webapp",
+      "liveUrl": "https://habita.cosmics.fr",
+      "presentationUrl": "https://habita.cosmics.fr",
+      "repoUrl": "https://github.com/jul1n/habita-scope",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript",
+        "Cartographie",
+        "Données ouvertes"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Carte analytique détaillée avec filtres communaux",
+            "Comparaison multi-communes et simulateur latéral",
+            "Lecture confortable des indicateurs de tension"
+          ],
+          "previewNotes": "Carte choroplèthe plein écran avec panneau de simulation et fiches communales."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Recherche rapide d'une commune en mobilité",
+            "Simulateur théorique accessible sur smartphone",
+            "Navigation tactile sur la carte"
+          ],
+          "previewNotes": "Recherche par commune et fiches résumées en tiroir inférieur."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déployable sur GitHub Pages ou sous-domaine personnalisé."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Compatible mutualisé (fichiers statiques)."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Actuellement servi sur habita.cosmics.fr."
+        },
+        "local": {
+          "compatible": true,
+          "level": "partiel",
+          "note": "Nécessite accès aux tuiles de carte."
+        }
+      },
+      "harness": {
+        "profile": "static-data-viz",
+        "footprint": "Faible",
+        "estimatedSizeKb": 210,
+        "dependencies": "Légères (cartographie client)",
+        "speed": "Rapide (~1.1s)",
+        "privacy": "Simulation 100 % locale dans le navigateur",
+        "security": [
+          "Aucune donnée de revenus envoyée",
+          "Données publiques ouvertes"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 15379.6,
+          "pcRequests": 8,
+          "thirdPartyHostCount": 3,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Étendre les données à d'autres régions françaises",
+          "Mettre à jour les plafonds annuels"
+        ],
+        "customizeTip": "Remplacez le jeu de données communal pour créer l'observatoire de votre propre département."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/habita-scope-pc.jpg",
+        "mobile": "../assets/screenshots/habita-scope-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "rebond-veille",
+      "name": "Rebond · Veille BODACC",
+      "tagline": "Consultez les annonces commerciales et procédures collectives en direct via API publiques.",
+      "description": "Outil de veille économique léger permettant de rechercher des entreprises, filtrer les procédures collectives et consulter le détail des publications BODACC sans intermédiaire.",
+      "category": "outils",
+      "featured": false,
+      "accent": "#1d4ed8",
+      "iconBg": "#dbeafe",
+      "iconGlyph": "RB",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/rebond-veille/",
+      "presentationUrl": "https://jul1n.github.io/rebond-veille/",
+      "repoUrl": "https://github.com/jul1n/rebond-veille",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "Site statique",
+        "API publiques BODACC",
+        "GitHub Pages"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Tableau dense avec filtres combinés (département, type, date)",
+            "Ouverture rapide des fiches d'annonces détaillées",
+            "Veille fluide sans création de compte"
+          ],
+          "previewNotes": "Barre de filtres avancés et liste tabulaire des annonces BODACC."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "a-ameliorer",
+          "highlights": [
+            "Consultation rapide d'une entreprise par nom ou SIREN",
+            "Note transparence : débordement horizontal encore présent sur petits écrans (contribution bienvenue !)"
+          ],
+          "previewNotes": "Fonctionnel pour la recherche, idéal pour une PR responsive mobile."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Hébergé sur GitHub Pages, appels directs API publiques."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichiers statiques purs."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Aucun backend requis."
+        },
+        "local": {
+          "compatible": true,
+          "level": "partiel",
+          "note": "Requiert internet pour interroger l'API BODACC."
+        }
+      },
+      "harness": {
+        "profile": "static-api-client",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 85,
+        "dependencies": "Minimales",
+        "speed": "Rapide (~0.9s)",
+        "privacy": "Sans compte · Requêtes directes API publiques",
+        "security": [
+          "Zero secret côté client",
+          "Données open-data gouvernementales"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 477.9,
+          "pcRequests": 29,
+          "thirdPartyHostCount": 5,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Corriger le débordement horizontal sur mobile (good first issue)",
+          "Ajouter l'export CSV"
+        ],
+        "customizeTip": "Pré-configurez vos départements ou codes NAF favoris dans un fork personnel."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/rebond-veille-pc.jpg",
+        "mobile": "../assets/screenshots/rebond-veille-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "compil",
+      "name": "Compil",
+      "tagline": "Comparez instantanément les remises enseignes entre The Corner, Fortuneo, MAAF et Avantages IEG.",
+      "description": "Un comparateur personnel ultra-rapide pour vérifier avant un achat quelle plateforme d'avantages propose le meilleur taux de remise ou bon d'achat.",
+      "category": "outils",
+      "featured": false,
+      "accent": "#9333ea",
+      "iconBg": "#f3e8ff",
+      "iconGlyph": "CP",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/compil/",
+      "presentationUrl": "https://jul1n.github.io/compil/",
+      "repoUrl": "https://github.com/jul1n/compil",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript Vanilla",
+        "Site statique"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Recherche instantanée au clavier",
+            "Tableau comparatif multi-programmes côte à côte"
+          ],
+          "previewNotes": "Champ de recherche central et grille comparative instantanée."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Pensé pour vérifier un taux de remise en caisse en 3 secondes",
+            "Ultra-léger, s'ouvre instantanément même avec peu de réseau"
+          ],
+          "previewNotes": "Recherche plein haut et cartes d'enseignes lisibles d'un coup d'œil."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Statique natif sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Simple dossier HTML/JS."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Statique pur."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Ouvrable hors-ligne."
+        }
+      },
+      "harness": {
+        "profile": "vanilla-zero-deps",
+        "footprint": "Ultra-faible",
+        "estimatedSizeKb": 42,
+        "dependencies": "0 dépendance",
+        "speed": "Instantané (< 0.4s)",
+        "privacy": "Aucune donnée transmise · Sans compte",
+        "security": [
+          "Zero dépendance tierce",
+          "Audit immédiat du code"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 1860.9,
+          "pcRequests": 28,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter d'autres programmes CE / banques",
+          "Mettre à jour les taux"
+        ],
+        "customizeTip": "Forkez et gardez uniquement les 2 ou 3 programmes auxquels vous avez accès."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/compil-pc.jpg",
+        "mobile": "../assets/screenshots/compil-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "energenie6p",
+      "name": "EnerGénie6P",
+      "tagline": "Cartes de révision et répétition espacée (SM-2) avec mode invité immédiat.",
+      "description": "Application pédagogique de mémorisation active basée sur l'algorithme de répétition espacée. Commencez immédiatement en mode invité sans créer de compte.",
+      "category": "jeux",
+      "featured": false,
+      "accent": "#15803d",
+      "iconBg": "#dcfce7",
+      "iconGlyph": "E6",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/energenie6p/",
+      "presentationUrl": "https://jul1n.github.io/energenie6p/",
+      "repoUrl": "https://github.com/jul1n/energenie6p",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "TypeScript",
+        "Répétition espacée SM-2",
+        "Supabase optionnel"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Raccourcis clavier pour enchaîner les cartes",
+            "Vue de progression et gestion des paquets"
+          ],
+          "previewNotes": "Carte centrale avec raccourcis d'évaluation et statistiques."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Sessions de révision quotidiennes de 5 minutes",
+            "Mode invité sans friction au premier lancement"
+          ],
+          "previewNotes": "Flashcards tactiles plein écran avec boutons d'auto-évaluation."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déployé sur GitHub Pages ; synchronisation cloud optionnelle via Supabase."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Build statique hébergeable sur mutualisé."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Hébergement statique ou avec backend propre."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Mode invité local fonctionnel."
+        }
+      },
+      "harness": {
+        "profile": "static-plus-optional-baas",
+        "footprint": "Modérée",
+        "estimatedSizeKb": 520,
+        "dependencies": "TypeScript + SDK optionnel",
+        "speed": "Bon (~1.5s)",
+        "privacy": "Mode invité local · Zéro clé secrète dans le dépôt",
+        "security": [
+          "Clés publiques injectées par CI",
+          "Tests unitaires SM-2 inclus"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 1473.5,
+          "pcRequests": 4,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Réduire la taille du bundle initial",
+          "Partager de nouveaux paquets de cartes libres"
+        ],
+        "customizeTip": "Chargez vos propres paquets thématiques pour un cours, un concours ou une formation."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/energenie6p-pc.jpg",
+        "mobile": "../assets/screenshots/energenie6p-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "concours-photo-cfbr",
+      "name": "Concours Photo CFBR",
+      "tagline": "Plateforme légère de dépôt et galerie pour concours photo, en PHP et SQLite.",
+      "description": "Application web complète et sobre pour organiser un concours photo : formulaire de candidature, dépôt sécurisé, traitement automatique des images et galerie de consultation.",
+      "category": "outils",
+      "featured": false,
+      "accent": "#b45309",
+      "iconBg": "#fef3c7",
+      "iconGlyph": "CF",
+      "appType": "webapp",
+      "liveUrl": "https://houss.in/Cfbr/",
+      "presentationUrl": "https://houss.in/Cfbr/",
+      "repoUrl": "https://github.com/jul1n/concours-photo-cfbr",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "PHP",
+        "SQLite",
+        "HTML/CSS"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Upload confortable de photos haute définition",
+            "Galerie grand format pour le jury et le public"
+          ],
+          "previewNotes": "Galerie en grille et formulaire structuré de dépôt."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Envoi direct depuis la photothèque du téléphone",
+            "Consultation légère de la galerie"
+          ],
+          "previewNotes": "Formulaire vertical compatible mobile."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": false,
+          "level": "incompatible",
+          "note": "Requiert PHP et écriture SQLite côté serveur."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Idéal sur n'importe quel hébergement mutualisé PHP (sans MySQL)."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déploiement trivial avec PHP-FPM ou Apache."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Lançable via `php -S localhost:8080`."
+        }
+      },
+      "harness": {
+        "profile": "php-sqlite-frugal",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 65,
+        "dependencies": "PHP + SQLite natifs (zéro framework lourd)",
+        "speed": "Très rapide (< 0.6s)",
+        "privacy": "Auto-hébergé · Aucun cloud tiers",
+        "security": [
+          "Base SQLite fichier unique",
+          "Zéro dépendance npm/composer lourde"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 4918.8,
+          "pcRequests": 19,
+          "thirdPartyHostCount": 4,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Harmoniser dates et formats acceptés dans la config",
+          "Ajouter un module de vote jury"
+        ],
+        "customizeTip": "Un excellent modèle open-source pour tout concours photo associatif sur un petit hébergement mutualisé."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/concours-photo-cfbr-pc.jpg",
+        "mobile": "../assets/screenshots/concours-photo-cfbr-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "bailance-maquette",
+      "name": "Bailance · Maquette 3D",
+      "tagline": "Maquette éditoriale interactive en 3D sur le logement et la transformation immobilière.",
+      "description": "Explorez des scénarios d'urbanisme et de transformation immobilière dans une scène 3D interactive construite avec React et Three.js.",
+      "category": "territoire",
+      "featured": false,
+      "accent": "#0284c7",
+      "iconBg": "#e0f2fe",
+      "iconGlyph": "3D",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/baillance/",
+      "presentationUrl": "https://jul1n.github.io/baillance/",
+      "repoUrl": "https://github.com/jul1n/baillance",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "React",
+        "Three.js",
+        "WebGL"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Navigation 3D fluide à la souris",
+            "Mise en page éditoriale et scène WebGL synchronisées"
+          ],
+          "previewNotes": "Scène 3D interactive plein cadre avec narration éditoriale."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Rotation tactile de la maquette 3D",
+            "Chargement WebGL adapté aux navigateurs récents"
+          ],
+          "previewNotes": "Scène 3D centrée et panneaux narratifs repliables."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Build statique déployé sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Statique pur."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Statique pur."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Serveur local statique."
+        }
+      },
+      "harness": {
+        "profile": "webgl-static",
+        "footprint": "Élevée (3D)",
+        "estimatedSizeKb": 680,
+        "dependencies": "React + Three.js",
+        "speed": "Bon (~1.8s)",
+        "privacy": "100 % client-side · Sans tracking",
+        "security": [
+          "Aucun backend",
+          "Actifs 3D statiques"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 1221.2,
+          "pcRequests": 7,
+          "thirdPartyHostCount": 2,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Optimiser les géométries pour mobile",
+          "Ajouter des presets de caméra"
+        ],
+        "customizeTip": "Réutilisez la structure scrollytelling 3D pour présenter un projet d'aménagement."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/bailance-maquette-pc.jpg",
+        "mobile": "../assets/screenshots/bailance-maquette-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "oracle-demo",
+      "name": "L’Oracle",
+      "tagline": "Prototype de marchés prédictifs pour explorer l'intelligence collective en atelier.",
+      "description": "Exprimez une conviction sans biais d'ancrage, découvrez le consensus agrégé et animez des ateliers d'interprétation des signaux. Version démonstration avec données simulées.",
+      "category": "outils",
+      "featured": false,
+      "accent": "#6d28d9",
+      "iconBg": "#ede9fe",
+      "iconGlyph": "OR",
+      "appType": "demo",
+      "liveUrl": "https://jul1n.github.io/oracle-demo/",
+      "presentationUrl": "https://jul1n.github.io/oracle-demo/",
+      "repoUrl": "https://github.com/jul1n/oracle-demo",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript Vanilla"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Support idéal pour animer un atelier collectif",
+            "Consensus masqué avant contribution"
+          ],
+          "previewNotes": "Tableau de questions prédictives et graphiques de consensus."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Vote rapide des participants depuis leur téléphone",
+            "Zéro installation requise"
+          ],
+          "previewNotes": "Curseurs de probabilité adaptés au tactile."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Prototype statique autonome sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichier HTML/JS autonome."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Statique pur."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fonctionne hors-ligne (données simulées)."
+        }
+      },
+      "harness": {
+        "profile": "vanilla-zero-deps",
+        "footprint": "Ultra-faible",
+        "estimatedSizeKb": 55,
+        "dependencies": "0 dépendance",
+        "speed": "Instantané (< 0.4s)",
+        "privacy": "Données simulées localement · Aucune collecte",
+        "security": [
+          "Zéro serveur",
+          "Zéro tracker"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 512.5,
+          "pcRequests": 5,
+          "thirdPartyHostCount": 3,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Connecter un backend collaboratif léger (SQLite / PocketBase)",
+          "Ajouter des scénarios d'atelier"
+        ],
+        "customizeTip": "Personnalisez la liste de questions pour vos propres ateliers de prospective."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/oracle-demo-pc.jpg",
+        "mobile": "../assets/screenshots/oracle-demo-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "bibi-epub",
+      "name": "Bibi · Lecteur EPUB",
+      "tagline": "Fork modernisé et sécurisé de Bibi pour une bibliothèque EPUB personnelle auto-hébergée.",
+      "description": "Lecteur EPUB auto-hébergé avec bibliothèque PHP à miniatures, mode PWA hors-ligne, thèmes clair/sépia/sombre, police accessible auto-hébergée, recherche et annotations exportables.",
+      "category": "audio",
+      "featured": false,
+      "accent": "#0369a1",
+      "iconBg": "#e0f2fe",
+      "iconGlyph": "BB",
+      "appType": "selfhost",
+      "liveUrl": "https://jul1n.github.io/bibi-lecteur/",
+      "presentationUrl": "https://github.com/jul1n/bibi",
+      "repoUrl": "https://github.com/jul1n/bibi",
+      "license": "MIT (fork de satorumurmur/bibi)",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript",
+        "PHP",
+        "PWA"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Lecture double-page et raccourcis clavier",
+            "Recherche plein texte et export d'annotations"
+          ],
+          "previewNotes": "Bibliothèque à couvertures et liseuse sobre à thèmes."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Installable en PWA hors-ligne sur écran d'accueil",
+            "Thèmes sépia/sombre et police accessible"
+          ],
+          "previewNotes": "Liseuse mobile plein écran avec pagination au geste."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "partiel",
+          "note": "Lecteur seul via bibi-lecteur ; bibliothèque complète requiert PHP."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Parfait sur hébergement mutualisé PHP standard."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déploiement simple Nginx/Apache + PHP."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "PWA hors-ligne une fois installé."
+        }
+      },
+      "harness": {
+        "profile": "php-pwa-hardened",
+        "footprint": "Faible",
+        "estimatedSizeKb": 190,
+        "dependencies": "Auto-hébergées (zéro CDN externe)",
+        "speed": "Rapide (~0.9s)",
+        "privacy": "100 % auto-hébergé · Polices locales",
+        "security": [
+          "Fork durci et nettoyé",
+          "Zéro requête externe",
+          "Licence MIT"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 592.4,
+          "pcRequests": 9,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Diagnostiquer le chargement de certains EPUB en mode statique",
+          "Ajouter des thèmes de lecture"
+        ],
+        "customizeTip": "Déposez vos EPUB libres de droits dans votre dossier sur mutualisé et accédez-y partout."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/bibi-epub-pc.jpg",
+        "mobile": "../assets/screenshots/bibi-epub-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      }
+    }
+  ]
+}

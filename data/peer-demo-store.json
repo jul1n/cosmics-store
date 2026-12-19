@@ -1,0 +1,148 @@
+{
+  "$schema": "./store.schema.json",
+  "protocolVersion": "cosmics-store/1.0",
+  "store": {
+    "id": "atelier-commun-demo",
+    "name": "Atelier Commun (Démo Pair)",
+    "tagline": "Exemple de store fédéré communautaire : outils sobres, forks personnalisés et ressources éducatives.",
+    "owner": {
+      "name": "Collectif Exemple",
+      "github": "https://github.com/jul1n",
+      "site": "https://cosmics.fr"
+    },
+    "harnessUrl": "./harness.json",
+    "updatedAt": "2026-12-19"
+  },
+  "federation": {
+    "discoverable": true,
+    "peers": [
+      {
+        "id": "cosmics-jul1n",
+        "name": "Cosmics Store",
+        "catalogUrl": "./store.json",
+        "owner": "Julien",
+        "focus": "Webapps frugales, pédagogie & outils",
+        "trust": "verified"
+      }
+    ]
+  },
+  "categories": [
+    { "id": "all", "label": "Tout découvrir", "icon": "✦" },
+    { "id": "outils", "label": "Outils & Productivité", "icon": "⚙" },
+    { "id": "jeux", "label": "Jeux & Pédagogie", "icon": "◈" }
+  ],
+  "apps": [
+    {
+      "id": "slideslim-fork-classe",
+      "name": "SlideSlim · Édition Enseignants",
+      "tagline": "Exemple de fork personnalisé de SlideSlim avec preset 96 DPI pour l'ENT et l'envoi par mail scolaire.",
+      "description": "Illustration concrète de la fédération Cosmics : un utilisateur forke SlideSlim sur son propre GitHub Pages, pré-règle le profil de compression pour les pièces jointes ENT (< 5 Mo) et le publie dans son propre store fédéré.",
+      "category": "outils",
+      "featured": false,
+      "accent": "#0f766e",
+      "iconBg": "#d5f5ef",
+      "iconGlyph": "SE",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/SlideSlim/",
+      "repoUrl": "https://github.com/jul1n/SlideSlim",
+      "license": "Open Source (Fork)",
+      "openSource": true,
+      "forkable": true,
+      "stack": ["JavaScript", "Fork Cosmics", "GitHub Pages"],
+      "screenshots": {
+        "pc": "../assets/screenshots/slideslim-pc.jpg",
+        "mobile": "../assets/screenshots/slideslim-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      },
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": ["Preset ENT 96 DPI activé par défaut", "Zéro installation sur les postes d'établissement"],
+          "previewNotes": "Interface Bureau identique à SlideSlim avec preset scolaire."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": ["Compression rapide avant partage sur messagerie", "Fonctionne hors-ligne"],
+          "previewNotes": "Parcours mobile simplifié."
+        }
+      },
+      "hosting": {
+        "github_pages": { "compatible": true, "level": "natif", "note": "Fork GitHub Pages en 1 clic." },
+        "shared_hosting": { "compatible": true, "level": "natif", "note": "Statique pur." },
+        "vps": { "compatible": true, "level": "natif", "note": "Statique pur." },
+        "local": { "compatible": true, "level": "natif", "note": "Hors-ligne." }
+      },
+      "harness": {
+        "profile": "static-zero-backend",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 130,
+        "dependencies": "Minimales",
+        "speed": "Instantané (< 1s)",
+        "privacy": "100 % local · Sans compte",
+        "security": ["Zéro envoi serveur", "Audit direct du fork"]
+      },
+      "contribute": {
+        "goodFor": ["Ajouter des presets d'impression A4"],
+        "customizeTip": "Cet exemple montre comment un fork personnalisé apparaît dans le réseau fédéré avec son store d'origine."
+      }
+    },
+    {
+      "id": "bloqueur-famille",
+      "name": "Bloqueur · Profil Famille",
+      "tagline": "Exemple de store pair : listes DNS orientées protection familiale pour box et smartphones.",
+      "description": "Démonstration d'une curation communautaire dans un store fédéré : réutilise le harnais et le pipeline GitHub Actions de Bloqueur avec une sélection de listes dédiée au foyer.",
+      "category": "outils",
+      "featured": false,
+      "accent": "#6d28d9",
+      "iconBg": "#ede9fe",
+      "iconGlyph": "BF",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/bloqueur/",
+      "repoUrl": "https://github.com/jul1n/bloqueur",
+      "license": "MIT (Fork)",
+      "openSource": true,
+      "forkable": true,
+      "stack": ["Python", "GitHub Actions", "DNS"],
+      "screenshots": {
+        "pc": "../assets/screenshots/bloqueur-pc.jpg",
+        "mobile": "../assets/screenshots/bloqueur-mobile.jpg",
+        "capturedAt": "2026-12-19"
+      },
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": ["Copie rapide des URL pour AdGuard Home / Pi-hole"],
+          "previewNotes": "Guides de configuration famille."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": ["Configuration DNS privé Android/iOS en 2 minutes"],
+          "previewNotes": "Cartes mobiles claires."
+        }
+      },
+      "hosting": {
+        "github_pages": { "compatible": true, "level": "natif", "note": "CI nocturne gratuite sur GitHub." },
+        "shared_hosting": { "compatible": true, "level": "natif", "note": "Statique pur." },
+        "vps": { "compatible": true, "level": "natif", "note": "Statique pur." },
+        "local": { "compatible": true, "level": "natif", "note": "Script Python local." }
+      },
+      "harness": {
+        "profile": "static-ci-pipeline",
+        "footprint": "Ultra-faible",
+        "estimatedSizeKb": 180,
+        "dependencies": "0 dépendance front",
+        "speed": "Instantané (< 0.5s)",
+        "privacy": "Zéro tracker · MIT",
+        "security": ["Pipeline transparent", "Zéro script tiers"]
+      },
+      "contribute": {
+        "goodFor": ["Proposer des listes blanches éducatives"],
+        "customizeTip": "Un store pair peut référencer ses propres forks tout en gardant le lien vers le projet amont."
+      }
+    }
+  ]
+}

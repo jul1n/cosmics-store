@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmics Store — Les webapps open-source de Julien</title>
+  <meta name="description" content="Un app store open-source de webapps légères compatibles PC et Mobile, relié à GitHub, GitHub Pages, avec matrice d'hébergement, harnais frugal, fédération et accès MCP pour LLM.">
+  <meta name="theme-color" content="#247958">
+  <link rel="canonical" href="https://cosmics.fr/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Cosmics">
+  <meta property="og:title" content="Cosmics Store — Les webapps open-source de Julien">
+  <meta property="og:description" content="Webapps open-source légères pour PC &amp; Mobile : jeux pédagogiques, livres audio, cartographie, outils frugaux et stores fédérés.">
+  <meta property="og:url" content="https://cosmics.fr/">
+  <meta property="og:image" content="https://cosmics.fr/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cosmics Store — Les webapps open-source de Julien">
+  <meta name="twitter:description" content="Webapps open-source légères pour PC &amp; Mobile, reliées à GitHub Pages, au harnais frugal et à MCP.">
+  <meta name="twitter:image" content="https://cosmics.fr/partage.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Aller au catalogue</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span class="brand-text">
+            <strong id="store-name">Cosmics Store</strong>
+            <small id="store-owner-badge">Par Julien · Open Source</small>
+          </span>
+        </a>
+      </div>
+
+      <label class="search-box">
+        <span class="sr-only">Rechercher une application</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Rechercher une webapp, un usage, PHP, GitHub Pages…" autocomplete="off">
+      </label>
+
+      <nav class="top-actions" aria-label="Outils du store">
+        <button type="button" class="btn-ghost" id="pwa-install-btn" hidden>Installer le store</button>
+        <button type="button" class="btn-ghost" data-open-modal="harness-modal">Harnais</button>
+        <button type="button" class="btn-ghost" data-open-modal="mcp-modal">MCP / LLM</button>
+        <button type="button" class="btn-primary-sm" data-open-modal="fork-modal">Créer mon store</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="store-shell">
+    <aside class="sidebar" aria-label="Catégories et filtres">
+      <div class="sidebar-section">
+        <p class="sidebar-title">Catégories</p>
+        <div id="category-list" class="category-list" role="group" aria-label="Filtrer par catégorie"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-title">Compatibilité &amp; Harnais</p>
+        <div id="facet-list" class="facet-list" role="group" aria-label="Filtres techniques">
+          <button type="button" class="facet-chip" data-facet="github_pages" aria-pressed="false">GitHub Pages</button>
+          <button type="button" class="facet-chip" data-facet="shared_hosting" aria-pressed="false">Espace mutualisé</button>
+          <button type="button" class="facet-chip" data-facet="vps" aria-pressed="false">VPS</button>
+          <button type="button" class="facet-chip" data-facet="local" aria-pressed="false">Local / Hors-ligne</button>
+          <button type="button" class="facet-chip" data-facet="mobile_optimal" aria-pressed="false">Mobile optimal</button>
+          <button type="button" class="facet-chip" data-facet="forkable" aria-pressed="false">Open Source / Forkable</button>
+          <button type="button" class="facet-chip" data-facet="lightweight" aria-pressed="false">Empreinte &lt; 150 Ko</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-title">Stores fédérés</p>
+        <div id="federation-list" class="federation-list" role="group" aria-label="Activer ou filtrer des stores fédérés"></div>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="eyebrow">PROTOCOLE FÉDÉRÉ v1.0</p>
+        <h3>Votre propre store sur GitHub Pages</h3>
+        <p>Forkez le dépôt, éditez <code>data/store.json</code> et reliez-le au réseau Cosmics sans serveur central.</p>
+        <button type="button" class="btn-outline full" data-open-modal="fork-modal">Fédération &amp; Fork</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero-store" aria-labelledby="hero-app-title">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="pill pill-accent">À la une</span>
+            <span class="pill" id="hero-hosting-pill">GitHub Pages · Statique</span>
+            <span class="pill" id="hero-footprint-pill">~130 Ko</span>
+          </div>
+          <div class="hero-app-head">
+            <div id="hero-icon" class="app-icon app-icon-lg" aria-hidden="true">SL</div>
+            <div>
+              <h1 id="hero-app-title">SlideSlim</h1>
+              <p id="hero-app-tagline" class="hero-tagline"></p>
+            </div>
+          </div>
+          <p id="hero-app-desc" class="hero-desc"></p>
+          <div class="hero-actions">
+            <a id="hero-open-btn" class="btn-primary" href="#" target="_blank" rel="noopener">Ouvrir la webapp ↗</a>
+            <button id="hero-details-btn" type="button" class="btn-secondary">Fiche PC &amp; Mobile</button>
+            <a id="hero-repo-btn" class="btn-ghost" href="#" target="_blank" rel="noopener">Code GitHub ↗</a>
+          </div>
+          <div id="hero-switcher" class="hero-switcher" role="tablist" aria-label="Applications à la une"></div>
+        </div>
+
+        <div class="hero-stage" aria-label="Aperçu réel PC et Mobile">
+          <div class="device-pc">
+            <div class="device-pc-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="hero-pc-url" class="url-bar">jul1n.github.io/SlideSlim/</span>
+              <span class="device-tag">PC · 1280×800</span>
+            </div>
+            <div class="device-pc-screen shot-screen">
+              <img id="hero-pc-img" class="shot-img" src="" alt="" loading="eager">
+              <div class="shot-caption">
+                <strong id="hero-pc-title">Vue Bureau / PC</strong>
+                <span id="hero-pc-rating" class="status-dot">Optimal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-mobile">
+            <div class="device-mobile-notch" aria-hidden="true"></div>
+            <div class="device-mobile-screen shot-screen-mobile">
+              <img id="hero-mobile-img" class="shot-img-mobile" src="" alt="" loading="eager">
+              <div class="shot-caption-mobile">
+                <span class="device-tag">Mobile</span>
+                <span id="hero-mobile-rating" class="status-dot">Bon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Indicateurs du store">
+        <div class="metric-box">
+          <strong id="stat-apps">—</strong>
+          <span>Webapps référencées</span>
+        </div>
+        <div class="metric-box">
+          <strong id="stat-ghpages">—</strong>
+          <span>Prêtes sur GitHub Pages</span>
+        </div>
+        <div class="metric-box">
+          <strong id="stat-forkable">—</strong>
+          <span>Open Source &amp; Forkables</span>
+        </div>
+        <div class="metric-box">
+          <strong id="stat-median-size">—</strong>
+          <span>Empreinte médiane</span>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CATALOGUE</p>
+            <h2 id="catalog-title">Applications &amp; Webapps</h2>
+          </div>
+          <div class="catalog-controls">
+            <span id="results-count" class="muted" role="status"></span>
+            <button id="reset-filters-btn" type="button" class="btn-link" hidden>Réinitialiser les filtres</button>
+          </div>
+        </div>
+
+        <div id="apps-grid" class="apps-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>Aucune application ne correspond à ces critères</h3>
+          <p>Essayez d'élargir votre recherche ou de retirer un filtre d'hébergement.</p>
+          <button type="button" class="btn-secondary" id="empty-reset-btn">Afficher tout le store</button>
+        </div>
+      </section>
+
+      <section class="ecosystem-grid" aria-label="Philosophie Cosmics Store">
+        <article class="eco-card">
+          <p class="eyebrow">01 · OPEN SOURCE</p>
+          <h3>Contribuer &amp; Personnaliser</h3>
+          <p>Chaque fiche relie directement le dépôt GitHub, les pistes de contribution (« good first issues ») et une astuce concrète pour adapter l'application à votre besoin.</p>
+          <a class="btn-link" href="https://github.com/jul1n" target="_blank" rel="noopener">Explorer les dépôts GitHub ↗</a>
+        </article>
+        <article class="eco-card">
+          <p class="eyebrow">02 · HARNAIS PARTAGÉ</p>
+          <h3>Sobriété, Vitesse &amp; Sécurité</h3>
+          <p>Empreinte mesurée, zéro tracker, traitement local-first et dépendances minimales : un harnais commun que chaque créateur peut adopter et enrichir.</p>
+          <button type="button" class="btn-link" data-open-modal="harness-modal">Consulter le harnais →</button>
+        </article>
+        <article class="eco-card">
+          <p class="eyebrow">03 · ACCÈS IA / MCP</p>
+          <h3>Lisible par les LLM</h3>
+          <p>Le catalogue <code>store.json</code>, l'index <code>llms.txt</code> et le serveur MCP inclus permettent aux assistants IA de rechercher, comparer et recommander vos apps.</p>
+          <button type="button" class="btn-link" data-open-modal="mcp-modal">Configurer MCP →</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>cosmics store ✳</strong>
+        <p class="muted small">Éditeur : Julien · <a href="mailto:information@cosmics.fr">information@cosmics.fr</a> · Hébergement : Oracle France — 6 avenue de Messine, 75008 Paris (<a href="https://www.oracle.com/fr/corporate/contact/" target="_blank" rel="noopener">contact</a>)</p>
+      </div>
+      <div class="footer-links">
+        <a href="data/store.json" target="_blank" rel="noopener">store.json</a>
+        <a href="data/harness.json" target="_blank" rel="noopener">harness.json</a>
+        <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        <a href="docs/FEDERATION-PROTOCOL.md" target="_blank" rel="noopener">Protocole fédéré</a>
+        <a href="https://github.com/jul1n?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Detail Modal -->
+  <dialog id="app-modal" class="modal modal-xl" aria-labelledby="modal-app-name">
+    <div class="modal-header">
+      <div class="modal-app-title">
+        <div id="modal-app-icon" class="app-icon app-icon-lg"></div>
+        <div>
+          <div class="modal-title-row">
+            <h2 id="modal-app-name"></h2>
+            <span id="modal-app-license" class="pill"></span>
+          </div>
+          <p id="modal-app-tagline" class="muted"></p>
+        </div>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-cta-bar">
+        <a id="modal-live-link" class="btn-primary" href="#" target="_blank" rel="noopener">Ouvrir la webapp ↗</a>
+        <a id="modal-repo-link" class="btn-secondary" href="#" target="_blank" rel="noopener">Code source GitHub ↗</a>
+        <a id="modal-fork-link" class="btn-outline" href="#" target="_blank" rel="noopener">Forker &amp; personnaliser ↗</a>
+        <button id="modal-copy-json" type="button" class="btn-ghost">Copier fiche JSON</button>
+      </div>
+
+      <p id="modal-app-desc" class="modal-desc"></p>
+
+      <section class="modal-section">
+        <div class="modal-section-head">
+          <div>
+            <p class="eyebrow">EXPÉRIENCE MULTI-ÉCRANS</p>
+            <h3>Mise en avant PC &amp; Mobile</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="Mode d'affichage PC ou Mobile">
+            <button type="button" data-preview-mode="both" aria-pressed="true">PC + Mobile</button>
+            <button type="button" data-preview-mode="pc" aria-pressed="false">PC seul</button>
+            <button type="button" data-preview-mode="mobile" aria-pressed="false">Mobile seul</button>
+          </div>
+        </div>
+
+        <div id="modal-preview-stage" class="modal-preview-stage mode-both">
+          <div class="preview-pane preview-pc">
+            <div class="preview-pane-head">
+              <strong>🖥 Version PC / Bureau</strong>
+              <span id="modal-pc-rating" class="pill"></span>
+            </div>
+            <div class="device-frame-pc">
+              <div class="device-pc-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span id="modal-pc-url" class="url-bar"></span>
+              </div>
+              <div id="modal-pc-viewport" class="viewport-content"></div>
+            </div>
+            <ul id="modal-pc-highlights" class="check-list"></ul>
+          </div>
+
+          <div class="preview-pane preview-mobile">
+            <div class="preview-pane-head">
+              <strong>📱 Version Mobile</strong>
+              <span id="modal-mobile-rating" class="pill"></span>
+            </div>
+            <div class="device-frame-mobile">
+              <div class="device-mobile-notch"></div>
+              <div id="modal-mobile-viewport" class="viewport-content mobile-vp"></div>
+            </div>
+            <ul id="modal-mobile-highlights" class="check-list"></ul>
+          </div>
+        </div>
+
+        <div class="live-preview-bar">
+          <button id="toggle-live-iframe" type="button" class="btn-outline">Charger l'aperçu interactif en direct (iframe)</button>
+          <span class="muted small">Chargé uniquement à la demande pour préserver la sobriété et la vitesse du store.</span>
+        </div>
+      </section>
+
+      <section class="modal-section">
+        <p class="eyebrow">COMPATIBILITÉ D'HÉBERGEMENT</p>
+        <h3>Où déployer cette application ?</h3>
+        <div id="modal-hosting-grid" class="hosting-grid"></div>
+      </section>
+
+      <section class="modal-section">
+        <p class="eyebrow">HARNAIS DE DÉVELOPPEMENT</p>
+        <h3>Empreinte, vitesse, dépendances &amp; sécurité</h3>
+        <div id="modal-harness-metrics" class="harness-metrics"></div>
+        <div id="modal-security-tags" class="tag-row"></div>
+      </section>
+
+      <section class="modal-section contribute-box">
+        <div>
+          <p class="eyebrow">CONTRIBUER &amp; PERSONNALISER</p>
+          <h3>Appropriez-vous le projet</h3>
+          <p id="modal-customize-tip"></p>
+          <ul id="modal-good-for" class="check-list"></ul>
+        </div>
+        <div id="modal-stack-tags" class="tag-row"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="harness-modal" class="modal" aria-labelledby="harness-modal-title">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">HARNAIS PARTAGÉ</p>
+        <h2 id="harness-modal-title">Cosmics Frugal Web Harness</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body" id="harness-modal-body"></div>
+  </dialog>
+
+  <dialog id="fork-modal" class="modal" aria-labelledby="fork-modal-title">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">VOTRE PROPRE APP STORE</p>
+        <h2 id="fork-modal-title">Créer ou fédérer un store open source</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h4>Forkez le template</h4>
+          <p>Dupliquez le dépôt Cosmics Store sur votre compte GitHub. Aucun serveur ni base de données requis.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h4>Éditez <code>data/store.json</code></h4>
+          <p>Listez vos webapps, leurs compatibilités (GitHub Pages, mutualisé, VPS) et leurs métriques de harnais.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h4>Activez GitHub Pages</h4>
+          <p>Votre store est en ligne gratuitement, compatible PC &amp; Mobile, et directement lisible par les LLM.</p>
+        </div>
+      </div>
+
+      <div class="custom-loader">
+        <h4>Ajouter un store pair au réseau fédéré (protocole <code>cosmics-store/1.0</code>)</h4>
+        <p class="muted">Collez l'URL publique d'un fichier <code>store.json</code> (GitHub Pages, mutualisé ou VPS). Ses applications seront validées et fusionnées avec badge d'origine, sans exécuter aucun script distant :</p>
+        <form id="custom-store-form" class="inline-form">
+          <input id="custom-store-url" type="url" placeholder="https://utilisateur.github.io/mon-store/data/store.json" required>
+          <button type="submit" class="btn-primary-sm">Fédérer ce store</button>
+        </form>
+        <p id="custom-store-status" class="muted small"></p>
+        <div class="modal-cta-bar" style="margin-top:12px">
+          <a class="btn-outline" href="docs/FEDERATION-PROTOCOL.md" target="_blank" rel="noopener">Lire la spécification fédérée ↗</a>
+          <a class="btn-outline" href="data/store.schema.json" target="_blank" rel="noopener">Voir store.schema.json ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="mcp-modal" class="modal" aria-labelledby="mcp-modal-title">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">IA &amp; MODEL CONTEXT PROTOCOL</p>
+        <h2 id="mcp-modal-title">Connecter Cosmics Store à un LLM via MCP</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Cosmics Store expose son catalogue et son harnais à deux niveaux pour les agents IA :</p>
+      <ul class="check-list">
+        <li><strong>Découverte statique (GitHub Pages)</strong> : <a href="llms.txt" target="_blank" rel="noopener"><code>llms.txt</code></a> et <a href="data/store.json" target="_blank" rel="noopener"><code>data/store.json</code></a> directement lisibles par tout LLM web.</li>
+        <li><strong>Serveur MCP local / distant</strong> : <code>mcp/server.mjs</code> (Node.js sans dépendance) expose les outils <code>list_apps</code>, <code>get_app_details</code>, <code>list_federated_stores</code>, <code>get_harness</code> et <code>scaffold_app_entry</code>.</li>
+      </ul>
+      <h4>Exemple de configuration client MCP (Claude Desktop, Antigravity, Cursor)</h4>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "cosmics-store": {
+      "command": "node",
+      "args": ["chemin/vers/cosmics-store/mcp/server.mjs"]
+    }
+  }
+}</code></pre>
+      <div class="modal-cta-bar">
+        <button type="button" class="btn-secondary" id="copy-mcp-config">Copier la configuration MCP</button>
+        <a class="btn-outline" href="llms.txt" target="_blank" rel="noopener">Voir llms.txt ↗</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
