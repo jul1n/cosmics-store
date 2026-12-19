@@ -23,7 +23,7 @@
 - **Concours Photo CFBR** (Outils · Mutualisé PHP/SQLite, VPS · ~65 Ko) — Dépôt et galerie photo auto-hébergés. Live: https://houss.in/Cfbr/ · Code: https://github.com/jul1n/concours-photo-cfbr
 - **Bailance · Maquette 3D** (Territoire · GitHub Pages · ~680 Ko) — Maquette éditoriale 3D logement/urbanisme. Live: https://jul1n.github.io/baillance/ · Code: https://github.com/jul1n/baillance
 - **L'Oracle** (Outils · GitHub Pages · ~55 Ko · 0 dép.) — Prototype de marchés prédictifs en atelier. Live: https://jul1n.github.io/oracle-demo/ · Code: https://github.com/jul1n/oracle-demo
-- **Bibi · Lecteur EPUB** (Audio · Mutualisé PHP, VPS, PWA · ~190 Ko · MIT) — Bibliothèque EPUB personnelle auto-hébergée. Live: https://jul1n.github.io/bibi-lecteur/ · Code: https://github.com/jul1n/bibi
+- **Bibi · Lecteur EPUB** (Audio · Mutualisé PHP, VPS, PWA · ~190 Ko · MIT) — Bibliothèque EPUB personnelle auto-hébergée. Live: https://houss.in/bibi/ · Code: https://github.com/jul1n/bibi
 
 ## Créer votre propre store
 

@@ -167,7 +167,8 @@
         "pc": "../assets/screenshots/slideslim-pc.jpg",
         "mobile": "../assets/screenshots/slideslim-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/slideslim.svg"
     },
     {
       "id": "monphy",
@@ -268,7 +269,8 @@
         "pc": "../assets/screenshots/monphy-pc.jpg",
         "mobile": "../assets/screenshots/monphy-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/monphy.png"
     },
     {
       "id": "geodam",
@@ -369,7 +371,8 @@
         "pc": "../assets/screenshots/geodam-pc.jpg",
         "mobile": "../assets/screenshots/geodam-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/geodam.png"
     },
     {
       "id": "audiolivreur",
@@ -470,7 +473,8 @@
         "pc": "../assets/screenshots/audiolivreur-pc.jpg",
         "mobile": "../assets/screenshots/audiolivreur-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/audiolivreur.png"
     },
     {
       "id": "bloqueur",
@@ -571,7 +575,8 @@
         "pc": "../assets/screenshots/bloqueur-pc.jpg",
         "mobile": "../assets/screenshots/bloqueur-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/bloqueur.svg"
     },
     {
       "id": "7familles",
@@ -670,11 +675,12 @@
         "pc": "../assets/screenshots/7familles-pc.jpg",
         "mobile": "../assets/screenshots/7familles-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/7familles.png"
     },
     {
       "id": "habita-scope",
-      "name": "Habita Scope",
+      "name": "Habita Scope · CartoLogement",
       "tagline": "Observatoire cartographique du logement en Île-de-France et simulateur d'éligibilité.",
       "description": "Visualisez la tension immobilière, les données communales et réalisez une simulation théorique d'éligibilité au logement social sur une carte interactive claire.",
       "category": "territoire",
@@ -769,7 +775,8 @@
         "pc": "../assets/screenshots/habita-scope-pc.jpg",
         "mobile": "../assets/screenshots/habita-scope-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/habita-scope.svg"
     },
     {
       "id": "rebond-veille",
@@ -867,7 +874,8 @@
         "pc": "../assets/screenshots/rebond-veille-pc.jpg",
         "mobile": "../assets/screenshots/rebond-veille-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/rebond-veille.svg"
     },
     {
       "id": "compil",
@@ -963,7 +971,8 @@
         "pc": "../assets/screenshots/compil-pc.jpg",
         "mobile": "../assets/screenshots/compil-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/compil.png"
     },
     {
       "id": "energenie6p",
@@ -1060,7 +1069,8 @@
         "pc": "../assets/screenshots/energenie6p-pc.jpg",
         "mobile": "../assets/screenshots/energenie6p-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/energenie6p.svg"
     },
     {
       "id": "concours-photo-cfbr",
@@ -1157,7 +1167,8 @@
         "pc": "../assets/screenshots/concours-photo-cfbr-pc.jpg",
         "mobile": "../assets/screenshots/concours-photo-cfbr-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/concours-photo-cfbr.ico"
     },
     {
       "id": "bailance-maquette",
@@ -1254,7 +1265,8 @@
         "pc": "../assets/screenshots/bailance-maquette-pc.jpg",
         "mobile": "../assets/screenshots/bailance-maquette-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/bailance-maquette.svg"
     },
     {
       "id": "oracle-demo",
@@ -1351,7 +1363,8 @@
         "pc": "../assets/screenshots/oracle-demo-pc.jpg",
         "mobile": "../assets/screenshots/oracle-demo-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/oracle-demo.svg"
     },
     {
       "id": "bibi-epub",
@@ -1364,8 +1377,8 @@
       "iconBg": "#e0f2fe",
       "iconGlyph": "BB",
       "appType": "selfhost",
-      "liveUrl": "https://jul1n.github.io/bibi-lecteur/",
-      "presentationUrl": "https://github.com/jul1n/bibi",
+      "liveUrl": "https://houss.in/bibi/",
+      "presentationUrl": "https://houss.in/bibi/",
       "repoUrl": "https://github.com/jul1n/bibi",
       "license": "MIT (fork de satorumurmur/bibi)",
       "openSource": true,
@@ -1449,7 +1462,8 @@
         "pc": "../assets/screenshots/bibi-epub-pc.jpg",
         "mobile": "../assets/screenshots/bibi-epub-mobile.jpg",
         "capturedAt": "2026-12-19"
-      }
+      },
+      "iconUrl": "../assets/icons/bibi-epub.png"
     }
   ]
 }

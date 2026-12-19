@@ -67,6 +67,7 @@ function hydrateStoreEntry(data, catalogUrl, trust = 'verified', enabled = true)
         trust,
         catalogUrl,
       },
+      iconUrl: app.iconUrl ? resolveUrl(app.iconUrl, catalogUrl) : '',
       screenshots: app.screenshots
         ? {
             pc: resolveUrl(app.screenshots.pc, catalogUrl),
@@ -207,9 +208,7 @@ function renderHero() {
 
   const app = featured[state.heroIndex % featured.length];
   const iconEl = document.getElementById('hero-icon');
-  iconEl.textContent = app.iconGlyph;
-  iconEl.style.background = app.iconBg;
-  iconEl.style.color = app.accent;
+  setAppIconElement(iconEl, app);
 
   document.getElementById('hero-app-title').textContent = app.name;
   document.getElementById('hero-app-tagline').textContent = app.tagline;
@@ -354,7 +353,7 @@ function renderApps() {
     card.innerHTML = `
       ${visualHtml}
       <div class="app-card-head">
-        <div class="app-icon" style="background:${app.iconBg};color:${app.accent}">${escapeHtml(app.iconGlyph)}</div>
+        ${appIconMarkup(app)}
         <div class="app-card-meta">
           <h3>${escapeHtml(app.name)}</h3>
           <span class="app-card-cat">${escapeHtml(catMap.get(app.category) || app.category)} · ${app.forkable ? 'Open Source' : 'Export ouvert'}</span>
@@ -391,9 +390,7 @@ function openAppModal(app) {
 
   const modal = document.getElementById('app-modal');
   const icon = document.getElementById('modal-app-icon');
-  icon.textContent = app.iconGlyph;
-  icon.style.background = app.iconBg;
-  icon.style.color = app.accent;
+  setAppIconElement(icon, app);
 
   document.getElementById('modal-app-name').textContent = app.name;
   document.getElementById('modal-app-license').textContent = `${app.license} · ${app._sourceStore.name}`;
@@ -528,6 +525,25 @@ function renderHarnessModal() {
       <a class="btn-outline" href="data/harness.json" target="_blank" rel="noopener">Télécharger harness.json ↗</a>
     </div>
   `;
+}
+
+function appIconMarkup(app) {
+  if (app.iconUrl) {
+    return `<div class="app-icon has-img" style="background:${app.iconBg};color:${app.accent}"><img class="app-icon-img" src="${app.iconUrl}" alt="" loading="lazy"></div>`;
+  }
+  return `<div class="app-icon" style="background:${app.iconBg};color:${app.accent}">${escapeHtml(app.iconGlyph)}</div>`;
+}
+
+function setAppIconElement(el, app) {
+  el.style.background = app.iconBg;
+  el.style.color = app.accent;
+  if (app.iconUrl) {
+    el.classList.add('has-img');
+    el.innerHTML = `<img class="app-icon-img" src="${app.iconUrl}" alt="">`;
+  } else {
+    el.classList.remove('has-img');
+    el.textContent = app.iconGlyph;
+  }
 }
 
 function escapeHtml(str) {
