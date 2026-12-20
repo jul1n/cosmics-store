@@ -1,0 +1,7 @@
+name = "cosmics-store-mcp"
+main = "cloudflare-worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+COSMICS_STORE_URL = "https://jul1n.github.io/cosmics-store/data/store.json"
+COSMICS_HARNESS_URL = "https://jul1n.github.io/cosmics-store/data/harness.json"

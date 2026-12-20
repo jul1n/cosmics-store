@@ -77,14 +77,23 @@ def capture_viewport(browser, url, out_path, width, height, is_mobile=False):
         overflow_px = page.evaluate(
             "() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)"
         )
-        page.screenshot(path=str(out_path), type="jpeg", quality=82, full_page=False)
+        if out_path is not None:
+            raw_png = page.screenshot(type="png", full_page=False)
+            from io import BytesIO
+            from PIL import Image
+            with Image.open(BytesIO(raw_png)) as im:
+                im.save(out_path, "WEBP", quality=78, method=6)
     except Exception as exc:
         error = str(exc)
-        # Try fallback screenshot if page partially rendered
-        try:
-            page.screenshot(path=str(out_path), type="jpeg", quality=80, full_page=False)
-        except Exception:
-            pass
+        if out_path is not None:
+            try:
+                raw_png = page.screenshot(type="png", full_page=False)
+                from io import BytesIO
+                from PIL import Image
+                with Image.open(BytesIO(raw_png)) as im:
+                    im.save(out_path, "WEBP", quality=75, method=4)
+            except Exception:
+                pass
     finally:
         context.close()
 
@@ -95,11 +104,13 @@ def capture_viewport(browser, url, out_path, width, height, is_mobile=False):
         "transferredKb": round(total_bytes / 1024, 1),
         "thirdPartyHosts": sorted(third_party_hosts),
         "overflowPx": overflow_px,
-        "fileKb": round(out_path.stat().st_size / 1024, 1) if out_path.exists() else 0,
+        "fileKb": round(out_path.stat().st_size / 1024, 1) if (out_path and out_path.exists()) else 0,
     }
 
 
 def main():
+    import sys
+    metrics_only = "--metrics-only" in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     store = json.loads(STORE_PATH.read_text(encoding="utf-8"))
     today = date.today().isoformat()
@@ -113,20 +124,21 @@ def main():
                 url = app["liveUrl"]
                 print(f"[capture] {app_id} -> {url}", flush=True)
 
-                pc_file = OUT_DIR / f"{app_id}-pc.jpg"
-                mob_file = OUT_DIR / f"{app_id}-mobile.jpg"
+                pc_file = None if metrics_only else OUT_DIR / f"{app_id}-pc.webp"
+                mob_file = None if metrics_only else OUT_DIR / f"{app_id}-mobile.webp"
 
                 pc_res = capture_viewport(browser, url, pc_file, 1280, 800, is_mobile=False)
                 mob_res = capture_viewport(browser, url, mob_file, 390, 844, is_mobile=True)
 
                 report["apps"][app_id] = {"url": url, "pc": pc_res, "mobile": mob_res}
 
-                if pc_file.exists() and mob_file.exists():
+                if not metrics_only and pc_file and mob_file and pc_file.exists() and mob_file.exists():
                     app["screenshots"] = {
-                        "pc": f"../assets/screenshots/{app_id}-pc.jpg",
-                        "mobile": f"../assets/screenshots/{app_id}-mobile.jpg",
+                        "pc": f"../assets/screenshots/{app_id}-pc.webp",
+                        "mobile": f"../assets/screenshots/{app_id}-mobile.webp",
                         "capturedAt": today,
                     }
+                if pc_res["status"]:
                     app["harness"]["measured"] = {
                         "capturedAt": today,
                         "pcTransferredKb": pc_res["transferredKb"],

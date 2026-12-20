@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="40" viewBox="0 0 236 40" role="img" aria-label="Disponible sur Cosmics Store — Libre et sans compte">
+  <rect width="236" height="40" rx="10" fill="#151918"/>
+  <rect x="0.75" y="0.75" width="234.5" height="38.5" rx="9.25" fill="none" stroke="#2f3b36" stroke-width="1.5"/>
+  <rect x="8" y="7" width="26" height="26" rx="7" fill="#247958"/>
+  <text x="21" y="25" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" fill="#c5f277">✳</text>
+  <text x="43" y="17" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="600" fill="#a2b0a8" letter-spacing="0.4">DISPONIBLE SUR</text>
+  <text x="43" y="31" font-family="system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="750" fill="#ffffff">Cosmics Store</text>
+  <rect x="148" y="11" width="79" height="18" rx="9" fill="#1f3a2e"/>
+  <text x="187.5" y="23" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="700" fill="#7be3b5">Libre · 0 €</text>
+</svg>

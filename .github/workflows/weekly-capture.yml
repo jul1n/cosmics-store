@@ -1,0 +1,55 @@
+name: Weekly Harness Audit & Captures
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+    inputs:
+      refresh_screenshots:
+        description: "Regenerate WebP screenshots (false = refresh harness metrics only)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python & Node
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright & Pillow
+        run: |
+          pip install playwright pillow
+          playwright install chromium
+
+      - name: Run Cosmics Harness audit
+        run: |
+          if [ "${{ github.event.inputs.refresh_screenshots }}" = "true" ]; then
+            python scripts/capture_store.py
+          else
+            python scripts/capture_store.py --metrics-only
+          fi
+
+      - name: Validate updated store.json & MCP
+        run: node scripts/test_store.mjs
+
+      - name: Commit updated metrics if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/ assets/screenshots/; then
+            git add data/store.json data/captures-report.json assets/screenshots/
+            git commit -m "chore: weekly frugal harness metrics refresh"
+            git push
+          fi

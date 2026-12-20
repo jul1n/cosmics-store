@@ -9,13 +9,18 @@
 - [Découverte fédérée well-known](./.well-known/cosmics-store.json): point d'entrée standard de découverte décentralisée.
 - [Harnais de développement partagé (JSON)](./data/harness.json): budgets de taille, vitesse, sobriété des dépendances, sécurité/confidentialité et cibles d'hébergement.
 - [Spécification du protocole fédéré](./docs/FEDERATION-PROTOCOL.md): règles de fédération sans serveur central.
-- [Serveur MCP (stdio)](./mcp/server.mjs): serveur Model Context Protocol Node.js sans dépendance (`list_apps` avec pairs HTTPS, `get_app_details`, `list_federated_stores`, `get_harness`, `scaffold_app_entry`).
+- [Serveur MCP stdio (local)](./mcp/server.mjs): serveur Model Context Protocol Node.js sans dépendance (`list_apps` avec pairs HTTPS, `get_app_details`, `list_federated_stores`, `get_harness`, `scaffold_app_entry`).
+- [Serveur MCP HTTP distant (VPS / Worker)](./mcp/http-server.mjs): passerelle JSON-RPC 2.0 `POST /mcp` (et variante Cloudflare Worker `./mcp/cloudflare-worker.mjs`).
+- [CLI d'audit frugal](./scripts/audit_app.mjs): audite n'importe quelle URL publique (`/100`) et génère un squelette `store.json`.
+- [Snippet PWA ?install=1](./docs/pwa-install-snippet.js): bandeau d'installation harmonisé Android/iOS pour les webapps filles.
 
 ## Liens directs (deep-links)
 
 - Fiche directe d'une application : `?app=<id>` (ex. `?app=slideslim`, `?app=geodam`, `?app=bibi-epub`)
 - Créateur visuel de store (3 min) : `?builder=1`
-- Charger un store fédéré distant : `?catalog=https://.../data/store.json`
+- Store personnalisé autonome sans compte GitHub : `#store=<payload-deflate>`
+- Langue anglaise : `?lang=en`
+- Charger un store fédéré distant : `?catalog=https://jul1n.github.io/barrages-store/data/store.json`
 
 ## Applications référencées
 

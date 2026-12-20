@@ -25,29 +25,46 @@
 
 ### Liens directs utiles
 - Ouvrir directement une fiche : `?app=geodam` (ex. [`?app=slideslim`](https://jul1n.github.io/cosmics-store/?app=slideslim))
-- Ouvrir le créateur de store : `?builder=1`
-- Charger un catalogue distant (`cosmics-store/1.0`) : `?catalog=https://utilisateur.github.io/mon-store/data/store.json`
+- Ouvrir le créateur de store : `?builder=1` (génère aussi un lien autonome `#store=...` partageable sans compte GitHub !)
+- Basculer la langue : `?lang=en` ou bouton `FR / EN` · Thème clair/sombre `◐` · Recherche rapide `/` ou `Ctrl+K`
+- Charger un catalogue distant (`cosmics-store/1.0`) : `?catalog=https://jul1n.github.io/barrages-store/data/store.json`
+
+## Badge embarquable pour vos webapps
+
+Ajoutez ce badge sur la page d’accueil de votre webapp pour renvoyer vers sa fiche Cosmics Store :
+
+```html
+<a href="https://jul1n.github.io/cosmics-store/?app=slideslim" target="_blank" rel="noopener noreferrer">
+  <img src="https://jul1n.github.io/cosmics-store/assets/badge-cosmics-store.svg" alt="Disponible sur Cosmics Store" height="36">
+</a>
+```
 
 ---
 
-## Développement local & validation
+## Développement local, audit frugal & validation
 
 Zéro build, zéro dépendance runtime (HTML/CSS/JS vanilla + PWA).
 
 ```bash
 # 1. Lancer en local
 python -m http.server 8080
-# puis ouvrir http://localhost:8080
 
 # 2. Valider le catalogue, les assets et le serveur MCP (exécuté en CI)
 node scripts/test_store.mjs
+
+# 3. Auditer n'importe quelle webapp contre le harnais frugal et générer sa fiche store.json
+node scripts/audit_app.mjs https://jul1n.github.io/SlideSlim/
 ```
 
 ---
 
-## Connecter un LLM via MCP (`mcp/server.mjs`)
+## Connecter un LLM via MCP (local stdio ou HTTP distant)
 
-Cosmics Store expose un serveur **Model Context Protocol** (JSON-RPC 2.0 sur `stdio`, Node.js pur sans dépendance) avec 5 outils : `list_apps` *(local + stores pairs HTTPS)*, `get_app_details`, `list_federated_stores`, `get_harness` et `scaffold_app_entry`.
+Cosmics Store expose 3 modes d’accès **Model Context Protocol** (Node.js pur sans dépendance) :
+
+1. **Local (`stdio`)** : `mcp/server.mjs` (`list_apps` local + pairs HTTPS, `get_app_details`, `list_federated_stores`, `get_harness`, `scaffold_app_entry`).
+2. **VPS / Node HTTP** : `PORT=3333 node mcp/http-server.mjs` (`GET /health` + `POST /mcp`).
+3. **Cloudflare Worker gratuit** : `cd mcp && npx wrangler deploy` (`mcp/cloudflare-worker.mjs`).
 
 ```json
 {
