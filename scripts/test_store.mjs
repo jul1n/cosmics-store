@@ -121,6 +121,47 @@ async function testMcpServer() {
   }
 }
 
+async function testHttpMcpServer() {
+  const httpServerPath = resolve(ROOT, 'mcp/http-server.mjs');
+  const port = 3400 + Math.floor(Math.random() * 500);
+  const child = spawn(process.execPath, [httpServerPath], {
+    env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  try {
+    // Wait up to 3s for server listening
+    let ready = false;
+    for (let i = 0; i < 30; i++) {
+      try {
+        const h = await fetch(`http://127.0.0.1:${port}/health`);
+        if (h.ok) {
+          ready = true;
+          break;
+        }
+      } catch {}
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    assert.ok(ready, 'MCP HTTP server did not start on /health');
+
+    const res = await fetch(`http://127.0.0.1:${port}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'list_apps', arguments: { includePeers: false } },
+      }),
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    const payload = JSON.parse(body.result.content[0].text);
+    assert.ok(payload.count >= 14, `Expected >=14 apps from HTTP MCP, got ${payload.count}`);
+  } finally {
+    child.kill();
+  }
+}
+
 async function main() {
   const primary = validateCatalogFile('data/store.json', true);
   const peer = validateCatalogFile('data/peer-demo-store.json', false);
@@ -129,10 +170,16 @@ async function main() {
   const wellKnown = loadJson('.well-known/cosmics-store.json');
   assert.equal(wellKnown.protocolVersion, 'cosmics-store/1.0', 'Invalid .well-known/cosmics-store.json');
 
+  // Verify v3.0 static assets & helpers exist
+  for (const reqFile of ['assets/badge-cosmics-store.svg', 'docs/architecture.svg', 'docs/pwa-install-snippet.js']) {
+    assert.ok(existsSync(resolve(ROOT, reqFile)), `Missing required asset: ${reqFile}`);
+  }
+
   await testMcpServer();
+  await testHttpMcpServer();
 
   console.log(
-    `OK: ${primary.apps.length} primary apps, ${peer.apps.length} peer demo apps, harness v${harness.version}, MCP server verified.`
+    `OK: ${primary.apps.length} primary apps, ${peer.apps.length} peer demo apps, harness v${harness.version}, stdio & HTTP MCP verified.`
   );
 }
 
