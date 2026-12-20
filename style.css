@@ -1001,6 +1001,7 @@ dialog[open] { display: flex; flex-direction: column; }
 }
 .shot-img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
@@ -1024,6 +1025,7 @@ dialog[open] { display: flex; flex-direction: column; }
 }
 .shot-img-mobile {
   width: 100%;
+  height: auto;
   aspect-ratio: 9 / 17.5;
   max-height: 255px;
   object-fit: cover;
@@ -1360,6 +1362,111 @@ dialog[open] { display: flex; flex-direction: column; }
   font-size: 13.5px;
 }
 
+/* Android-like Pinned Apps Dock */
+.pinned-dock {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.dock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.dock-head strong { font-size: 14px; margin-right: 8px; }
+.dock-items {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+  scrollbar-width: thin;
+}
+.dock-tile {
+  position: relative;
+  flex: 0 0 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  cursor: grab;
+  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+}
+.dock-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.dock-tile.dragging { opacity: 0.45; cursor: grabbing; }
+.dock-tile.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.dock-tile a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: center;
+}
+.dock-tile .app-icon { width: 44px; height: 44px; border-radius: 12px; font-size: 15px; }
+.dock-tile-name {
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.2;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dock-unpin {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.dock-tile:hover .dock-unpin,
+.dock-unpin:focus-visible { opacity: 1; }
+.dock-unpin:hover { background: #151918; color: #fff; border-color: #151918; }
+
+.btn-pin {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  display: inline-grid;
+  place-items: center;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.btn-pin:hover { border-color: var(--accent); color: var(--accent); }
+.btn-pin[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
 @media (max-width: 820px) {
   .builder-grid, .builder-picker { grid-template-columns: 1fr; }
+  .dock-unpin { opacity: 1; }
 }

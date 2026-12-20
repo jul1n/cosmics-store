@@ -25,12 +25,12 @@
     "wellKnownPath": "/.well-known/cosmics-store.json",
     "peers": [
       {
-        "id": "atelier-commun-demo",
-        "name": "Atelier Commun (Démo Pair)",
-        "catalogUrl": "./data/peer-demo-store.json",
-        "owner": "Collectif Exemple",
-        "focus": "Exemples de forks communautaires (SlideSlim Enseignants, Bloqueur Famille)",
-        "trust": "community"
+        "id": "barrages-cfbr",
+        "name": "Store Barrages & Hydraulique",
+        "catalogUrl": "https://jul1n.github.io/barrages-store/data/store.json",
+        "owner": "Julien · Thématique Barrages",
+        "focus": "Store fédéré GitHub Pages dédié aux ouvrages hydrauliques (GéoDam, 7 Familles, CFBR, Kit Remix)",
+        "trust": "verified"
       }
     ]
   },
@@ -164,8 +164,8 @@
         "customizeTip": "Modifiez les presets de résolution (DPI écran / impression) dans la configuration front."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/slideslim-pc.jpg",
-        "mobile": "../assets/screenshots/slideslim-mobile.jpg",
+        "pc": "../assets/screenshots/slideslim-pc.webp",
+        "mobile": "../assets/screenshots/slideslim-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/slideslim.svg"
@@ -266,8 +266,8 @@
         "customizeTip": "Importez votre propre fichier JSON « Mes produits » directement dans l'application."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/monphy-pc.jpg",
-        "mobile": "../assets/screenshots/monphy-mobile.jpg",
+        "pc": "../assets/screenshots/monphy-pc.webp",
+        "mobile": "../assets/screenshots/monphy-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/monphy.png"
@@ -368,8 +368,8 @@
         "customizeTip": "Forkez le dépôt et remplacez le jeu de données JSON pour créer votre propre jeu géo en 10 minutes."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/geodam-pc.jpg",
-        "mobile": "../assets/screenshots/geodam-mobile.jpg",
+        "pc": "../assets/screenshots/geodam-pc.webp",
+        "mobile": "../assets/screenshots/geodam-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/geodam.png"
@@ -470,8 +470,8 @@
         "customizeTip": "Adaptez les règles de pause et de prononciation pour vos propres corpus techniques."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/audiolivreur-pc.jpg",
-        "mobile": "../assets/screenshots/audiolivreur-mobile.jpg",
+        "pc": "../assets/screenshots/audiolivreur-pc.webp",
+        "mobile": "../assets/screenshots/audiolivreur-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/audiolivreur.png"
@@ -572,8 +572,8 @@
         "customizeTip": "Forkez le dépôt, éditez la liste des sources et activez GitHub Actions pour maintenir votre propre liste."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/bloqueur-pc.jpg",
-        "mobile": "../assets/screenshots/bloqueur-mobile.jpg",
+        "pc": "../assets/screenshots/bloqueur-pc.webp",
+        "mobile": "../assets/screenshots/bloqueur-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/bloqueur.svg"
@@ -672,8 +672,8 @@
         "customizeTip": "Réutilisez le moteur de cartes pour n'importe quel sujet éducatif (planètes, arbres, métiers...)."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/7familles-pc.jpg",
-        "mobile": "../assets/screenshots/7familles-mobile.jpg",
+        "pc": "../assets/screenshots/7familles-pc.webp",
+        "mobile": "../assets/screenshots/7familles-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/7familles.png"
@@ -772,8 +772,8 @@
         "customizeTip": "Remplacez le jeu de données communal pour créer l'observatoire de votre propre département."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/habita-scope-pc.jpg",
-        "mobile": "../assets/screenshots/habita-scope-mobile.jpg",
+        "pc": "../assets/screenshots/habita-scope-pc.webp",
+        "mobile": "../assets/screenshots/habita-scope-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/habita-scope.svg"
@@ -871,8 +871,8 @@
         "customizeTip": "Pré-configurez vos départements ou codes NAF favoris dans un fork personnel."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/rebond-veille-pc.jpg",
-        "mobile": "../assets/screenshots/rebond-veille-mobile.jpg",
+        "pc": "../assets/screenshots/rebond-veille-pc.webp",
+        "mobile": "../assets/screenshots/rebond-veille-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/rebond-veille.svg"
@@ -968,8 +968,8 @@
         "customizeTip": "Forkez et gardez uniquement les 2 ou 3 programmes auxquels vous avez accès."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/compil-pc.jpg",
-        "mobile": "../assets/screenshots/compil-mobile.jpg",
+        "pc": "../assets/screenshots/compil-pc.webp",
+        "mobile": "../assets/screenshots/compil-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/compil.png"
@@ -1066,8 +1066,8 @@
         "customizeTip": "Chargez vos propres paquets thématiques pour un cours, un concours ou une formation."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/energenie6p-pc.jpg",
-        "mobile": "../assets/screenshots/energenie6p-mobile.jpg",
+        "pc": "../assets/screenshots/energenie6p-pc.webp",
+        "mobile": "../assets/screenshots/energenie6p-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/energenie6p.svg"
@@ -1164,8 +1164,8 @@
         "customizeTip": "Un excellent modèle open-source pour tout concours photo associatif sur un petit hébergement mutualisé."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/concours-photo-cfbr-pc.jpg",
-        "mobile": "../assets/screenshots/concours-photo-cfbr-mobile.jpg",
+        "pc": "../assets/screenshots/concours-photo-cfbr-pc.webp",
+        "mobile": "../assets/screenshots/concours-photo-cfbr-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/concours-photo-cfbr.ico"
@@ -1262,8 +1262,8 @@
         "customizeTip": "Réutilisez la structure scrollytelling 3D pour présenter un projet d'aménagement."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/bailance-maquette-pc.jpg",
-        "mobile": "../assets/screenshots/bailance-maquette-mobile.jpg",
+        "pc": "../assets/screenshots/bailance-maquette-pc.webp",
+        "mobile": "../assets/screenshots/bailance-maquette-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/bailance-maquette.svg"
@@ -1360,8 +1360,8 @@
         "customizeTip": "Personnalisez la liste de questions pour vos propres ateliers de prospective."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/oracle-demo-pc.jpg",
-        "mobile": "../assets/screenshots/oracle-demo-mobile.jpg",
+        "pc": "../assets/screenshots/oracle-demo-pc.webp",
+        "mobile": "../assets/screenshots/oracle-demo-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/oracle-demo.svg"
@@ -1459,8 +1459,8 @@
         "customizeTip": "Déposez vos EPUB libres de droits dans votre dossier sur mutualisé et accédez-y partout."
       },
       "screenshots": {
-        "pc": "../assets/screenshots/bibi-epub-pc.jpg",
-        "mobile": "../assets/screenshots/bibi-epub-mobile.jpg",
+        "pc": "../assets/screenshots/bibi-epub-pc.webp",
+        "mobile": "../assets/screenshots/bibi-epub-mobile.webp",
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/bibi-epub.png"

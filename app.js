@@ -13,7 +13,44 @@ const state = {
   isCustomPreview: false,
   builderSelectedIds: new Set(['slideslim', 'monphy', 'geodam', 'audiolivreur', 'bloqueur']),
   builderCustomApps: [],
+  pinnedIds: [],
 };
+
+const PINNED_APPS_KEY = 'cosmics-pinned-apps-v1';
+
+function loadPinnedIds() {
+  try {
+    const raw = localStorage.getItem(PINNED_APPS_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return arr.filter((x) => typeof x === 'string');
+    }
+  } catch {}
+  return [];
+}
+
+function savePinnedIds() {
+  try {
+    localStorage.setItem(PINNED_APPS_KEY, JSON.stringify(state.pinnedIds));
+  } catch {}
+}
+
+function togglePinApp(appId) {
+  const idx = state.pinnedIds.indexOf(appId);
+  if (idx >= 0) state.pinnedIds.splice(idx, 1);
+  else state.pinnedIds.push(appId);
+  savePinnedIds();
+  renderPinnedDock();
+  renderApps();
+  if (state.activeApp?.id === appId) {
+    const btn = document.getElementById('modal-pin-btn');
+    if (btn) {
+      const pinned = state.pinnedIds.includes(appId);
+      btn.setAttribute('aria-pressed', String(pinned));
+      btn.textContent = pinned ? '📌 Épinglée' : '📌 Épingler';
+    }
+  }
+}
 
 const HOSTING_LABELS = {
   github_pages: 'GitHub Pages',
@@ -234,7 +271,81 @@ function renderAll() {
   renderCategories();
   renderHero();
   renderStats();
+  renderPinnedDock();
   renderApps();
+}
+
+function renderPinnedDock() {
+  const section = document.getElementById('pinned-dock');
+  const container = document.getElementById('dock-items');
+  if (!section || !container) return;
+
+  const allApps = getAllActiveApps();
+  const appById = new Map(allApps.map((a) => [a.id, a]));
+  const pinnedApps = state.pinnedIds.map((id) => appById.get(id)).filter(Boolean);
+
+  if (!pinnedApps.length) {
+    section.hidden = true;
+    container.innerHTML = '';
+    return;
+  }
+
+  section.hidden = false;
+  container.innerHTML = '';
+  let draggedId = null;
+
+  for (const app of pinnedApps) {
+    const tile = document.createElement('div');
+    tile.className = 'dock-tile';
+    tile.setAttribute('role', 'listitem');
+    tile.draggable = true;
+    tile.dataset.pinId = app.id;
+
+    tile.innerHTML = `
+      <a href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer" title="Ouvrir ${escapeHtml(app.name)}">
+        ${appIconMarkup(app)}
+        <span class="dock-tile-name">${escapeHtml(app.name)}</span>
+      </a>
+      <button type="button" class="dock-unpin" aria-label="Retirer ${escapeHtml(app.name)} du dock" title="Retirer">✕</button>
+    `;
+
+    tile.querySelector('.dock-unpin').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      togglePinApp(app.id);
+    });
+
+    tile.addEventListener('dragstart', (e) => {
+      draggedId = app.id;
+      tile.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', app.id);
+    });
+    tile.addEventListener('dragend', () => {
+      tile.classList.remove('dragging');
+      container.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+    });
+    tile.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (draggedId && draggedId !== app.id) tile.classList.add('drag-over');
+    });
+    tile.addEventListener('dragleave', () => tile.classList.remove('drag-over'));
+    tile.addEventListener('drop', (e) => {
+      e.preventDefault();
+      tile.classList.remove('drag-over');
+      const fromId = draggedId || e.dataTransfer.getData('text/plain');
+      if (!fromId || fromId === app.id) return;
+      const fromIdx = state.pinnedIds.indexOf(fromId);
+      const toIdx = state.pinnedIds.indexOf(app.id);
+      if (fromIdx < 0 || toIdx < 0) return;
+      state.pinnedIds.splice(fromIdx, 1);
+      state.pinnedIds.splice(toIdx, 0, fromId);
+      savePinnedIds();
+      renderPinnedDock();
+    });
+
+    container.appendChild(tile);
+  }
 }
 
 function renderHeader() {
@@ -526,11 +637,13 @@ function renderApps() {
       <div class="app-card-actions">
         <a class="btn-primary-sm btn-launch" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">Essayer ↗</a>
         <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">${app.forkable ? 'Personnaliser' : 'Fiche'}</button>
+        <button type="button" class="btn-pin" data-pin-id="${escapeHtml(app.id)}" aria-pressed="${String(state.pinnedIds.includes(app.id))}" title="${state.pinnedIds.includes(app.id) ? 'Retirer du dock' : 'Épingler dans mon dock'}" aria-label="Épingler ${escapeHtml(app.name)}">📌</button>
       </div>
     `;
 
     card.querySelector('[data-details-id]').addEventListener('click', () => openAppModal(app, false));
     card.querySelector('[data-open-visual]')?.addEventListener('click', () => openAppModal(app, false));
+    card.querySelector('[data-pin-id]')?.addEventListener('click', () => togglePinApp(app.id));
     grid.appendChild(card);
   }
 
@@ -553,6 +666,12 @@ function openAppModal(app, focusRemix = false) {
   document.getElementById('modal-app-desc').textContent = app.description || app.tagline;
 
   document.getElementById('modal-live-link').href = app.liveUrl;
+  const modalPinBtn = document.getElementById('modal-pin-btn');
+  if (modalPinBtn) {
+    const pinned = state.pinnedIds.includes(app.id);
+    modalPinBtn.setAttribute('aria-pressed', String(pinned));
+    modalPinBtn.textContent = pinned ? '📌 Épinglée' : '📌 Épingler';
+  }
   const repoLink = document.getElementById('modal-repo-link');
   repoLink.href = app.repoUrl || app.liveUrl;
   repoLink.hidden = !app.repoUrl;
@@ -1117,7 +1236,19 @@ installBtn?.addEventListener('click', async () => {
   installBtn.hidden = true;
 });
 
+// Pin from modal & clear dock
+document.getElementById('modal-pin-btn')?.addEventListener('click', () => {
+  if (state.activeApp) togglePinApp(state.activeApp.id);
+});
+document.getElementById('dock-clear-btn')?.addEventListener('click', () => {
+  state.pinnedIds = [];
+  savePinnedIds();
+  renderPinnedDock();
+  renderApps();
+});
+
 // Boot
+state.pinnedIds = loadPinnedIds();
 const params = new URLSearchParams(location.search);
 const customCatalogParam = params.get('catalog');
 loadData(customCatalogParam || './data/store.json', { restoreCustom: !customCatalogParam })

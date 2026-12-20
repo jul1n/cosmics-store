@@ -52,7 +52,8 @@
       "checks": [
         "Cibles tactiles ≥ 44×44 px sur mobile",
         "Raccourcis clavier et densité d'information optimisée sur PC",
-        "Support prefers-reduced-motion et contraste WCAG AA"
+        "Support prefers-reduced-motion et contraste WCAG AA",
+        "Installation PWA harmonisée sur Android/iOS via docs/pwa-install-snippet.js (?install=1)"
       ]
     }
   ],

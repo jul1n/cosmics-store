@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Essayez, personnalisez et partagez vos propres webapps gratuites sur PC &amp; Mobile.">
   <meta name="twitter:image" content="https://cosmics.fr/partage.png">
   <link rel="preload" href="data/store.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets/screenshots/slideslim-pc.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/screenshots/slideslim-pc.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -148,7 +148,7 @@
               <span class="device-tag">PC</span>
             </div>
             <div class="device-pc-screen shot-screen">
-              <img id="hero-pc-img" class="shot-img" src="assets/screenshots/slideslim-pc.jpg" width="1280" height="800" fetchpriority="high" alt="Capture PC de SlideSlim" loading="eager">
+              <img id="hero-pc-img" class="shot-img" src="assets/screenshots/slideslim-pc.webp" width="1280" height="800" fetchpriority="high" alt="Capture PC de SlideSlim" loading="eager">
               <div class="shot-caption">
                 <strong id="hero-pc-title">SlideSlim sur PC</strong>
                 <span id="hero-pc-rating" class="status-dot">Optimal</span>
@@ -159,7 +159,7 @@
           <div class="device-mobile">
             <div class="device-mobile-notch" aria-hidden="true"></div>
             <div class="device-mobile-screen shot-screen-mobile">
-              <img id="hero-mobile-img" class="shot-img-mobile" src="assets/screenshots/slideslim-mobile.jpg" width="390" height="844" fetchpriority="high" alt="Capture Mobile de SlideSlim" loading="eager">
+              <img id="hero-mobile-img" class="shot-img-mobile" src="assets/screenshots/slideslim-mobile.webp" width="390" height="844" fetchpriority="high" alt="Capture Mobile de SlideSlim" loading="eager">
               <div class="shot-caption-mobile">
                 <span class="device-tag">Mobile</span>
                 <span id="hero-mobile-rating" class="status-dot">Bon</span>
@@ -186,6 +186,17 @@
           <strong id="stat-fourth-val">0 €</strong>
           <span id="stat-fourth-label">Sans compte, ni publicité</span>
         </div>
+      </section>
+
+      <section id="pinned-dock" class="pinned-dock" aria-label="Mon dock d’applications épinglées" hidden>
+        <div class="dock-head">
+          <div>
+            <strong>📌 Mon dock d’apps</strong>
+            <span class="muted small">Lancez vos favorites en 1 clic · Glissez une icône pour réorganiser</span>
+          </div>
+          <button type="button" class="btn-link" id="dock-clear-btn">Vider</button>
+        </div>
+        <div id="dock-items" class="dock-items" role="list"></div>
       </section>
 
       <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
@@ -267,6 +278,7 @@
       <div class="modal-cta-bar">
         <a id="modal-live-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">Essayer l'application ↗</a>
         <a id="modal-scroll-remix" class="btn-secondary" href="#modal-remix-section">✨ Faire ma version</a>
+        <button id="modal-pin-btn" type="button" class="btn-outline" aria-pressed="false">📌 Épingler</button>
         <button id="modal-share-link" type="button" class="btn-outline">🔗 Partager</button>
         <a id="modal-repo-link" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">Code source ↗</a>
       </div>
