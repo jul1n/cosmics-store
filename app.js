@@ -347,6 +347,8 @@ function renderHero() {
   document.getElementById('hero-open-btn').href = app.liveUrl;
   document.getElementById('hero-remix-btn').onclick = () => openAppModal(app, true);
   document.getElementById('hero-details-btn').onclick = () => openAppModal(app, false);
+  const heroStage = document.querySelector('.hero-stage');
+  if (heroStage) heroStage.onclick = () => openAppModal(app, false);
 
   document.getElementById('hero-pc-url').textContent = app.liveUrl.replace(/^https?:\/\//, '');
   document.getElementById('hero-pc-title').textContent = `${app.name} sur PC`;
@@ -470,24 +472,23 @@ function renderApps() {
     const isFreeStatic = Boolean(app.hosting?.github_pages?.compatible);
     let chipsHtml = '';
     if (state.techMode) {
-      chipsHtml = Object.entries(app.hosting || {})
+      chipsHtml = `<div class="hosting-chips">${Object.entries(app.hosting || {})
         .filter(([, v]) => v.compatible)
         .map(([k]) => `<span class="host-chip">${HOSTING_LABELS[k]}</span>`)
-        .join('');
-    } else {
-      chipsHtml = isFreeStatic
-        ? `<span class="host-chip">☁ Publiable gratuitement</span>`
-        : `<span class="host-chip">🏠 Hébergement web PHP requis</span>`;
-      if (app.forkable) chipsHtml += `<span class="host-chip">✨ Personnalisable</span>`;
+        .join('')}</div>`;
     }
 
     const footerLine = state.techMode
       ? app.harness?.measured
         ? `Mesuré : ${Math.round(app.harness.measured.pcTransferredKb)} Ko · Mobile ${app.harness.measured.mobileOverflowPx}px débord.`
         : `Harnais : ~${app.harness?.estimatedSizeKb || 50} Ko · ${app.harness?.speed || 'Rapide'}`
-      : app.forkable
-        ? 'Gratuit · Sans compte · Libre à adapter'
-        : 'Gratuit · Sans compte · Données locales';
+      : isFreeStatic
+        ? app.forkable
+          ? '☁ Publiable gratuitement · ✨ Personnalisable'
+          : '☁ Publiable gratuitement · Sans compte'
+        : app.forkable
+          ? '🏠 Hébergement PHP · ✨ Personnalisable'
+          : '🏠 Hébergement PHP · Sans compte';
 
     const visualHtml = app.screenshots?.pc
       ? `
@@ -512,10 +513,10 @@ function renderApps() {
         <span class="device-badge ${pcClass}">🖥 PC : ${RATING_LABELS[app.devices?.pc?.rating] || 'OK'}</span>
         <span class="device-badge ${mobClass}">📱 Mobile : ${RATING_LABELS[app.devices?.mobile?.rating] || 'OK'}</span>
       </div>
-      <div class="hosting-chips">${chipsHtml}</div>
+      ${chipsHtml}
       <div class="harness-line">${escapeHtml(footerLine)}</div>
       <div class="app-card-actions">
-        <a class="btn-primary-sm" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">Essayer ↗</a>
+        <a class="btn-primary-sm btn-launch" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">Essayer ↗</a>
         <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">${app.forkable ? 'Personnaliser' : 'Fiche'}</button>
       </div>
     `;

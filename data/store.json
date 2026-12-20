@@ -71,7 +71,7 @@
       "id": "slideslim",
       "name": "SlideSlim",
       "tagline": "Compressez les images de vos PowerPoint à leur taille utile, 100 % dans le navigateur.",
-      "description": "Allégez vos présentations PPTX sans jamais envoyer vos fichiers sur un serveur. SlideSlim analyse chaque image selon sa taille réelle affichée sur la diapositive et la recompressse localement en quelques secondes.",
+      "description": "Allégez vos présentations PPTX sans jamais envoyer vos fichiers sur un serveur. SlideSlim analyse chaque image selon sa taille réelle affichée sur la diapositive et la recompresse localement en quelques secondes.",
       "category": "outils",
       "featured": true,
       "featuredRank": 1,
