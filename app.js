@@ -28,20 +28,74 @@ const RATING_LABELS = {
   'a-ameliorer': 'À améliorer (PR bienvenue)',
 };
 
+const CANONICAL_STORE_BASE = 'https://jul1n.github.io/cosmics-store/';
+const CUSTOM_STORE_KEY = 'cosmics-custom-store-v1';
+
 const normalize = (str) =>
   String(str || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
+function safeHttpUrl(url, fallback = '#') {
+  if (!url || typeof url !== 'string') return fallback;
+  try {
+    const parsed = new URL(url.trim());
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    // Reject invalid or non-HTTP(S) URLs (e.g. javascript:, data:)
+  }
+  return fallback;
+}
+
+function safeColor(color, fallback) {
+  if (typeof color === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(color.trim())) {
+    return color.trim();
+  }
+  return fallback;
+}
+
 function resolveUrl(relPath, baseCatalogUrl) {
-  if (!relPath) return '';
-  if (/^https?:\/\//i.test(relPath)) return relPath;
+  if (!relPath || typeof relPath !== 'string') return '';
+  const trimmed = relPath.trim();
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return '';
+  if (/^https?:\/\//i.test(trimmed)) return safeHttpUrl(trimmed, '');
   try {
     const absBase = new URL(baseCatalogUrl, location.href);
-    return new URL(relPath, absBase).href;
+    const resolved = new URL(trimmed, absBase);
+    if (resolved.protocol === 'https:' || resolved.protocol === 'http:') {
+      return resolved.href;
+    }
   } catch {
-    return relPath;
+    return '';
+  }
+  return '';
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
   }
 }
 
@@ -65,6 +119,10 @@ function hydrateStoreEntry(data, catalogUrl, trust = 'verified', enabled = true)
     categories: data.categories || [],
     apps: data.apps.map((app) => ({
       ...app,
+      liveUrl: safeHttpUrl(app.liveUrl, '#'),
+      repoUrl: app.repoUrl ? safeHttpUrl(app.repoUrl, '') : '',
+      accent: safeColor(app.accent, '#247958'),
+      iconBg: safeColor(app.iconBg, '#e4f2eb'),
       _federatedKey: `${data.store.id}::${app.id}`,
       _sourceStore: {
         id: data.store.id,
@@ -117,7 +175,7 @@ function getMergedCategories() {
   return [...map.values()];
 }
 
-async function loadData(catalogUrl = './data/store.json') {
+async function loadData(catalogUrl = './data/store.json', { restoreCustom = true } = {}) {
   const [storeRes, harnessRes] = await Promise.all([
     fetch(catalogUrl),
     fetch('./data/harness.json'),
@@ -129,10 +187,32 @@ async function loadData(catalogUrl = './data/store.json') {
   if (harnessRes.ok) state.harness = await harnessRes.json();
 
   state.stores.clear();
-  hydrateStoreEntry(primaryData, catalogUrl, 'verified', true);
 
-  const peers = primaryData.federation?.peers || [];
-  await Promise.all(peers.map((peer) => fetchAndRegisterPeer(peer, false)));
+  let restoredCustom = false;
+  if (restoreCustom && catalogUrl === './data/store.json') {
+    try {
+      const savedRaw = localStorage.getItem(CUSTOM_STORE_KEY);
+      if (savedRaw) {
+        const savedCatalog = JSON.parse(savedRaw);
+        validateCatalog(savedCatalog);
+        state.primaryCatalog = savedCatalog;
+        state.isCustomPreview = true;
+        hydrateStoreEntry(savedCatalog, './data/store.json', 'verified', true);
+        restoredCustom = true;
+      }
+    } catch {
+      try {
+        localStorage.removeItem(CUSTOM_STORE_KEY);
+      } catch {}
+    }
+  }
+
+  if (!restoredCustom) {
+    state.isCustomPreview = false;
+    hydrateStoreEntry(primaryData, catalogUrl, 'verified', true);
+    const peers = primaryData.federation?.peers || [];
+    await Promise.all(peers.map((peer) => fetchAndRegisterPeer(peer, false)));
+  }
 
   renderAll();
   renderHarnessModal();
@@ -215,7 +295,7 @@ function renderCategories() {
     btn.type = 'button';
     btn.className = 'cat-btn';
     btn.setAttribute('aria-pressed', String(state.category === cat.id));
-    btn.innerHTML = `<span>${cat.icon || '•'} ${cat.label}</span><span class="cat-count">${count}</span>`;
+    btn.innerHTML = `<span>${escapeHtml(cat.icon || '•')} ${escapeHtml(cat.label)}</span><span class="cat-count">${count}</span>`;
     btn.addEventListener('click', () => {
       state.category = cat.id;
       renderCategories();
@@ -230,12 +310,17 @@ function getEffectiveSizeKb(app) {
 }
 
 function renderHero() {
+  const heroSection = document.querySelector('.hero-store');
   const all = getAllActiveApps();
   let featured = all
     .filter((a) => a.featured)
     .sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99));
   if (!featured.length) featured = all.slice(0, 5);
-  if (!featured.length) return;
+  if (!featured.length) {
+    if (heroSection) heroSection.hidden = true;
+    return;
+  }
+  if (heroSection) heroSection.hidden = false;
 
   const app = featured[state.heroIndex % featured.length];
   setAppIconElement(document.getElementById('hero-icon'), app);
@@ -408,8 +493,8 @@ function renderApps() {
       ? `
       <div class="card-visual" data-open-visual="${escapeHtml(app._federatedKey)}" title="Voir la fiche PC & Mobile">
         ${multipleStoresActive ? `<span class="card-source-pill">${escapeHtml(app._sourceStore.name)}</span>` : ''}
-        <img class="card-shot-pc" src="${app.screenshots.pc}" alt="Capture PC de ${escapeHtml(app.name)}" loading="lazy">
-        ${app.screenshots.mobile ? `<img class="card-shot-mobile" src="${app.screenshots.mobile}" alt="Capture Mobile de ${escapeHtml(app.name)}" loading="lazy">` : ''}
+        <img class="card-shot-pc" src="${escapeHtml(app.screenshots.pc)}" alt="Capture PC de ${escapeHtml(app.name)}" loading="lazy">
+        ${app.screenshots.mobile ? `<img class="card-shot-mobile" src="${escapeHtml(app.screenshots.mobile)}" alt="Capture Mobile de ${escapeHtml(app.name)}" loading="lazy">` : ''}
       </div>`
       : '';
 
@@ -430,7 +515,7 @@ function renderApps() {
       <div class="hosting-chips">${chipsHtml}</div>
       <div class="harness-line">${escapeHtml(footerLine)}</div>
       <div class="app-card-actions">
-        <a class="btn-primary-sm" href="${app.liveUrl}" target="_blank" rel="noopener">Essayer ↗</a>
+        <a class="btn-primary-sm" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">Essayer ↗</a>
         <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">${app.forkable ? 'Personnaliser' : 'Fiche'}</button>
       </div>
     `;
@@ -482,6 +567,8 @@ function openAppModal(app, focusRemix = false) {
     .join('');
 
   document.getElementById('toggle-live-iframe').textContent = 'Tester en direct ici (aperçu interactif)';
+  const iframeHint = document.getElementById('live-iframe-hint');
+  if (iframeHint) iframeHint.hidden = true;
 
   // Guided Remix section
   document.getElementById('modal-customize-tip').textContent =
@@ -553,7 +640,7 @@ function renderStaticViewports(app) {
 
   if (app.screenshots?.pc) {
     pcVp.classList.add('has-shot');
-    pcVp.innerHTML = `<img class="modal-shot-pc" src="${app.screenshots.pc}" alt="Capture réelle PC de ${escapeHtml(app.name)}">`;
+    pcVp.innerHTML = `<img class="modal-shot-pc" src="${escapeHtml(app.screenshots.pc)}" alt="Capture réelle PC de ${escapeHtml(app.name)}">`;
   } else {
     pcVp.classList.remove('has-shot');
     pcVp.innerHTML = `<p class="eyebrow">APERÇU BUREAU</p><p style="font-weight:600">${escapeHtml(app.name)}</p><p class="muted small">${escapeHtml(app.devices?.pc?.previewNotes || app.tagline)}</p>`;
@@ -561,7 +648,7 @@ function renderStaticViewports(app) {
 
   if (app.screenshots?.mobile) {
     mobVp.classList.add('has-shot');
-    mobVp.innerHTML = `<img class="modal-shot-mobile" src="${app.screenshots.mobile}" alt="Capture réelle Mobile de ${escapeHtml(app.name)}">`;
+    mobVp.innerHTML = `<img class="modal-shot-mobile" src="${escapeHtml(app.screenshots.mobile)}" alt="Capture réelle Mobile de ${escapeHtml(app.name)}">`;
   } else {
     mobVp.classList.remove('has-shot');
     mobVp.innerHTML = `<p class="eyebrow">APERÇU MOBILE</p><p style="font-weight:600">${escapeHtml(app.name)}</p><p class="muted small">${escapeHtml(app.devices?.mobile?.previewNotes || app.tagline)}</p>`;
@@ -641,7 +728,14 @@ function renderCustomAppsList() {
   updateBuilderCount();
 }
 
-function buildCustomStoreJson() {
+function toPortableAssetUrl(relPath) {
+  if (!relPath) return '';
+  if (/^https?:\/\//i.test(relPath)) return safeHttpUrl(relPath, '');
+  const clean = relPath.replace(/^\.\.\//, '').replace(/^\.\//, '');
+  return new URL(clean, CANONICAL_STORE_BASE).href;
+}
+
+function buildCustomStoreJson({ portableAssets = false } = {}) {
   const name = document.getElementById('builder-store-name').value.trim() || 'Mon Store Open Source';
   const owner = document.getElementById('builder-owner-name').value.trim() || 'Créateur';
   const tagline =
@@ -649,7 +743,22 @@ function buildCustomStoreJson() {
     'Ma sélection personnelle de webapps gratuites, libres et personnalisables.';
   const slug = normalize(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mon-store';
 
-  const picked = state.originalCatalog.apps.filter((a) => state.builderSelectedIds.has(a.id));
+  const picked = state.originalCatalog.apps
+    .filter((a) => state.builderSelectedIds.has(a.id))
+    .map((a) => {
+      if (!portableAssets) return a;
+      return {
+        ...a,
+        iconUrl: a.iconUrl ? toPortableAssetUrl(a.iconUrl) : undefined,
+        screenshots: a.screenshots
+          ? {
+              ...a.screenshots,
+              pc: a.screenshots.pc ? toPortableAssetUrl(a.screenshots.pc) : undefined,
+              mobile: a.screenshots.mobile ? toPortableAssetUrl(a.screenshots.mobile) : undefined,
+            }
+          : undefined,
+      };
+    });
   const combinedApps = [...state.builderCustomApps, ...picked];
 
   return {
@@ -680,18 +789,20 @@ function buildCustomStoreJson() {
 }
 
 function appIconMarkup(app) {
+  const bg = safeColor(app.iconBg, '#e4f2eb');
+  const fg = safeColor(app.accent, '#247958');
   if (app.iconUrl) {
-    return `<div class="app-icon has-img" style="background:${app.iconBg || '#e4f2eb'};color:${app.accent || '#247958'}"><img class="app-icon-img" src="${app.iconUrl}" alt="" loading="lazy"></div>`;
+    return `<div class="app-icon has-img" style="background:${bg};color:${fg}"><img class="app-icon-img" src="${escapeHtml(app.iconUrl)}" alt="" loading="lazy"></div>`;
   }
-  return `<div class="app-icon" style="background:${app.iconBg || '#e4f2eb'};color:${app.accent || '#247958'}">${escapeHtml(app.iconGlyph || app.name.slice(0, 2).toUpperCase())}</div>`;
+  return `<div class="app-icon" style="background:${bg};color:${fg}">${escapeHtml(app.iconGlyph || app.name.slice(0, 2).toUpperCase())}</div>`;
 }
 
 function setAppIconElement(el, app) {
-  el.style.background = app.iconBg || '#e4f2eb';
-  el.style.color = app.accent || '#247958';
+  el.style.background = safeColor(app.iconBg, '#e4f2eb');
+  el.style.color = safeColor(app.accent, '#247958');
   if (app.iconUrl) {
     el.classList.add('has-img');
-    el.innerHTML = `<img class="app-icon-img" src="${app.iconUrl}" alt="">`;
+    el.innerHTML = `<img class="app-icon-img" src="${escapeHtml(app.iconUrl)}" alt="">`;
   } else {
     el.classList.remove('has-img');
     el.textContent = app.iconGlyph || app.name.slice(0, 2).toUpperCase();
@@ -762,6 +873,15 @@ document.querySelectorAll('dialog.modal').forEach((dlg) => {
   });
 });
 
+document.getElementById('app-modal')?.addEventListener('close', () => {
+  const url = new URL(location.href);
+  if (url.searchParams.has('app') || url.searchParams.has('remix')) {
+    url.searchParams.delete('app');
+    url.searchParams.delete('remix');
+    history.replaceState({}, '', url);
+  }
+});
+
 document.querySelectorAll('[data-preview-mode]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const mode = btn.dataset.previewMode;
@@ -774,21 +894,40 @@ document.querySelectorAll('[data-preview-mode]').forEach((btn) => {
 
 document.getElementById('toggle-live-iframe').addEventListener('click', (e) => {
   if (!state.activeApp) return;
+  const iframeHint = document.getElementById('live-iframe-hint');
   if (!state.liveIframeLoaded) {
-    const url = state.activeApp.liveUrl;
+    const url = safeHttpUrl(state.activeApp.liveUrl, '');
+    if (!url) return;
+    let isSameOrigin = false;
+    try {
+      isSameOrigin = new URL(url).origin === location.origin;
+    } catch {}
+    const sandboxAttr = isSameOrigin ? 'allow-scripts allow-forms' : 'allow-scripts allow-same-origin allow-forms';
     const pcVp = document.getElementById('modal-pc-viewport');
     const mobVp = document.getElementById('modal-mobile-viewport');
     pcVp.classList.add('has-shot');
     mobVp.classList.add('has-shot');
-    pcVp.innerHTML = `<iframe src="${url}" title="Aperçu PC ${escapeHtml(state.activeApp.name)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>`;
-    mobVp.innerHTML = `<iframe src="${url}" title="Aperçu Mobile ${escapeHtml(state.activeApp.name)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>`;
+    pcVp.innerHTML = `<iframe src="${escapeHtml(url)}" title="Aperçu PC ${escapeHtml(state.activeApp.name)}" loading="lazy" referrerpolicy="no-referrer" sandbox="${sandboxAttr}"></iframe>`;
+    mobVp.innerHTML = `<iframe src="${escapeHtml(url)}" title="Aperçu Mobile ${escapeHtml(state.activeApp.name)}" loading="lazy" referrerpolicy="no-referrer" sandbox="${sandboxAttr}"></iframe>`;
     state.liveIframeLoaded = true;
+    if (iframeHint) iframeHint.hidden = false;
     e.target.textContent = 'Revenir aux captures statiques';
   } else {
     renderStaticViewports(state.activeApp);
     state.liveIframeLoaded = false;
+    if (iframeHint) iframeHint.hidden = true;
     e.target.textContent = 'Tester en direct ici (aperçu interactif)';
   }
+});
+
+// Share direct deep-link (?app=<id>)
+document.getElementById('modal-share-link')?.addEventListener('click', async (e) => {
+  if (!state.activeApp) return;
+  const shareUrl = new URL(location.href);
+  shareUrl.searchParams.set('app', state.activeApp.id);
+  const ok = await copyText(shareUrl.href);
+  e.target.textContent = ok ? 'Lien copié ✓' : 'Impossible de copier';
+  setTimeout(() => (e.target.textContent = '🔗 Partager'), 2000);
 });
 
 // Copy AI Remix Prompt
@@ -798,8 +937,8 @@ document.getElementById('modal-copy-prompt').addEventListener('click', async (e)
   const prompt = `Je veux créer ma propre version personnalisée de "${app.name}" à partir de son projet open-source (${app.repoUrl || app.liveUrl}).
 Idée de départ : ${app.contribute?.customizeTip || app.tagline}
 Guide-moi étape par étape, en français simple et sans jargon technique, pour l'adapter à mon besoin et la mettre en ligne gratuitement sur GitHub Pages.`;
-  await navigator.clipboard.writeText(prompt);
-  e.target.textContent = 'Prompt copié ✓ Collez-le dans votre IA';
+  const ok = await copyText(prompt);
+  e.target.textContent = ok ? 'Prompt copié ✓ Collez-le dans votre IA' : 'Copie impossible sur ce navigateur';
   setTimeout(() => (e.target.textContent = '✨ Copier un prompt IA pour la personnaliser'), 2500);
 });
 
@@ -819,8 +958,8 @@ document.getElementById('modal-add-to-my-store').addEventListener('click', (e) =
 document.getElementById('modal-copy-json').addEventListener('click', async (e) => {
   if (!state.activeApp) return;
   const { _federatedKey, _sourceStore, ...cleanApp } = state.activeApp;
-  await navigator.clipboard.writeText(JSON.stringify(cleanApp, null, 2));
-  e.target.textContent = 'JSON copié ✓';
+  const ok = await copyText(JSON.stringify(cleanApp, null, 2));
+  e.target.textContent = ok ? 'JSON copié ✓' : 'Copie impossible';
   setTimeout(() => (e.target.textContent = 'Copier la fiche JSON'), 1800);
 });
 
@@ -830,8 +969,8 @@ document.getElementById('copy-mcp-config').addEventListener('click', async (e) =
     null,
     2
   );
-  await navigator.clipboard.writeText(snippet);
-  e.target.textContent = 'Configuration copiée ✓';
+  const ok = await copyText(snippet);
+  e.target.textContent = ok ? 'Configuration copiée ✓' : 'Copie impossible';
   setTimeout(() => (e.target.textContent = 'Copier la configuration MCP'), 1800);
 });
 
@@ -840,9 +979,28 @@ document.getElementById('builder-add-app-btn').addEventListener('click', () => {
   const nameEl = document.getElementById('builder-new-name');
   const urlEl = document.getElementById('builder-new-url');
   const tagEl = document.getElementById('builder-new-tagline');
+  const errEl = document.getElementById('builder-add-error');
   const name = nameEl.value.trim();
-  const liveUrl = urlEl.value.trim();
-  if (!name || !liveUrl) return;
+  let rawUrl = urlEl.value.trim();
+
+  if (!name || !rawUrl) {
+    if (errEl) {
+      errEl.textContent = 'Indiquez au moins le nom et le lien web de votre application.';
+      errEl.hidden = false;
+    }
+    return;
+  }
+  if (!/^https?:\/\//i.test(rawUrl)) rawUrl = `https://${rawUrl}`;
+  const liveUrl = safeHttpUrl(rawUrl, '');
+  if (!liveUrl) {
+    if (errEl) {
+      errEl.textContent = 'Le lien doit être une adresse web valide (ex : https://mon-app.fr).';
+      errEl.hidden = false;
+    }
+    return;
+  }
+  if (errEl) errEl.hidden = true;
+
   const tagline = tagEl.value.trim() || 'Application ajoutée dans mon store personnalisé.';
   state.builderCustomApps.push({
     id: `custom-${Date.now()}`,
@@ -880,14 +1038,14 @@ document.getElementById('builder-add-app-btn').addEventListener('click', () => {
 });
 
 document.getElementById('builder-preview-btn').addEventListener('click', () => {
-  const customStore = buildCustomStoreJson();
+  const customStore = buildCustomStoreJson({ portableAssets: false });
   state.primaryCatalog = customStore;
   state.isCustomPreview = true;
   state.heroIndex = 0;
   state.stores.clear();
   hydrateStoreEntry(customStore, './data/store.json', 'verified', true);
   try {
-    localStorage.setItem('cosmics-custom-store-v1', JSON.stringify(customStore));
+    localStorage.setItem(CUSTOM_STORE_KEY, JSON.stringify(customStore));
   } catch {}
   document.getElementById('builder-modal').close();
   resetFilters();
@@ -895,7 +1053,7 @@ document.getElementById('builder-preview-btn').addEventListener('click', () => {
 });
 
 document.getElementById('builder-download-btn').addEventListener('click', () => {
-  const customStore = buildCustomStoreJson();
+  const customStore = buildCustomStoreJson({ portableAssets: true });
   const blob = new Blob([JSON.stringify(customStore, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -907,9 +1065,9 @@ document.getElementById('builder-download-btn').addEventListener('click', () => 
 document.getElementById('exit-custom-store-btn').addEventListener('click', () => {
   state.isCustomPreview = false;
   try {
-    localStorage.removeItem('cosmics-custom-store-v1');
+    localStorage.removeItem(CUSTOM_STORE_KEY);
   } catch {}
-  loadData('./data/store.json');
+  loadData('./data/store.json', { restoreCustom: false });
 });
 
 document.getElementById('custom-store-form').addEventListener('submit', async (e) => {
@@ -952,6 +1110,17 @@ installBtn?.addEventListener('click', async () => {
 
 // Boot
 const params = new URLSearchParams(location.search);
-loadData(params.get('catalog') || './data/store.json').catch((err) => {
-  document.getElementById('apps-grid').innerHTML = `<p class="muted">Erreur de chargement du catalogue (${escapeHtml(err.message)}).</p>`;
-});
+const customCatalogParam = params.get('catalog');
+loadData(customCatalogParam || './data/store.json', { restoreCustom: !customCatalogParam })
+  .then(() => {
+    const requestedApp = params.get('app');
+    if (requestedApp) {
+      const target = getAllActiveApps().find((a) => a.id === requestedApp);
+      if (target) openAppModal(target, params.get('remix') === '1');
+    } else if (params.get('builder') === '1') {
+      document.getElementById('builder-modal')?.showModal();
+    }
+  })
+  .catch((err) => {
+    document.getElementById('apps-grid').innerHTML = `<p class="muted">Erreur de chargement du catalogue (${escapeHtml(err.message)}).</p>`;
+  });

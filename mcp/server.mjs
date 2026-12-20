@@ -18,7 +18,20 @@ function loadJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
-function loadStoreWithPeers(includePeers = false) {
+async function fetchRemotePeer(catalogUrl) {
+  const parsed = new URL(catalogUrl);
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+  const res = await fetch(parsed.href, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (!data?.store?.id || !data?.store?.name || !Array.isArray(data.apps)) return null;
+  return data;
+}
+
+async function loadStoreWithPeers(includePeers = false) {
   const primary = loadJson(STORE_PATH);
   const stores = [
     {
@@ -32,24 +45,31 @@ function loadStoreWithPeers(includePeers = false) {
   ];
 
   if (includePeers && Array.isArray(primary.federation?.peers)) {
-    for (const peer of primary.federation.peers) {
-      if (peer.catalogUrl && !peer.catalogUrl.startsWith('http')) {
-        try {
+    const peerPromises = primary.federation.peers.map(async (peer) => {
+      if (!peer.catalogUrl) return null;
+      try {
+        let peerData = null;
+        if (/^https?:\/\//i.test(peer.catalogUrl)) {
+          peerData = await fetchRemotePeer(peer.catalogUrl);
+        } else {
           const peerPath = resolve(dirname(STORE_PATH), '..', peer.catalogUrl.replace(/^\.\//, ''));
-          const peerData = loadJson(peerPath);
-          stores.push({
-            id: peerData.store.id,
-            name: peerData.store.name,
-            owner: peerData.store.owner?.name || peer.owner || 'Communauté',
-            trust: peer.trust || 'community',
-            protocolVersion: peerData.protocolVersion || 'cosmics-store/1.0',
-            apps: peerData.apps.map((a) => ({ ...a, _storeId: peerData.store.id, _storeName: peerData.store.name })),
-          });
-        } catch {
-          // Ignore unavailable local peer
+          peerData = loadJson(peerPath);
         }
+        if (!peerData?.store?.id || !Array.isArray(peerData.apps)) return null;
+        return {
+          id: peerData.store.id,
+          name: peerData.store.name,
+          owner: peerData.store.owner?.name || peer.owner || 'Communauté',
+          trust: peer.trust || 'community',
+          protocolVersion: peerData.protocolVersion || 'cosmics-store/1.0',
+          apps: peerData.apps.map((a) => ({ ...a, _storeId: peerData.store.id, _storeName: peerData.store.name })),
+        };
+      } catch {
+        return null;
       }
-    }
+    });
+    const resolvedPeers = (await Promise.all(peerPromises)).filter(Boolean);
+    stores.push(...resolvedPeers);
   }
   return { primary, stores };
 }
@@ -133,11 +153,12 @@ const RESOURCES = [
   },
 ];
 
-function handleToolCall(name, args = {}) {
-  const { primary: store, stores } = loadStoreWithPeers(Boolean(args.includePeers));
+async function handleToolCall(name, args = {}) {
+  const needPeers = Boolean(args.includePeers) || name === 'list_federated_stores' || name === 'get_app_details';
+  const { stores } = await loadStoreWithPeers(needPeers);
 
   if (name === 'list_federated_stores') {
-    const all = loadStoreWithPeers(true).stores.map((s) => ({
+    const all = stores.map((s) => ({
       id: s.id,
       name: s.name,
       owner: s.owner,
@@ -187,11 +208,14 @@ function handleToolCall(name, args = {}) {
   }
 
   if (name === 'get_app_details') {
-    const app = store.apps.find((a) => a.id === args.appId);
+    const allApps = stores.flatMap((s) => s.apps);
+    const app = allApps.find(
+      (a) => a.id === args.appId || `${a._storeId}::${a.id}` === args.appId
+    );
     if (!app) {
       return {
         isError: true,
-        content: [{ type: 'text', text: `Application introuvable: ${args.appId}. IDs disponibles: ${store.apps.map((a) => a.id).join(', ')}` }],
+        content: [{ type: 'text', text: `Application introuvable: ${args.appId}. IDs disponibles: ${allApps.map((a) => a.id).join(', ')}` }],
       };
     }
     return { content: [{ type: 'text', text: JSON.stringify(app, null, 2) }] };
@@ -256,7 +280,7 @@ function send(msg) {
 
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 
-rl.on('line', (line) => {
+rl.on('line', async (line) => {
   if (!line.trim()) return;
   let req;
   try {
@@ -276,13 +300,14 @@ rl.on('line', (line) => {
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {}, resources: {} },
-          serverInfo: { name: 'cosmics-store-mcp', version: '0.1.0' },
+          serverInfo: { name: 'cosmics-store-mcp', version: '0.2.0' },
         },
       });
     } else if (method === 'tools/list') {
       send({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
     } else if (method === 'tools/call') {
-      send({ jsonrpc: '2.0', id, result: handleToolCall(params?.name, params?.arguments) });
+      const result = await handleToolCall(params?.name, params?.arguments);
+      send({ jsonrpc: '2.0', id, result });
     } else if (method === 'resources/list') {
       send({ jsonrpc: '2.0', id, result: { resources: RESOURCES } });
     } else if (method === 'resources/read') {

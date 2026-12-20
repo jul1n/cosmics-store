@@ -1,4 +1,4 @@
-const CACHE = 'cosmics-store-v2';
+const CACHE = 'cosmics-store-v3';
 const CORE = ['./', './index.html', './style.css', './app.js', './data/store.json', './data/harness.json'];
 
 self.addEventListener('install', (e) => {

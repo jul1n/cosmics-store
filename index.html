@@ -263,9 +263,10 @@
 
     <div class="modal-body">
       <div class="modal-cta-bar">
-        <a id="modal-live-link" class="btn-primary" href="#" target="_blank" rel="noopener">Essayer l'application ↗</a>
+        <a id="modal-live-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">Essayer l'application ↗</a>
         <a id="modal-scroll-remix" class="btn-secondary" href="#modal-remix-section">✨ Faire ma version</a>
-        <a id="modal-repo-link" class="btn-outline" href="#" target="_blank" rel="noopener">Code source ↗</a>
+        <button id="modal-share-link" type="button" class="btn-outline">🔗 Partager</button>
+        <a id="modal-repo-link" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">Code source ↗</a>
       </div>
 
       <p id="modal-app-desc" class="modal-desc"></p>
@@ -317,6 +318,9 @@
           <button id="toggle-live-iframe" type="button" class="btn-outline">Tester en direct ici (aperçu interactif)</button>
           <span class="muted small">Chargé uniquement à la demande pour garder la page ultra-rapide.</span>
         </div>
+        <p id="live-iframe-hint" class="iframe-hint muted small" hidden>
+          Si l’aperçu reste vide, cette application refuse l’affichage intégré par sécurité — utilisez le bouton <strong>Essayer l’application ↗</strong> ci-dessus.
+        </p>
       </section>
 
       <!-- "Faire ma version" Guided Remix Section -->
@@ -388,6 +392,7 @@
             <input id="builder-new-url" type="url" placeholder="Lien web (https://…)">
             <input id="builder-new-tagline" type="text" placeholder="À quoi sert-elle en 1 phrase ?">
             <button type="button" class="btn-outline" id="builder-add-app-btn">+ Ajouter cette app à ma sélection</button>
+            <p id="builder-add-error" class="field-error" role="alert" hidden></p>
           </div>
           <ul id="builder-custom-apps-list" class="custom-apps-list"></ul>
         </div>
@@ -404,8 +409,19 @@
       <div class="builder-footer-bar">
         <button type="button" class="btn-primary" id="builder-preview-btn">✨ Prévisualiser mon store maintenant</button>
         <button type="button" class="btn-secondary" id="builder-download-btn">Télécharger mon store.json</button>
-        <a class="btn-outline" href="https://github.com/jul1n/cosmics-store/generate" target="_blank" rel="noopener">Publier gratuitement sur GitHub Pages ↗</a>
+        <a class="btn-outline" href="https://github.com/jul1n/cosmics-store/generate" target="_blank" rel="noopener noreferrer">Publier gratuitement sur GitHub Pages ↗</a>
       </div>
+
+      <details class="tech-details">
+        <summary>📖 Comment mettre votre store en ligne gratuitement en 3 étapes</summary>
+        <div class="tech-details-body">
+          <ol class="publish-steps">
+            <li>Cliquez sur <strong>Télécharger mon store.json</strong> ci-dessus.</li>
+            <li>Cliquez sur <strong>Publier gratuitement sur GitHub Pages ↗</strong> pour dupliquer le modèle dans votre compte GitHub.</li>
+            <li>Dans votre nouveau dépôt, remplacez le fichier <code>data/store.json</code> par le vôtre puis activez <em>Settings → Pages → Branch: main</em>. Votre store est en ligne !</li>
+          </ol>
+        </div>
+      </details>
 
       <details class="tech-details">
         <summary>🔗 Avancé : fédérer un store distant par URL (protocole cosmics-store/1.0)</summary>
