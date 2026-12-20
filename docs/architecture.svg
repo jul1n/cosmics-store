@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" role="img" aria-label="Architecture Cosmics Store : Vitrine Grand Public, Atelier Tech, Fédération et MCP">
+  <defs>
+    <style>
+      .bg { fill: #f4f5f0; }
+      .card { fill: #ffffff; stroke: #cfd6c9; stroke-width: 1.5; rx: 14; }
+      .card-accent { fill: #eaf6ee; stroke: #247958; stroke-width: 1.8; rx: 14; }
+      .card-dark { fill: #151918; stroke: #2c3531; stroke-width: 1.5; rx: 14; }
+      .title { font: 700 15px system-ui, -apple-system, sans-serif; fill: #151918; }
+      .title-w { font: 700 15px system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .eyebrow { font: 700 10px system-ui, -apple-system, sans-serif; fill: #247958; letter-spacing: 1.2px; }
+      .eyebrow-w { font: 700 10px system-ui, -apple-system, sans-serif; fill: #c5f277; letter-spacing: 1.2px; }
+      .body { font: 400 12.5px system-ui, -apple-system, sans-serif; fill: #39423c; }
+      .body-w { font: 400 12.5px system-ui, -apple-system, sans-serif; fill: #d5ded8; }
+      .arrow { stroke: #247958; stroke-width: 2; fill: none; marker-end: url(#ah); }
+      .arrow-dash { stroke: #58615b; stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; marker-end: url(#ah-gray); }
+    </style>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#247958"/>
+    </marker>
+    <marker id="ah-gray" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#58615b"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="410" rx="18" class="bg"/>
+
+  <!-- Level 1: Public Storefront -->
+  <rect x="28" y="24" width="560" height="146" class="card-accent"/>
+  <text x="48" y="50" class="eyebrow">NIVEAU 1 · VITRINE GRAND PUBLIC (ZÉRO JARGON)</text>
+  <text x="48" y="74" class="title">Cosmics Store — PC &amp; Mobile (100 % statique, PWA, 0 dépendance)</text>
+  <text x="48" y="98" class="body">• Vraies captures PC (1280×800) &amp; Mobile (390×844) + icônes réelles</text>
+  <text x="48" y="119" class="body">• Parcours « ✨ Faire ma version » (prompt IA + fork GitHub) &amp; liens ?app=&lt;id&gt;</text>
+  <text x="48" y="140" class="body">• Créateur visuel de Store en 3 min (aperçu localStorage + export store.json)</text>
+
+  <!-- Level 2: Tech & AI Drawer -->
+  <rect x="28" y="218" width="560" height="164" class="card"/>
+  <text x="48" y="244" class="eyebrow">NIVEAU 2 · ATELIER TECH &amp; IA (À LA DEMANDE)</text>
+  <text x="48" y="268" class="title">Harnais frugal · Hébergement · Protocole fédéré cosmics-store/1.0</text>
+  <text x="48" y="292" class="body">• data/store.json + data/store.schema.json + .well-known/cosmics-store.json</text>
+  <text x="48" y="313" class="body">• Matrice : GitHub Pages · Espace mutualisé (PHP) · VPS · Local/Hors-ligne</text>
+  <text x="48" y="334" class="body">• Harnais mesuré (data/harness.json + scripts/capture_store.py)</text>
+  <text x="48" y="355" class="body">• Sécurité : validation stricte URLs/XSS + CI GitHub Actions (test_store.mjs)</text>
+
+  <!-- Arrow Level 1 <-> Level 2 -->
+  <path d="M 308 170 L 308 214" class="arrow"/>
+  <text x="320" y="197" class="body" font-weight="600">Toggle « ⚙ Mode Tech &amp; IA »</text>
+
+  <!-- Right Top: Federated Stores -->
+  <rect x="632" y="24" width="260" height="146" class="card"/>
+  <text x="652" y="50" class="eyebrow">FÉDÉRATION SANS SERVEUR</text>
+  <text x="652" y="74" class="title">Stores pairs (GitHub Pages)</text>
+  <text x="652" y="98" class="body">• Chacun duplique le template</text>
+  <text x="652" y="119" class="body">• Fusion côté navigateur (CORS)</text>
+  <text x="652" y="140" class="body">• ?catalog=URL_STORE_JSON</text>
+
+  <!-- Right Bottom: LLM & MCP -->
+  <rect x="632" y="218" width="260" height="164" class="card-dark"/>
+  <text x="652" y="244" class="eyebrow-w">ACCÈS AGENTS &amp; LLM</text>
+  <text x="652" y="268" class="title-w">llms.txt + Serveur MCP</text>
+  <text x="652" y="292" class="body-w">• mcp/server.mjs (Node, 0 dép.)</text>
+  <text x="652" y="313" class="body-w">• list_apps (local + pairs HTTPS)</text>
+  <text x="652" y="334" class="body-w">• get_app_details &amp; get_harness</text>
+  <text x="652" y="355" class="body-w">• scaffold_app_entry</text>
+
+  <!-- Horizontal Arrows -->
+  <path d="M 588 97 L 628 97" class="arrow"/>
+  <path d="M 588 300 L 628 300" class="arrow-dash"/>
+</svg>

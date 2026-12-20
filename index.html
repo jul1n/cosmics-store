@@ -23,6 +23,8 @@
   <meta name="twitter:title" content="Cosmics Store — Des webapps gratuites, libres et personnalisables">
   <meta name="twitter:description" content="Essayez, personnalisez et partagez vos propres webapps gratuites sur PC &amp; Mobile.">
   <meta name="twitter:image" content="https://cosmics.fr/partage.png">
+  <link rel="preload" href="data/store.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/screenshots/slideslim-pc.jpg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -126,10 +128,10 @@
             <div id="hero-icon" class="app-icon app-icon-lg" aria-hidden="true">SL</div>
             <div>
               <h1 id="hero-app-title">SlideSlim</h1>
-              <p id="hero-app-tagline" class="hero-tagline"></p>
+              <p id="hero-app-tagline" class="hero-tagline">Compressez les images de vos PowerPoint à leur taille utile, 100 % dans le navigateur.</p>
             </div>
           </div>
-          <p id="hero-app-desc" class="hero-desc"></p>
+          <p id="hero-app-desc" class="hero-desc">Allégez vos présentations PPTX sans jamais envoyer vos fichiers sur un serveur. SlideSlim analyse chaque image selon sa taille réelle affichée sur la diapositive et la recompresse localement en quelques secondes.</p>
           <div class="hero-actions">
             <a id="hero-open-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">Essayer gratuitement ↗</a>
             <button id="hero-remix-btn" type="button" class="btn-secondary">✨ Faire ma version</button>
@@ -146,9 +148,9 @@
               <span class="device-tag">PC</span>
             </div>
             <div class="device-pc-screen shot-screen">
-              <img id="hero-pc-img" class="shot-img" src="" alt="" loading="eager">
+              <img id="hero-pc-img" class="shot-img" src="assets/screenshots/slideslim-pc.jpg" width="1280" height="800" fetchpriority="high" alt="Capture PC de SlideSlim" loading="eager">
               <div class="shot-caption">
-                <strong id="hero-pc-title">Vue Bureau / PC</strong>
+                <strong id="hero-pc-title">SlideSlim sur PC</strong>
                 <span id="hero-pc-rating" class="status-dot">Optimal</span>
               </div>
             </div>
@@ -157,7 +159,7 @@
           <div class="device-mobile">
             <div class="device-mobile-notch" aria-hidden="true"></div>
             <div class="device-mobile-screen shot-screen-mobile">
-              <img id="hero-mobile-img" class="shot-img-mobile" src="" alt="" loading="eager">
+              <img id="hero-mobile-img" class="shot-img-mobile" src="assets/screenshots/slideslim-mobile.jpg" width="390" height="844" fetchpriority="high" alt="Capture Mobile de SlideSlim" loading="eager">
               <div class="shot-caption-mobile">
                 <span class="device-tag">Mobile</span>
                 <span id="hero-mobile-rating" class="status-dot">Bon</span>

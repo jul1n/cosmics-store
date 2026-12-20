@@ -210,13 +210,21 @@ async function loadData(catalogUrl = './data/store.json', { restoreCustom = true
   if (!restoredCustom) {
     state.isCustomPreview = false;
     hydrateStoreEntry(primaryData, catalogUrl, 'verified', true);
-    const peers = primaryData.federation?.peers || [];
-    await Promise.all(peers.map((peer) => fetchAndRegisterPeer(peer, false)));
   }
 
   renderAll();
   renderHarnessModal();
   renderBuilderPicker();
+
+  // Load federated peers in background so initial render & LCP are never blocked
+  if (!restoredCustom) {
+    const peers = primaryData.federation?.peers || [];
+    if (peers.length) {
+      Promise.all(peers.map((peer) => fetchAndRegisterPeer(peer, false))).then(() => {
+        renderFederationList();
+      });
+    }
+  }
 }
 
 function renderAll() {

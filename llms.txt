@@ -1,12 +1,21 @@
 # Cosmics Store
 
-> App Store open-source de webapps légères compatibles PC & Mobile, relié à GitHub, GitHub Pages et au harnais de développement frugal Cosmics.
+> App Store open-source de webapps gratuites, libres et personnalisables pour PC & Mobile, relié à GitHub Pages, au protocole de stores fédérés `cosmics-store/1.0` et au harnais de développement frugal Cosmics.
 
 ## Fichiers structurés (machine-readable)
 
-- [Catalogue complet des applications (JSON)](./data/store.json): liste des webapps, aperçus PC/Mobile, matrice de compatibilité d'hébergement (GitHub Pages, espace mutualisé, VPS, local), métriques du harnais et pistes de contribution.
+- [Catalogue complet des applications (JSON)](./data/store.json): 14 webapps, captures PC/Mobile, icônes, matrice d'hébergement (GitHub Pages, espace mutualisé, VPS, local), métriques mesurées du harnais et pistes de personnalisation.
+- [Schéma JSON du protocole cosmics-store/1.0](./data/store.schema.json): JSON Schema Draft 2020-12 pour valider tout store fédéré.
+- [Découverte fédérée well-known](./.well-known/cosmics-store.json): point d'entrée standard de découverte décentralisée.
 - [Harnais de développement partagé (JSON)](./data/harness.json): budgets de taille, vitesse, sobriété des dépendances, sécurité/confidentialité et cibles d'hébergement.
-- [Serveur MCP (stdio)](./mcp/server.mjs): serveur Model Context Protocol sans dépendance pour interroger le catalogue et le harnais depuis un LLM.
+- [Spécification du protocole fédéré](./docs/FEDERATION-PROTOCOL.md): règles de fédération sans serveur central.
+- [Serveur MCP (stdio)](./mcp/server.mjs): serveur Model Context Protocol Node.js sans dépendance (`list_apps` avec pairs HTTPS, `get_app_details`, `list_federated_stores`, `get_harness`, `scaffold_app_entry`).
+
+## Liens directs (deep-links)
+
+- Fiche directe d'une application : `?app=<id>` (ex. `?app=slideslim`, `?app=geodam`, `?app=bibi-epub`)
+- Créateur visuel de store (3 min) : `?builder=1`
+- Charger un store fédéré distant : `?catalog=https://.../data/store.json`
 
 ## Applications référencées
 
@@ -16,7 +25,7 @@
 - **AudioLivreur** (Audio · GitHub Pages, Mutualisé, VPS, Local · ~110 Ko) — Lecture audio d'EPUB dans le navigateur. Live: https://jul1n.github.io/AudioLivreur/ · Code: https://github.com/jul1n/AudioLivreur
 - **Bloqueur** (Outils · GitHub Pages + Actions · ~38 Ko · MIT) — Listes anti-pub/pisteurs pour Pi-hole, AdGuard et uBlock. Live: https://jul1n.github.io/bloqueur/ · Code: https://github.com/jul1n/bloqueur
 - **7 Familles des Barrages** (Jeux · GitHub Pages · ~480 Ko) — 42 cartes illustrées, audio et quiz. Live: https://jul1n.github.io/7familles/ · Code: https://github.com/jul1n/7familles
-- **Habita Scope** (Territoire · GitHub Pages, VPS · ~210 Ko) — Observatoire du logement en Île-de-France. Live: https://habita.cosmics.fr · Code: https://github.com/jul1n/habita-scope
+- **Habita Scope · CartoLogement** (Territoire · GitHub Pages, VPS · ~210 Ko) — Observatoire & simulateur du logement en France. Live: https://habita.cosmics.fr · Code: https://github.com/jul1n/habita-scope
 - **Rebond · Veille BODACC** (Outils · GitHub Pages · ~85 Ko) — Consultation des annonces commerciales via API publiques. Live: https://jul1n.github.io/rebond-veille/ · Code: https://github.com/jul1n/rebond-veille
 - **Compil** (Outils · GitHub Pages · ~42 Ko · 0 dép.) — Comparateur d'avantages commerçants. Live: https://jul1n.github.io/compil/ · Code: https://github.com/jul1n/compil
 - **EnerGénie6P** (Jeux · GitHub Pages · ~520 Ko) — Répétition espacée SM-2 avec mode invité. Live: https://jul1n.github.io/energenie6p/ · Code: https://github.com/jul1n/energenie6p
@@ -27,4 +36,4 @@
 
 ## Créer votre propre store
 
-Forkez le dépôt Cosmics Store, éditez `data/store.json` et activez GitHub Pages. Vous pouvez aussi prévisualiser n'importe quel catalogue distant via `?catalog=URL_VERS_STORE_JSON`.
+Utilisez le modèle GitHub (`https://github.com/jul1n/cosmics-store/generate`) ou le créateur visuel intégré (`?builder=1`), remplacez `data/store.json` et activez GitHub Pages. Validation automatique : `node scripts/test_store.mjs`.

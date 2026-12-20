@@ -208,6 +208,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-height: 260px;
 }
 .cat-btn {
   display: flex;
@@ -365,6 +366,7 @@ code {
   gap: 8px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+  min-height: 46px;
 }
 .hero-tab {
   padding: 6px 12px;
@@ -955,6 +957,7 @@ dialog[open] { display: flex; flex-direction: column; }
     -webkit-overflow-scrolling: touch;
     padding-bottom: 2px;
     gap: 6px;
+    min-height: 36px;
   }
   .category-list::-webkit-scrollbar, .facet-list::-webkit-scrollbar { display: none; }
   .cat-btn {
