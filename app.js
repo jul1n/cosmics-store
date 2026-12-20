@@ -1,13 +1,18 @@
 const state = {
   primaryCatalog: null,
+  originalCatalog: null,
   harness: null,
-  stores: new Map(), // storeId -> { id, name, owner, catalogUrl, trust, enabled, apps, categories }
+  stores: new Map(),
   category: 'all',
   query: '',
   facets: new Set(),
   heroIndex: 0,
   activeApp: null,
   liveIframeLoaded: false,
+  techMode: false,
+  isCustomPreview: false,
+  builderSelectedIds: new Set(['slideslim', 'monphy', 'geodam', 'audiolivreur', 'bloqueur']),
+  builderCustomApps: [],
 };
 
 const HOSTING_LABELS = {
@@ -31,6 +36,7 @@ const normalize = (str) =>
 
 function resolveUrl(relPath, baseCatalogUrl) {
   if (!relPath) return '';
+  if (/^https?:\/\//i.test(relPath)) return relPath;
   try {
     const absBase = new URL(baseCatalogUrl, location.href);
     return new URL(relPath, absBase).href;
@@ -119,22 +125,28 @@ async function loadData(catalogUrl = './data/store.json') {
   if (!storeRes.ok) throw new Error(`Impossible de charger ${catalogUrl}`);
   const primaryData = await storeRes.json();
   state.primaryCatalog = primaryData;
+  state.originalCatalog = primaryData;
   if (harnessRes.ok) state.harness = await harnessRes.json();
 
   state.stores.clear();
   hydrateStoreEntry(primaryData, catalogUrl, 'verified', true);
 
-  // Pre-register declared peers (disabled by default so user chooses to federate)
   const peers = primaryData.federation?.peers || [];
   await Promise.all(peers.map((peer) => fetchAndRegisterPeer(peer, false)));
 
+  renderAll();
+  renderHarnessModal();
+  renderBuilderPicker();
+}
+
+function renderAll() {
   renderHeader();
+  renderTechModeUI();
   renderFederationList();
   renderCategories();
   renderHero();
   renderStats();
   renderApps();
-  renderHarnessModal();
 }
 
 function renderHeader() {
@@ -144,12 +156,29 @@ function renderHeader() {
   document.getElementById('store-owner-badge').textContent =
     activeCount > 1
       ? `Mode fédéré · ${activeCount} stores actifs`
-      : `Par ${store.owner.name} · Open Source`;
-  document.title = `${store.name} — Webapps Open Source PC & Mobile`;
+      : state.isCustomPreview
+        ? `Aperçu personnalisé · Par ${store.owner?.name || 'vous'}`
+        : 'Webapps gratuites, libres & personnalisables';
+  document.title = `${store.name} — Webapps gratuites, libres & personnalisables`;
+
+  const banner = document.getElementById('custom-preview-banner');
+  banner.hidden = !state.isCustomPreview;
+  if (state.isCustomPreview) {
+    document.getElementById('custom-banner-name').textContent = store.name;
+  }
+}
+
+function renderTechModeUI() {
+  const toggle = document.getElementById('tech-mode-toggle');
+  toggle.setAttribute('aria-pressed', String(state.techMode));
+  document.querySelectorAll('[data-tech-only]').forEach((el) => {
+    el.hidden = !state.techMode;
+  });
 }
 
 function renderFederationList() {
   const container = document.getElementById('federation-list');
+  if (!container) return;
   container.innerHTML = '';
 
   for (const s of state.stores.values()) {
@@ -197,54 +226,66 @@ function renderCategories() {
 }
 
 function getEffectiveSizeKb(app) {
-  return Math.round(app.harness.measured?.pcTransferredKb ?? app.harness.estimatedSizeKb ?? 0);
+  return Math.round(app.harness?.measured?.pcTransferredKb ?? app.harness?.estimatedSizeKb ?? 0);
 }
 
 function renderHero() {
-  const featured = getAllActiveApps()
+  const all = getAllActiveApps();
+  let featured = all
     .filter((a) => a.featured)
     .sort((a, b) => (a.featuredRank || 99) - (b.featuredRank || 99));
+  if (!featured.length) featured = all.slice(0, 5);
   if (!featured.length) return;
 
   const app = featured[state.heroIndex % featured.length];
-  const iconEl = document.getElementById('hero-icon');
-  setAppIconElement(iconEl, app);
+  setAppIconElement(document.getElementById('hero-icon'), app);
 
   document.getElementById('hero-app-title').textContent = app.name;
   document.getElementById('hero-app-tagline').textContent = app.tagline;
-  document.getElementById('hero-app-desc').textContent = app.description;
-  document.getElementById('hero-hosting-pill').textContent = app.hosting.github_pages.compatible
-    ? 'GitHub Pages · Statique'
-    : 'Auto-hébergeable';
+  document.getElementById('hero-app-desc').textContent = app.description || app.tagline;
 
-  const sizeLabel = app.harness.measured
-    ? `${Math.round(app.harness.measured.pcTransferredKb)} Ko mesurés`
-    : `~${app.harness.estimatedSizeKb} Ko`;
-  document.getElementById('hero-footprint-pill').textContent = `${sizeLabel} · ${app.harness.footprint}`;
+  if (state.techMode) {
+    document.getElementById('hero-human-pill').textContent = app.hosting?.github_pages?.compatible
+      ? 'GitHub Pages · Statique'
+      : 'Hébergement PHP / VPS';
+    const sizeLabel = app.harness?.measured
+      ? `${Math.round(app.harness.measured.pcTransferredKb)} Ko mesurés`
+      : `~${app.harness?.estimatedSizeKb || 50} Ko`;
+    document.getElementById('hero-footprint-pill').textContent = `${sizeLabel} · ${app.harness?.footprint || 'Léger'}`;
+  } else {
+    document.getElementById('hero-human-pill').textContent = 'Gratuit · Sans compte';
+    document.getElementById('hero-footprint-pill').textContent = app.forkable
+      ? '✨ Personnalisable'
+      : 'Export web ouvert';
+  }
 
   document.getElementById('hero-open-btn').href = app.liveUrl;
-  document.getElementById('hero-repo-btn').href = app.repoUrl;
-  document.getElementById('hero-details-btn').onclick = () => openAppModal(app);
+  document.getElementById('hero-remix-btn').onclick = () => openAppModal(app, true);
+  document.getElementById('hero-details-btn').onclick = () => openAppModal(app, false);
 
-  // Real PC & Mobile screenshots
   document.getElementById('hero-pc-url').textContent = app.liveUrl.replace(/^https?:\/\//, '');
   document.getElementById('hero-pc-title').textContent = `${app.name} sur PC`;
-  document.getElementById('hero-pc-rating').textContent = RATING_LABELS[app.devices.pc.rating] || 'Compatible';
+  document.getElementById('hero-pc-rating').textContent = RATING_LABELS[app.devices?.pc?.rating] || 'Compatible';
   document.getElementById('hero-mobile-rating').textContent =
-    RATING_LABELS[app.devices.mobile.rating] || 'Compatible';
+    RATING_LABELS[app.devices?.mobile?.rating] || 'Compatible';
 
   const pcImg = document.getElementById('hero-pc-img');
   const mobImg = document.getElementById('hero-mobile-img');
   if (app.screenshots?.pc) {
     pcImg.src = app.screenshots.pc;
     pcImg.alt = `Capture PC de ${app.name}`;
+    pcImg.hidden = false;
+  } else {
+    pcImg.hidden = true;
   }
   if (app.screenshots?.mobile) {
     mobImg.src = app.screenshots.mobile;
     mobImg.alt = `Capture Mobile de ${app.name}`;
+    mobImg.hidden = false;
+  } else {
+    mobImg.hidden = true;
   }
 
-  // Switcher tabs
   const switcher = document.getElementById('hero-switcher');
   switcher.innerHTML = '';
   featured.forEach((item, idx) => {
@@ -252,7 +293,7 @@ function renderHero() {
     tab.type = 'button';
     tab.className = 'hero-tab';
     tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-selected', String(idx === state.heroIndex));
+    tab.setAttribute('aria-selected', String(idx === state.heroIndex % featured.length));
     tab.textContent = item.name;
     tab.addEventListener('click', () => {
       state.heroIndex = idx;
@@ -264,27 +305,36 @@ function renderHero() {
 
 function renderStats() {
   const apps = getAllActiveApps();
-  const ghPages = apps.filter((a) => a.hosting.github_pages.compatible).length;
+  const ghPages = apps.filter((a) => a.hosting?.github_pages?.compatible).length;
   const forkable = apps.filter((a) => a.forkable).length;
-  const sizes = apps.map(getEffectiveSizeKb).sort((a, b) => a - b);
+  const sizes = apps.map(getEffectiveSizeKb).filter(Boolean).sort((a, b) => a - b);
   const median = sizes[Math.floor(sizes.length / 2)] || 0;
 
   document.getElementById('stat-apps').textContent = apps.length;
+  document.getElementById('stat-forkable').textContent = `${forkable} / ${apps.length}`;
   document.getElementById('stat-ghpages').textContent = `${ghPages} / ${apps.length}`;
-  document.getElementById('stat-forkable').textContent = `${forkable} projets`;
-  document.getElementById('stat-median-size').textContent = `${median} Ko`;
+
+  if (state.techMode) {
+    document.getElementById('stat-fourth-val').textContent = `${median} Ko`;
+    document.getElementById('stat-fourth-label').textContent = 'Poids médian mesuré';
+  } else {
+    document.getElementById('stat-fourth-val').textContent = '0 €';
+    document.getElementById('stat-fourth-label').textContent = 'Sans compte, ni publicité';
+  }
 }
 
 function matchesFacets(app) {
   for (const facet of state.facets) {
     if (['github_pages', 'shared_hosting', 'vps', 'local'].includes(facet)) {
-      if (!app.hosting[facet]?.compatible) return false;
+      if (!app.hosting?.[facet]?.compatible) return false;
+    } else if (facet === 'free_hosting') {
+      if (!app.hosting?.github_pages?.compatible) return false;
     } else if (facet === 'mobile_optimal') {
-      if (app.devices.mobile.rating !== 'optimal') return false;
+      if (app.devices?.mobile?.rating !== 'optimal') return false;
     } else if (facet === 'forkable') {
       if (!app.forkable) return false;
     } else if (facet === 'lightweight') {
-      if (app.harness.estimatedSizeKb > 150) return false;
+      if ((app.harness?.estimatedSizeKb || 999) > 150) return false;
     }
   }
   return true;
@@ -307,9 +357,9 @@ function renderApps() {
           app.description,
           app._sourceStore.name,
           catMap.get(app.category),
-          ...app.stack,
-          app.harness.privacy,
-          ...Object.entries(app.hosting)
+          ...(app.stack || []),
+          app.harness?.privacy,
+          ...Object.entries(app.hosting || {})
             .filter(([, v]) => v.compatible)
             .map(([k]) => HOSTING_LABELS[k]),
         ].join(' ')
@@ -324,22 +374,35 @@ function renderApps() {
     const card = document.createElement('article');
     card.className = 'app-card';
 
-    const compatibleHosts = Object.entries(app.hosting)
-      .filter(([, v]) => v.compatible)
-      .map(([k]) => `<span class="host-chip">${HOSTING_LABELS[k]}</span>`)
-      .join('');
-
-    const pcClass = app.devices.pc.rating === 'optimal' ? 'optimal' : '';
+    const pcClass = app.devices?.pc?.rating === 'optimal' ? 'optimal' : '';
     const mobClass =
-      app.devices.mobile.rating === 'optimal'
+      app.devices?.mobile?.rating === 'optimal'
         ? 'optimal'
-        : app.devices.mobile.rating === 'a-ameliorer'
+        : app.devices?.mobile?.rating === 'a-ameliorer'
           ? 'warn'
           : '';
 
-    const measuredText = app.harness.measured
-      ? `Mesuré : ${Math.round(app.harness.measured.pcTransferredKb)} Ko · Mobile ${app.harness.measured.mobileOverflowPx}px débord.`
-      : `Harnais : ~${app.harness.estimatedSizeKb} Ko · ${app.harness.speed}`;
+    const isFreeStatic = Boolean(app.hosting?.github_pages?.compatible);
+    let chipsHtml = '';
+    if (state.techMode) {
+      chipsHtml = Object.entries(app.hosting || {})
+        .filter(([, v]) => v.compatible)
+        .map(([k]) => `<span class="host-chip">${HOSTING_LABELS[k]}</span>`)
+        .join('');
+    } else {
+      chipsHtml = isFreeStatic
+        ? `<span class="host-chip">☁ Publiable gratuitement</span>`
+        : `<span class="host-chip">🏠 Hébergement web PHP requis</span>`;
+      if (app.forkable) chipsHtml += `<span class="host-chip">✨ Personnalisable</span>`;
+    }
+
+    const footerLine = state.techMode
+      ? app.harness?.measured
+        ? `Mesuré : ${Math.round(app.harness.measured.pcTransferredKb)} Ko · Mobile ${app.harness.measured.mobileOverflowPx}px débord.`
+        : `Harnais : ~${app.harness?.estimatedSizeKb || 50} Ko · ${app.harness?.speed || 'Rapide'}`
+      : app.forkable
+        ? 'Gratuit · Sans compte · Libre à adapter'
+        : 'Gratuit · Sans compte · Données locales';
 
     const visualHtml = app.screenshots?.pc
       ? `
@@ -356,25 +419,24 @@ function renderApps() {
         ${appIconMarkup(app)}
         <div class="app-card-meta">
           <h3>${escapeHtml(app.name)}</h3>
-          <span class="app-card-cat">${escapeHtml(catMap.get(app.category) || app.category)} · ${app.forkable ? 'Open Source' : 'Export ouvert'}</span>
+          <span class="app-card-cat">${escapeHtml(catMap.get(app.category) || app.category)}</span>
         </div>
       </div>
       <p class="app-card-tagline">${escapeHtml(app.tagline)}</p>
       <div class="device-row">
-        <span class="device-badge ${pcClass}">🖥 PC : ${RATING_LABELS[app.devices.pc.rating] || 'OK'}</span>
-        <span class="device-badge ${mobClass}">📱 Mobile : ${RATING_LABELS[app.devices.mobile.rating] || 'OK'}</span>
+        <span class="device-badge ${pcClass}">🖥 PC : ${RATING_LABELS[app.devices?.pc?.rating] || 'OK'}</span>
+        <span class="device-badge ${mobClass}">📱 Mobile : ${RATING_LABELS[app.devices?.mobile?.rating] || 'OK'}</span>
       </div>
-      <div class="hosting-chips">${compatibleHosts}</div>
-      <div class="harness-line">${escapeHtml(measuredText)}</div>
+      <div class="hosting-chips">${chipsHtml}</div>
+      <div class="harness-line">${escapeHtml(footerLine)}</div>
       <div class="app-card-actions">
-        <a class="btn-primary-sm" href="${app.liveUrl}" target="_blank" rel="noopener">Ouvrir ↗</a>
-        <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">Fiche</button>
-        <a class="btn-ghost" href="${app.repoUrl}" target="_blank" rel="noopener" title="Voir sur GitHub">GitHub</a>
+        <a class="btn-primary-sm" href="${app.liveUrl}" target="_blank" rel="noopener">Essayer ↗</a>
+        <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">${app.forkable ? 'Personnaliser' : 'Fiche'}</button>
       </div>
     `;
 
-    card.querySelector('[data-details-id]').addEventListener('click', () => openAppModal(app));
-    card.querySelector('[data-open-visual]')?.addEventListener('click', () => openAppModal(app));
+    card.querySelector('[data-details-id]').addEventListener('click', () => openAppModal(app, false));
+    card.querySelector('[data-open-visual]')?.addEventListener('click', () => openAppModal(app, false));
     grid.appendChild(card);
   }
 
@@ -384,51 +446,67 @@ function renderApps() {
   document.getElementById('empty-state').hidden = filtered.length > 0;
 }
 
-function openAppModal(app) {
+function openAppModal(app, focusRemix = false) {
   state.activeApp = app;
   state.liveIframeLoaded = false;
 
   const modal = document.getElementById('app-modal');
-  const icon = document.getElementById('modal-app-icon');
-  setAppIconElement(icon, app);
+  setAppIconElement(document.getElementById('modal-app-icon'), app);
 
   document.getElementById('modal-app-name').textContent = app.name;
-  document.getElementById('modal-app-license').textContent = `${app.license} · ${app._sourceStore.name}`;
+  document.getElementById('modal-app-license').textContent = app.forkable ? 'Libre & Personnalisable' : app.license || 'Gratuit';
   document.getElementById('modal-app-tagline').textContent = app.tagline;
-  document.getElementById('modal-app-desc').textContent = app.description;
+  document.getElementById('modal-app-desc').textContent = app.description || app.tagline;
 
   document.getElementById('modal-live-link').href = app.liveUrl;
-  document.getElementById('modal-repo-link').href = app.repoUrl;
+  const repoLink = document.getElementById('modal-repo-link');
+  repoLink.href = app.repoUrl || app.liveUrl;
+  repoLink.hidden = !app.repoUrl;
+
   const forkLink = document.getElementById('modal-fork-link');
-  forkLink.href = `${app.repoUrl.replace(/\/$/, '')}/fork`;
-  forkLink.hidden = !app.forkable;
+  forkLink.href = app.repoUrl ? `${app.repoUrl.replace(/\/$/, '')}/fork` : '#';
+  forkLink.hidden = !app.forkable || !app.repoUrl;
 
   // PC & Mobile Showcase
-  document.getElementById('modal-pc-rating').textContent = RATING_LABELS[app.devices.pc.rating] || 'Compatible';
-  document.getElementById('modal-mobile-rating').textContent = RATING_LABELS[app.devices.mobile.rating] || 'Compatible';
+  document.getElementById('modal-pc-rating').textContent = RATING_LABELS[app.devices?.pc?.rating] || 'Compatible';
+  document.getElementById('modal-mobile-rating').textContent = RATING_LABELS[app.devices?.mobile?.rating] || 'Compatible';
   document.getElementById('modal-pc-url').textContent = app.liveUrl.replace(/^https?:\/\//, '');
 
   renderStaticViewports(app);
 
-  document.getElementById('modal-pc-highlights').innerHTML = app.devices.pc.highlights
+  document.getElementById('modal-pc-highlights').innerHTML = (app.devices?.pc?.highlights || [])
     .map((h) => `<li>${escapeHtml(h)}</li>`)
     .join('');
-  document.getElementById('modal-mobile-highlights').innerHTML = app.devices.mobile.highlights
+  document.getElementById('modal-mobile-highlights').innerHTML = (app.devices?.mobile?.highlights || [])
     .map((h) => `<li>${escapeHtml(h)}</li>`)
     .join('');
 
-  const iframeBtn = document.getElementById('toggle-live-iframe');
-  iframeBtn.textContent = "Charger l'aperçu interactif en direct (iframe)";
+  document.getElementById('toggle-live-iframe').textContent = 'Tester en direct ici (aperçu interactif)';
 
-  // Hosting matrix
-  document.getElementById('modal-hosting-grid').innerHTML = Object.entries(app.hosting)
+  // Guided Remix section
+  document.getElementById('modal-customize-tip').textContent =
+    app.contribute?.customizeTip || "Vous pouvez adapter cette application à votre propre usage et la publier gratuitement.";
+  document.getElementById('modal-good-for').innerHTML = (app.contribute?.goodFor || [])
+    .map((g) => `<li>${escapeHtml(g)}</li>`)
+    .join('');
+
+  const isFreeStatic = Boolean(app.hosting?.github_pages?.compatible);
+  document.getElementById('modal-hosting-human-note').textContent = isFreeStatic
+    ? '✅ Mise en ligne gratuite possible en 2 minutes (aucun serveur à louer).'
+    : 'ℹ️ Cette application nécessite un hébergement web classique (PHP) pour sa version complète.';
+
+  // Technical details (auto-open only if techMode is active)
+  const techDetails = document.getElementById('modal-tech-details');
+  techDetails.open = state.techMode;
+
+  document.getElementById('modal-hosting-grid').innerHTML = Object.entries(app.hosting || {})
     .map(([key, info]) => {
       const cls = !info.compatible ? 'no' : info.level === 'partiel' ? 'partial' : 'ok';
       const badge = !info.compatible ? 'Non compatible' : info.level === 'partiel' ? 'Partiel' : info.level === 'export' ? 'Export statique' : 'Natif';
       return `
         <div class="hosting-card ${cls}">
           <div class="hosting-card-head">
-            <strong>${HOSTING_LABELS[key]}</strong>
+            <strong>${HOSTING_LABELS[key] || key}</strong>
             <span class="pill">${badge}</span>
           </div>
           <p>${escapeHtml(info.note)}</p>
@@ -437,40 +515,36 @@ function openAppModal(app) {
     })
     .join('');
 
-  // Harness metrics (include real measured metrics when available)
-  const m = app.harness.measured;
+  const m = app.harness?.measured;
   const sizeDisplay = m
     ? `${Math.round(m.pcTransferredKb)} Ko mesurés (${m.pcRequests} req.)`
-    : `${app.harness.footprint} (~${app.harness.estimatedSizeKb} Ko)`;
+    : `${app.harness?.footprint || 'Léger'} (~${app.harness?.estimatedSizeKb || 50} Ko)`;
 
   document.getElementById('modal-harness-metrics').innerHTML = `
     <div class="h-metric"><span>Poids / Empreinte</span><strong>${escapeHtml(sizeDisplay)}</strong></div>
-    <div class="h-metric"><span>Vitesse</span><strong>${escapeHtml(app.harness.speed)}</strong></div>
-    <div class="h-metric"><span>Dépendances</span><strong>${escapeHtml(app.harness.dependencies)}</strong></div>
-    <div class="h-metric"><span>Confidentialité</span><strong>${escapeHtml(app.harness.privacy)}</strong></div>
+    <div class="h-metric"><span>Vitesse</span><strong>${escapeHtml(app.harness?.speed || 'Rapide')}</strong></div>
+    <div class="h-metric"><span>Dépendances</span><strong>${escapeHtml(app.harness?.dependencies || 'Minimales')}</strong></div>
+    <div class="h-metric"><span>Confidentialité</span><strong>${escapeHtml(app.harness?.privacy || 'Local-first')}</strong></div>
   `;
 
-  const securityBadges = [...app.harness.security];
+  const securityBadges = [...(app.harness?.security || [])];
   if (m) {
     securityBadges.unshift(`Capture vérifiée le ${m.capturedAt} (HTTP ${m.httpStatus})`);
     securityBadges.push(`Mobile : ${m.mobileOverflowPx}px débordement`);
     securityBadges.push(`${m.thirdPartyHostCount} hôte(s) tiers`);
   }
-
   document.getElementById('modal-security-tags').innerHTML = securityBadges
     .map((s) => `<span class="pill pill-accent">✓ ${escapeHtml(s)}</span>`)
     .join('');
 
-  // Contribute & Customize
-  document.getElementById('modal-customize-tip').textContent = app.contribute.customizeTip;
-  document.getElementById('modal-good-for').innerHTML = app.contribute.goodFor
-    .map((g) => `<li>${escapeHtml(g)}</li>`)
-    .join('');
-  document.getElementById('modal-stack-tags').innerHTML = app.stack
+  document.getElementById('modal-stack-tags').innerHTML = (app.stack || [])
     .map((t) => `<span class="pill">${escapeHtml(t)}</span>`)
     .join('');
 
   modal.showModal();
+  if (focusRemix) {
+    setTimeout(() => document.getElementById('modal-remix-section')?.scrollIntoView({ behavior: 'smooth' }), 60);
+  }
 }
 
 function renderStaticViewports(app) {
@@ -479,26 +553,18 @@ function renderStaticViewports(app) {
 
   if (app.screenshots?.pc) {
     pcVp.classList.add('has-shot');
-    pcVp.innerHTML = `<img class="modal-shot-pc" src="${app.screenshots.pc}" alt="Capture réelle PC 1280×800 de ${escapeHtml(app.name)}">`;
+    pcVp.innerHTML = `<img class="modal-shot-pc" src="${app.screenshots.pc}" alt="Capture réelle PC de ${escapeHtml(app.name)}">`;
   } else {
     pcVp.classList.remove('has-shot');
-    pcVp.innerHTML = `
-      <p class="eyebrow">APERÇU BUREAU (1280×800)</p>
-      <p style="margin:6px 0 12px;font-weight:600">${escapeHtml(app.name)} — ${escapeHtml(app.tagline)}</p>
-      <p class="muted small">${escapeHtml(app.devices.pc.previewNotes)}</p>
-    `;
+    pcVp.innerHTML = `<p class="eyebrow">APERÇU BUREAU</p><p style="font-weight:600">${escapeHtml(app.name)}</p><p class="muted small">${escapeHtml(app.devices?.pc?.previewNotes || app.tagline)}</p>`;
   }
 
   if (app.screenshots?.mobile) {
     mobVp.classList.add('has-shot');
-    mobVp.innerHTML = `<img class="modal-shot-mobile" src="${app.screenshots.mobile}" alt="Capture réelle Mobile 390×844 de ${escapeHtml(app.name)}">`;
+    mobVp.innerHTML = `<img class="modal-shot-mobile" src="${app.screenshots.mobile}" alt="Capture réelle Mobile de ${escapeHtml(app.name)}">`;
   } else {
     mobVp.classList.remove('has-shot');
-    mobVp.innerHTML = `
-      <p class="eyebrow">APERÇU MOBILE (390×844)</p>
-      <p style="margin:6px 0 10px;font-weight:600;font-size:14px">${escapeHtml(app.name)}</p>
-      <p class="muted small">${escapeHtml(app.devices.mobile.previewNotes)}</p>
-    `;
+    mobVp.innerHTML = `<p class="eyebrow">APERÇU MOBILE</p><p style="font-weight:600">${escapeHtml(app.name)}</p><p class="muted small">${escapeHtml(app.devices?.mobile?.previewNotes || app.tagline)}</p>`;
   }
 }
 
@@ -527,27 +593,113 @@ function renderHarnessModal() {
   `;
 }
 
+// Visual Store Builder
+function renderBuilderPicker() {
+  const picker = document.getElementById('builder-apps-picker');
+  if (!picker || !state.originalCatalog) return;
+  picker.innerHTML = '';
+
+  for (const app of state.originalCatalog.apps) {
+    const checked = state.builderSelectedIds.has(app.id);
+    const label = document.createElement('label');
+    label.className = 'picker-item';
+    const iconResolved = app.iconUrl ? resolveUrl(app.iconUrl, './data/store.json') : '';
+    label.innerHTML = `
+      <input type="checkbox" ${checked ? 'checked' : ''} value="${escapeHtml(app.id)}">
+      ${iconResolved ? `<img src="${iconResolved}" alt="">` : ''}
+      <span>${escapeHtml(app.name)}</span>
+    `;
+    label.querySelector('input').addEventListener('change', (e) => {
+      if (e.target.checked) state.builderSelectedIds.add(app.id);
+      else state.builderSelectedIds.delete(app.id);
+      updateBuilderCount();
+    });
+    picker.appendChild(label);
+  }
+  updateBuilderCount();
+}
+
+function updateBuilderCount() {
+  const total = state.builderSelectedIds.size + state.builderCustomApps.length;
+  const el = document.getElementById('builder-selected-count');
+  if (el) el.textContent = `${total} sélectionnée${total > 1 ? 's' : ''}`;
+}
+
+function renderCustomAppsList() {
+  const list = document.getElementById('builder-custom-apps-list');
+  list.innerHTML = '';
+  state.builderCustomApps.forEach((app, idx) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span><strong>${escapeHtml(app.name)}</strong> · ${escapeHtml(app.liveUrl)}</span><button type="button" class="btn-link" data-remove-idx="${idx}">Retirer</button>`;
+    li.querySelector('button').addEventListener('click', () => {
+      state.builderCustomApps.splice(idx, 1);
+      renderCustomAppsList();
+      updateBuilderCount();
+    });
+    list.appendChild(li);
+  });
+  updateBuilderCount();
+}
+
+function buildCustomStoreJson() {
+  const name = document.getElementById('builder-store-name').value.trim() || 'Mon Store Open Source';
+  const owner = document.getElementById('builder-owner-name').value.trim() || 'Créateur';
+  const tagline =
+    document.getElementById('builder-tagline').value.trim() ||
+    'Ma sélection personnelle de webapps gratuites, libres et personnalisables.';
+  const slug = normalize(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mon-store';
+
+  const picked = state.originalCatalog.apps.filter((a) => state.builderSelectedIds.has(a.id));
+  const combinedApps = [...state.builderCustomApps, ...picked];
+
+  return {
+    $schema: './store.schema.json',
+    protocolVersion: 'cosmics-store/1.0',
+    store: {
+      id: slug,
+      name,
+      tagline,
+      owner: { name: owner },
+      updatedAt: new Date().toISOString().slice(0, 10),
+    },
+    federation: {
+      discoverable: true,
+      peers: [
+        {
+          id: 'cosmics-jul1n',
+          name: 'Cosmics Store',
+          catalogUrl: 'https://jul1n.github.io/cosmics-store/data/store.json',
+          owner: 'Julien',
+          trust: 'verified',
+        },
+      ],
+    },
+    categories: state.originalCatalog.categories,
+    apps: combinedApps,
+  };
+}
+
 function appIconMarkup(app) {
   if (app.iconUrl) {
-    return `<div class="app-icon has-img" style="background:${app.iconBg};color:${app.accent}"><img class="app-icon-img" src="${app.iconUrl}" alt="" loading="lazy"></div>`;
+    return `<div class="app-icon has-img" style="background:${app.iconBg || '#e4f2eb'};color:${app.accent || '#247958'}"><img class="app-icon-img" src="${app.iconUrl}" alt="" loading="lazy"></div>`;
   }
-  return `<div class="app-icon" style="background:${app.iconBg};color:${app.accent}">${escapeHtml(app.iconGlyph)}</div>`;
+  return `<div class="app-icon" style="background:${app.iconBg || '#e4f2eb'};color:${app.accent || '#247958'}">${escapeHtml(app.iconGlyph || app.name.slice(0, 2).toUpperCase())}</div>`;
 }
 
 function setAppIconElement(el, app) {
-  el.style.background = app.iconBg;
-  el.style.color = app.accent;
+  el.style.background = app.iconBg || '#e4f2eb';
+  el.style.color = app.accent || '#247958';
   if (app.iconUrl) {
     el.classList.add('has-img');
     el.innerHTML = `<img class="app-icon-img" src="${app.iconUrl}" alt="">`;
   } else {
     el.classList.remove('has-img');
-    el.textContent = app.iconGlyph;
+    el.textContent = app.iconGlyph || app.name.slice(0, 2).toUpperCase();
   }
 }
 
 function escapeHtml(str) {
-  return String(str)
+  return String(str || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -568,6 +720,17 @@ function resetFilters() {
 document.getElementById('search-input').addEventListener('input', (e) => {
   state.query = e.target.value.trim();
   renderApps();
+});
+
+document.getElementById('tech-mode-toggle').addEventListener('click', () => {
+  state.techMode = !state.techMode;
+  renderAll();
+});
+
+document.getElementById('eco-enable-tech-btn')?.addEventListener('click', () => {
+  state.techMode = true;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 document.querySelectorAll('.facet-chip').forEach((btn) => {
@@ -605,8 +768,7 @@ document.querySelectorAll('[data-preview-mode]').forEach((btn) => {
     document.querySelectorAll('[data-preview-mode]').forEach((b) =>
       b.setAttribute('aria-pressed', String(b === btn))
     );
-    const stage = document.getElementById('modal-preview-stage');
-    stage.className = `modal-preview-stage mode-${mode}`;
+    document.getElementById('modal-preview-stage').className = `modal-preview-stage mode-${mode}`;
   });
 });
 
@@ -625,8 +787,33 @@ document.getElementById('toggle-live-iframe').addEventListener('click', (e) => {
   } else {
     renderStaticViewports(state.activeApp);
     state.liveIframeLoaded = false;
-    e.target.textContent = "Charger l'aperçu interactif en direct (iframe)";
+    e.target.textContent = 'Tester en direct ici (aperçu interactif)';
   }
+});
+
+// Copy AI Remix Prompt
+document.getElementById('modal-copy-prompt').addEventListener('click', async (e) => {
+  if (!state.activeApp) return;
+  const app = state.activeApp;
+  const prompt = `Je veux créer ma propre version personnalisée de "${app.name}" à partir de son projet open-source (${app.repoUrl || app.liveUrl}).
+Idée de départ : ${app.contribute?.customizeTip || app.tagline}
+Guide-moi étape par étape, en français simple et sans jargon technique, pour l'adapter à mon besoin et la mettre en ligne gratuitement sur GitHub Pages.`;
+  await navigator.clipboard.writeText(prompt);
+  e.target.textContent = 'Prompt copié ✓ Collez-le dans votre IA';
+  setTimeout(() => (e.target.textContent = '✨ Copier un prompt IA pour la personnaliser'), 2500);
+});
+
+// Add current app to user's Store Builder
+document.getElementById('modal-add-to-my-store').addEventListener('click', (e) => {
+  if (!state.activeApp) return;
+  state.builderSelectedIds.add(state.activeApp.id);
+  renderBuilderPicker();
+  e.target.textContent = 'Ajoutée à votre sélection ✓';
+  setTimeout(() => {
+    e.target.textContent = '+ Ajouter à mon store';
+    document.getElementById('app-modal').close();
+    document.getElementById('builder-modal').showModal();
+  }, 600);
 });
 
 document.getElementById('modal-copy-json').addEventListener('click', async (e) => {
@@ -634,18 +821,95 @@ document.getElementById('modal-copy-json').addEventListener('click', async (e) =
   const { _federatedKey, _sourceStore, ...cleanApp } = state.activeApp;
   await navigator.clipboard.writeText(JSON.stringify(cleanApp, null, 2));
   e.target.textContent = 'JSON copié ✓';
-  setTimeout(() => (e.target.textContent = 'Copier fiche JSON'), 1800);
+  setTimeout(() => (e.target.textContent = 'Copier la fiche JSON'), 1800);
 });
 
 document.getElementById('copy-mcp-config').addEventListener('click', async (e) => {
   const snippet = JSON.stringify(
-    { mcpServers: { 'cosmics-store': { command: 'node', args: ['chemin/vers/cosmics-store-v1/mcp/server.mjs'] } } },
+    { mcpServers: { 'cosmics-store': { command: 'node', args: ['chemin/vers/cosmics-store/mcp/server.mjs'] } } },
     null,
     2
   );
   await navigator.clipboard.writeText(snippet);
   e.target.textContent = 'Configuration copiée ✓';
   setTimeout(() => (e.target.textContent = 'Copier la configuration MCP'), 1800);
+});
+
+// Builder actions
+document.getElementById('builder-add-app-btn').addEventListener('click', () => {
+  const nameEl = document.getElementById('builder-new-name');
+  const urlEl = document.getElementById('builder-new-url');
+  const tagEl = document.getElementById('builder-new-tagline');
+  const name = nameEl.value.trim();
+  const liveUrl = urlEl.value.trim();
+  if (!name || !liveUrl) return;
+  const tagline = tagEl.value.trim() || 'Application ajoutée dans mon store personnalisé.';
+  state.builderCustomApps.push({
+    id: `custom-${Date.now()}`,
+    name,
+    tagline,
+    description: tagline,
+    category: 'outils',
+    featured: true,
+    accent: '#247958',
+    iconBg: '#e4f2eb',
+    iconGlyph: name.slice(0, 2).toUpperCase(),
+    liveUrl,
+    repoUrl: liveUrl,
+    license: 'Personnalisé',
+    openSource: true,
+    forkable: true,
+    stack: ['Webapp'],
+    devices: {
+      pc: { supported: true, rating: 'optimal', highlights: ['Accessible dans tout navigateur PC'], previewNotes: tagline },
+      mobile: { supported: true, rating: 'optimal', highlights: ['Accessible sur smartphone'], previewNotes: tagline },
+    },
+    hosting: {
+      github_pages: { compatible: true, level: 'natif', note: 'Lien web public.' },
+      shared_hosting: { compatible: true, level: 'natif', note: 'Compatible.' },
+      vps: { compatible: true, level: 'natif', note: 'Compatible.' },
+      local: { compatible: true, level: 'partiel', note: 'Selon l’application.' },
+    },
+    harness: { footprint: 'Léger', estimatedSizeKb: 80, dependencies: 'Web', speed: 'Rapide', privacy: 'Externe', security: [] },
+    contribute: { goodFor: ['Adapter à votre besoin'], customizeTip: 'Ajoutée depuis le créateur visuel.' },
+  });
+  nameEl.value = '';
+  urlEl.value = '';
+  tagEl.value = '';
+  renderCustomAppsList();
+});
+
+document.getElementById('builder-preview-btn').addEventListener('click', () => {
+  const customStore = buildCustomStoreJson();
+  state.primaryCatalog = customStore;
+  state.isCustomPreview = true;
+  state.heroIndex = 0;
+  state.stores.clear();
+  hydrateStoreEntry(customStore, './data/store.json', 'verified', true);
+  try {
+    localStorage.setItem('cosmics-custom-store-v1', JSON.stringify(customStore));
+  } catch {}
+  document.getElementById('builder-modal').close();
+  resetFilters();
+  renderAll();
+});
+
+document.getElementById('builder-download-btn').addEventListener('click', () => {
+  const customStore = buildCustomStoreJson();
+  const blob = new Blob([JSON.stringify(customStore, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'store.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('exit-custom-store-btn').addEventListener('click', () => {
+  state.isCustomPreview = false;
+  try {
+    localStorage.removeItem('cosmics-custom-store-v1');
+  } catch {}
+  loadData('./data/store.json');
 });
 
 document.getElementById('custom-store-form').addEventListener('submit', async (e) => {
@@ -658,24 +922,14 @@ document.getElementById('custom-store-form').addEventListener('submit', async (e
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const added = hydrateStoreEntry(data, url, 'sandbox', true);
-    renderHeader();
-    renderFederationList();
-    renderCategories();
-    renderStats();
-    renderApps();
+    state.techMode = true;
+    renderAll();
     status.textContent = `Store « ${added.name} » (${added.apps.length} apps) fédéré avec succès ✓`;
     document.getElementById('custom-store-url').value = '';
   } catch (err) {
-    status.textContent = `Erreur : ${err.message}`;
+    status.textContent = `Erreur : ${err.message} (vérifiez l'URL ou les en-têtes CORS)`;
   }
 });
-
-// Support ?catalog=https://... for federated stores
-const params = new URLSearchParams(location.search);
-loadData(params.get('catalog') || './data/store.json').catch((err) => {
-  document.getElementById('apps-grid').innerHTML = `<p class="muted">Erreur de chargement du catalogue (${escapeHtml(err.message)}). Lancez un serveur HTTP local (ex. <code>python -m http.server 8080</code>).</p>`;
-});
-
 
 // PWA installation (Android Chrome / Desktop Edge & Chrome)
 let deferredInstallPrompt = null;
@@ -694,4 +948,10 @@ installBtn?.addEventListener('click', async () => {
   await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
   installBtn.hidden = true;
+});
+
+// Boot
+const params = new URLSearchParams(location.search);
+loadData(params.get('catalog') || './data/store.json').catch((err) => {
+  document.getElementById('apps-grid').innerHTML = `<p class="muted">Erreur de chargement du catalogue (${escapeHtml(err.message)}).</p>`;
 });
