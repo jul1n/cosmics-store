@@ -1106,7 +1106,7 @@ function openAppModal(app, focusRemix = false) {
       return `
         <div class="hosting-card ${cls}">
           <div class="hosting-card-head">
-            <strong>${HOSTING_LABELS[key] || key}</strong>
+            <strong>${escapeHtml(HOSTING_LABELS[key] || key)}</strong>
             <span class="pill">${badge}</span>
           </div>
           <p>${escapeHtml(info.note)}</p>
