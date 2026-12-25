@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmics Store — décrochez une application</title>
+<meta name="description" content="Un hall d’exposition en 3D où les applications web du catalogue Cosmics Store sont accrochées par leurs vraies captures : décrochez-les, triez-les, retournez-les, composez votre magasin.">
+<meta name="theme-color" content="#e9eae4">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://jul1n.github.io/cosmics-store/decouvrir/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Cosmics Store — décrochez une application">
+<meta property="og:description" content="Des applications web pour ordinateur et téléphone, à attraper, trier et peser. Puis reliez un autre catalogue, ou composez le vôtre.">
+<meta property="og:url" content="https://jul1n.github.io/cosmics-store/decouvrir/">
+<meta property="og:image" content="https://jul1n.github.io/cosmics-store/decouvrir/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem("cosmics-decouvrir-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="modele.js">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="saut" href="#liste">Aller à la liste des applications</a>
+<header>
+  <a class="marque" href="../"><img src="../favicon.svg" alt="" width="30" height="30">Cosmics Store</a>
+  <nav aria-label="Navigation principale">
+    <a href="#visite">Visite</a>
+    <a href="#voisin">Salle voisine</a>
+    <a href="#votre-magasin">Votre magasin</a>
+    <button type="button" id="theme" aria-pressed="false" hidden>Thème sombre</button>
+  </nav>
+</header>
+<main>
+<div class="parcours" id="parcours">
+  <div class="salle"><div class="hall" id="scene"></div><aside class="fiche cartel" id="fiche" aria-labelledby="fiche-nom" tabindex="-1" hidden></aside></div>
+
+  <section class="entree" id="entree">
+    <div class="titre" id="titre"><h1>Décrochez une application</h1><p><span id="nombre">Des</span> applications web, accrochées par leurs vraies captures. Attrapez-en une, lancez-la, ouvrez-la.</p></div>
+    <div class="repli"><img src="captures/slideslim-pc.webp" width="960" height="600" alt=""><img src="captures/monphy-pc.webp" width="960" height="600" alt=""><img src="captures/geodam-pc.webp" width="960" height="600" alt=""><img src="captures/audiolivreur-pc.webp" width="960" height="600" alt=""><img src="captures/bloqueur-pc.webp" width="960" height="600" alt=""><img src="captures/7familles-pc.webp" width="960" height="600" alt=""><img src="captures/habita-scope-pc.webp" width="960" height="600" alt=""><img src="captures/oracle-demo-pc.webp" width="960" height="600" alt=""></div>
+    <form class="regie" id="regie" hidden>
+      <fieldset class="tri"><legend>Accrocher</legend>
+        <label><input type="radio" name="mode" value="salon" checked><span>À la une</span></label>
+        <label><input type="radio" name="mode" value="categorie"><span>Par usage</span></label>
+        <label><input type="radio" name="mode" value="poids"><span>Par poids</span></label>
+        <label><input type="radio" name="mode" value="telephone"><span>Au téléphone</span></label>
+      </fieldset>
+      <fieldset class="tri" id="sources" hidden><legend>Poids</legend>
+        <label><input type="radio" name="source" value="mesure" checked><span>mesuré</span></label>
+        <label><input type="radio" name="source" value="estime"><span>estimé</span></label>
+      </fieldset>
+      <label class="champ" id="c-plafond"><span>Poids max. : <output id="plafond-dit" for="plafond">aucun</output></span><input type="range" id="plafond" min="0" max="100" value="100"></label>
+      <label class="champ" id="c-recherche"><span>Chercher</span><input type="search" id="recherche" placeholder="livre, carte, hors-ligne…" autocomplete="off"></label>
+      <p class="etat" id="etat" role="status"></p>
+      <a class="bouton plein" href="../">Ouvrir le magasin</a>
+    </form>
+    <p class="repli"><a class="bouton plein" href="../">Ouvrir le magasin</a></p>
+  </section>
+
+  <section class="visite" id="visite">
+    <article class="cartel" data-etape="v0"><h2 id="v-nom">SlideSlim</h2><p id="v-phrase">Compressez les images de vos PowerPoint à leur taille utile, 100 % dans le navigateur.</p>
+      <div class="suite"><a class="bouton plein" id="v-essai" href="https://jul1n.github.io/SlideSlim/" target="_blank" rel="noopener">Essayer</a><span class="paire" hidden><button type="button" class="bouton" id="v-avant">Œuvre précédente</button><button type="button" class="bouton" id="v-apres">Œuvre suivante</button></span></div>
+      <img class="fixe" id="v-pc" src="captures/slideslim-pc.webp" width="960" height="600" loading="lazy" alt="Capture de l’application sur ordinateur"></article>
+    <article class="cartel droite" data-etape="v1"><h2>La même sur téléphone</h2><p>État déclaré au catalogue : <strong id="v-tel">Bon</strong>.</p><ul id="v-points"></ul>
+      <img class="fixe tel" id="v-mobile" src="captures/slideslim-mobile.webp" width="360" height="766" loading="lazy" alt="Capture de l’application sur téléphone"></article>
+    <article class="cartel" data-etape="v2"><h2>Au dos, son étiquette</h2><p>Chaque œuvre est une entrée du fichier <a href="../data/store.json">store.json</a> : adresse, licence, technique, poids. Le magasin n’est que la lecture de ce fichier.</p><p id="v-poids"></p>
+      <div class="suite"><button type="button" class="bouton" id="v-tourne" hidden>Retourner le tableau</button><a class="bouton" id="v-fiche" href="../?app=slideslim">Fiche complète</a></div></article>
+  </section>
+
+  <section class="voisin" id="voisin">
+    <article class="cartel" data-etape="f0"><h2>Au bout du mur, un autre magasin</h2><p>N’importe qui peut publier son propre catalogue. Deux magasins se citent, et leurs visiteurs passent de l’un à l’autre sans serveur central.</p></article>
+    <article class="cartel bas" data-etape="f1"><h2 id="f-nom">Une seconde salle</h2><p id="f-phrase">Ses œuvres restent les siennes : un cadre noir marque ici celles qui viennent d’ailleurs.</p></article>
+    <article class="cartel" data-etape="f2"><h2>Réunis, si vous le voulez</h2><p>Un trait vert relie les œuvres issues d’un même dépôt. Dans le magasin, un catalogue voisin reste fermé tant que vous ne l’activez pas, et seuls son texte et ses images sont lus, jamais du code.</p>
+      <label class="bascule" id="c-relie" hidden><input type="checkbox" id="relie"><span>Garder ses œuvres dans notre hall</span></label>
+      <p><a href="https://github.com/jul1n/cosmics-store/blob/main/docs/FEDERATION-PROTOCOL.md">Lire le protocole cosmics-store/1.0</a></p></article>
+  </section>
+
+  <section class="magasin" id="votre-magasin">
+    <article class="cartel droite" data-etape="m0"><h2>Composez votre magasin</h2><p>Posez des œuvres sur le socle, donnez un nom : le lien ouvre le vrai Cosmics Store avec votre sélection. Tout tient dans l’adresse, sans compte.</p>
+      <form id="compose" hidden>
+        <label class="champ"><span>Nom du magasin</span><input id="nom" maxlength="80" value="Mon magasin" autocomplete="off"></label>
+        <ul id="choisies"></ul>
+        <div class="suite"><button type="button" class="bouton" id="une">Y poser les œuvres à la une</button><a class="bouton plein" id="mien" target="_blank" rel="noopener" hidden>Ouvrir mon magasin</a><button type="button" class="bouton" id="copier" hidden>Copier le lien</button></div>
+        <p class="etat" id="etat-lien" role="status"></p>
+      </form>
+      <p class="petit">Pour un magasin durable, le <a href="../?builder=1">créateur</a> produit un fichier à publier sur votre propre site.</p></article>
+  </section>
+</div>
+
+<section class="liste" id="liste" tabindex="-1">
+  <h2>Plan de l’exposition</h2><p id="bilan">La liste complète est dans le <a href="../">magasin</a> et dans son fichier <a href="../data/store.json">store.json</a>.</p>
+  <div id="paquets" class="paquets"></div>
+  <p><a class="bouton plein" href="../">Ouvrir le magasin</a></p>
+</section>
+
+<section class="notes" id="notes">
+  <h2>Avant d’essayer</h2>
+  <ul>
+    <li>Les applications sont hébergées sur plusieurs sites et n’ont pas toutes le même degré d’achèvement. La fiche donne la licence déclarée et l’état sur téléphone.</li>
+    <li id="date-mesure">Les poids sont ceux du catalogue.</li>
+    <li>Captures d’écran des applications tirées du dépôt de Cosmics Store, réduites, certaines recadrées ; deux applications montrent leur icône à la place. Les marques, cartes et photos visibles dans une capture restent à leurs propriétaires. <a href="CREDITS.md">Détail des crédits</a>.</li>
+  </ul>
+</section>
+</main>
+<footer><p>Cosmics Store, <a href="https://github.com/jul1n/cosmics-store">code source</a> sous licence MIT. Scène dessinée avec <a href="vendor/three-LICENSE.txt">Three.js</a>. Cette page ne mesure pas l’audience.</p></footer>
+</body>
+</html>
