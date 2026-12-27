@@ -147,8 +147,8 @@
           "Pas de cookies tiers"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 130.0,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 40.5,
           "pcRequests": 5,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
@@ -250,8 +250,8 @@
           "Pas de base de données externe"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 1022.8,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 713.6,
           "pcRequests": 39,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
@@ -352,9 +352,9 @@
           "Code lisible sans build complexe"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 4248.3,
-          "pcRequests": 21,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 125.3,
+          "pcRequests": 18,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
           "httpStatus": 200
@@ -454,9 +454,9 @@
           "Zéro tracking"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 240.0,
-          "pcRequests": 8,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 108.4,
+          "pcRequests": 10,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
           "httpStatus": 200
@@ -556,10 +556,10 @@
           "Licence MIT"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 180.7,
-          "pcRequests": 6,
-          "thirdPartyHostCount": 2,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 217.9,
+          "pcRequests": 7,
+          "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
           "httpStatus": 200
         }
@@ -756,10 +756,10 @@
           "Données publiques ouvertes"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 15379.6,
-          "pcRequests": 8,
-          "thirdPartyHostCount": 3,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 19655.2,
+          "pcRequests": 40,
+          "thirdPartyHostCount": 6,
           "mobileOverflowPx": 0,
           "httpStatus": 200
         }
@@ -855,10 +855,10 @@
           "Données open-data gouvernementales"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 477.9,
-          "pcRequests": 29,
-          "thirdPartyHostCount": 5,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 337.6,
+          "pcRequests": 28,
+          "thirdPartyHostCount": 4,
           "mobileOverflowPx": 0,
           "httpStatus": 200
         }
@@ -952,9 +952,9 @@
           "Audit immédiat du code"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 1860.9,
-          "pcRequests": 28,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 409.2,
+          "pcRequests": 41,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
           "httpStatus": 200
@@ -1050,9 +1050,9 @@
           "Tests unitaires SM-2 inclus"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 1473.5,
-          "pcRequests": 4,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 5.5,
+          "pcRequests": 1,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
           "httpStatus": 200
@@ -1148,8 +1148,8 @@
           "Zéro dépendance npm/composer lourde"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 4918.8,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 4951.6,
           "pcRequests": 19,
           "thirdPartyHostCount": 4,
           "mobileOverflowPx": 0,
@@ -1246,8 +1246,8 @@
           "Actifs 3D statiques"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 1221.2,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 497.4,
           "pcRequests": 7,
           "thirdPartyHostCount": 2,
           "mobileOverflowPx": 0,
@@ -1344,10 +1344,10 @@
           "Zéro tracker"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 512.5,
-          "pcRequests": 5,
-          "thirdPartyHostCount": 3,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 952.5,
+          "pcRequests": 16,
+          "thirdPartyHostCount": 5,
           "mobileOverflowPx": 0,
           "httpStatus": 200
         }
@@ -1443,9 +1443,9 @@
           "Licence MIT"
         ],
         "measured": {
-          "capturedAt": "2026-12-19",
-          "pcTransferredKb": 592.4,
-          "pcRequests": 9,
+          "capturedAt": "2026-12-27",
+          "pcTransferredKb": 520.6,
+          "pcRequests": 25,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
           "httpStatus": 200
