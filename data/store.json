@@ -583,6 +583,106 @@
       }
     },
     {
+      "id": "mam-plus-h",
+      "name": "MAM+ H",
+      "tagline": "Cherchez un livre sur MyAnonamouse depuis Goodreads, Amazon, Babelio ou StoryGraph.",
+      "description": "Script pour navigateur, réservé en pratique aux membres de MyAnonamouse. Quand vous ouvrez la fiche d’un livre, il envoie son titre et son auteur à MyAnonamouse pour afficher le nombre de résultats. S’installe avec Violentmonkey ou Tampermonkey. Version modifiée du script libre MAM+.",
+      "category": "audio",
+      "featured": false,
+      "accent": "#7a3b1d",
+      "iconBg": "#f3e3d3",
+      "iconGlyph": "M+",
+      "appType": "logiciel",
+      "liveUrl": "https://jul1n.github.io/mam-plus-H/",
+      "presentationUrl": "https://jul1n.github.io/mam-plus-H/",
+      "tour3dUrl": "https://jul1n.github.io/mam-plus-H/",
+      "repoUrl": "https://github.com/jul1n/mam-plus-H",
+      "license": "Unlicense (version modifiée de MAM+)",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript",
+        "Script de navigateur"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Recherche par titre, ou par titre et auteur",
+            "Recherche sur toute une étagère Goodreads, à votre clic",
+            "Démonstration en 3D avec de vrais livres anciens"
+          ],
+          "previewNotes": "Cabinet de livres anciens à manipuler en 3D."
+        },
+        "mobile": {
+          "supported": false,
+          "rating": "demo",
+          "highlights": [
+            "Démonstration consultable sur téléphone",
+            "Le script, lui, demande une extension de navigateur"
+          ],
+          "previewNotes": "Démonstration seulement."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": false,
+          "level": "non",
+          "note": "GitHub Pages ne sert que la démonstration."
+        },
+        "shared_hosting": {
+          "compatible": false,
+          "level": "non",
+          "note": "Script de navigateur : rien à héberger."
+        },
+        "vps": {
+          "compatible": false,
+          "level": "non",
+          "note": "Script de navigateur : rien à héberger."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "S’installe dans le navigateur, avec Violentmonkey ou Tampermonkey."
+        }
+      },
+      "harness": {
+        "profile": "userscript",
+        "footprint": "Légère",
+        "estimatedSizeKb": 200,
+        "dependencies": "Extension Violentmonkey ou Tampermonkey",
+        "speed": "Rapide",
+        "privacy": "Titre et auteur du livre ouvert envoyés à MyAnonamouse, avec votre session",
+        "security": [
+          "Aucun autre site ne reçoit les recherches",
+          "Code public",
+          "Licence Unlicense"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 1583.2,
+          "pcRequests": 25,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter un site de livres",
+          "Suivre les changements de page de Goodreads"
+        ],
+        "customizeTip": "Choisissez les sites où les boutons de recherche apparaissent."
+      },
+      "iconUrl": "../assets/icons/mam-plus-h.svg",
+      "screenshots": {
+        "pc": "../assets/screenshots/mam-plus-h-pc.webp",
+        "mobile": "../assets/screenshots/mam-plus-h-mobile.webp",
+        "capturedAt": "2026-12-28"
+      }
+    },
+    {
       "id": "bloqueur",
       "name": "Bloqueur",
       "tagline": "Listes de blocage publicitaire et anti-pisteurs agrégées chaque nuit pour Pi-hole, AdGuard et uBlock.",
@@ -785,6 +885,102 @@
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/7familles.png"
+    },
+    {
+      "id": "la-france-a-decouvert",
+      "name": "La France à Découvert",
+      "tagline": "Gouvernez la France de 2027 à 2032 : budget, réformes, Assemblée et climat social.",
+      "description": "Jeu de simulation : ramenez le déficit sous 3 % du PIB sans être renversé ni provoquer l’explosion sociale. 17 réformes, une Assemblée sans majorité, le 49.3 et des crises imprévues. Modèle simplifié, à visée ludique : les chiffres et leurs effets sont en cours de vérification.",
+      "category": "jeux",
+      "featured": false,
+      "accent": "#1d5fa7",
+      "iconBg": "#e3effc",
+      "iconGlyph": "FD",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/cosmics-store/jeux/la-france-a-decouvert/",
+      "repoUrl": "",
+      "license": "Gratuit (sources privées)",
+      "openSource": false,
+      "forkable": false,
+      "stack": [
+        "TypeScript",
+        "React",
+        "PWA"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Quatre tableaux de bord : social, politique, économie, réformes",
+            "Une partie se joue en quelques minutes",
+            "Note sur 100 en fin de mandat"
+          ],
+          "previewNotes": "Tableau de bord avec jauges, actions et fil d’actualité."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Partie complète jouable au pouce",
+            "Installable sur l’écran d’accueil"
+          ],
+          "previewNotes": "Tableau de bord empilé."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Jeu statique, publié avec le store."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichiers statiques."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichiers statiques."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fonctionne hors connexion après la première visite."
+        }
+      },
+      "harness": {
+        "profile": "static-spa",
+        "footprint": "Modérée",
+        "estimatedSizeKb": 1100,
+        "dependencies": "React et Recharts",
+        "speed": "Rapide",
+        "privacy": "Tout se passe dans le navigateur",
+        "security": [
+          "Aucun compte",
+          "Aucun service externe",
+          "Tests du moteur de jeu"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 870.4,
+          "pcRequests": 11,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [],
+        "customizeTip": ""
+      },
+      "iconUrl": "../assets/icons/la-france-a-decouvert.png",
+      "screenshots": {
+        "pc": "../assets/screenshots/la-france-a-decouvert-pc.webp",
+        "mobile": "../assets/screenshots/la-france-a-decouvert-mobile.webp",
+        "capturedAt": "2026-12-28"
+      }
     },
     {
       "id": "habita-scope",

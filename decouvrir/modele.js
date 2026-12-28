@@ -15,7 +15,7 @@ function resolveUrl(chemin, base) {
 }
 
 // Copies réduites des captures du dépôt (voir CREDITS.md). Une œuvre absente de cette liste montre son icône.
-const COPIES = new Set("7familles audiolivreur bailance-maquette bloqueur calibaudio compil energenie6p garage-solaire geodam habita-scope localiser-logement monphy notebooklm-youtube oracle-demo rebond-veille slideslim".split(" "));
+const COPIES = new Set("7familles audiolivreur bailance-maquette bloqueur calibaudio compil energenie6p garage-solaire geodam habita-scope la-france-a-decouvert localiser-logement mam-plus-h monphy notebooklm-youtube oracle-demo rebond-veille slideslim".split(" "));
 function capture(chemin) {
   const [, nom, vue] = String(chemin || "").match(/([a-z0-9-]+)-(pc|mobile)\.\w+$/) || [];
   return COPIES.has(nom) ? new URL(`./captures/${nom}-${vue}.webp`, import.meta.url).href : "";

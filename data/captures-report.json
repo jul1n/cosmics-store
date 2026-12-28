@@ -442,6 +442,48 @@
         "overflowPx": 0,
         "fileKb": 52.4
       }
+    },
+    "mam-plus-h": {
+      "url": "https://jul1n.github.io/mam-plus-H/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 25,
+        "transferredKb": 1583.2,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 105.5
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 25,
+        "transferredKb": 1583.2,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 81.8
+      }
+    },
+    "la-france-a-decouvert": {
+      "url": "https://jul1n.github.io/cosmics-store/jeux/la-france-a-decouvert/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 11,
+        "transferredKb": 870.4,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 31.1
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 11,
+        "transferredKb": 870.4,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 25.3
+      }
     }
   }
 }

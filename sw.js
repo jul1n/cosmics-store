@@ -1,5 +1,5 @@
 const PREFIX = 'cosmics-store-';
-const CACHE = `${PREFIX}v11`;
+const CACHE = `${PREFIX}v12`;
 const CORE = ['./', './index.html', './style.css', './app.js', './data/store.json', './data/harness.json'];
 
 self.addEventListener('install', (e) => {

@@ -26,9 +26,9 @@ const THEME_KEY = 'cosmics-theme-v1';
 const LANG_KEY = 'cosmics-lang-v1';
 
 const COLLECTIONS = {
-  atelier: ['geodam', '7familles', 'energenie6p', 'oracle-demo'],
+  atelier: ['geodam', '7familles', 'la-france-a-decouvert', 'energenie6p', 'oracle-demo'],
   quotidien: ['slideslim', 'bloqueur', 'monphy', 'compil'],
-  lecture: ['audiolivreur', 'calibaudio', 'bibi-epub', 'habita-scope', 'rebond-veille'],
+  lecture: ['audiolivreur', 'calibaudio', 'mam-plus-h', 'bibi-epub', 'habita-scope', 'rebond-veille'],
 };
 
 const BUILDER_KITS = {
