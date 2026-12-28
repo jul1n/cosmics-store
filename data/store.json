@@ -1282,12 +1282,12 @@
       "iconBg": "#fef3c7",
       "iconGlyph": "CF",
       "appType": "webapp",
-      "liveUrl": "https://houss.in/Cfbr/",
-      "presentationUrl": "https://houss.in/Cfbr/",
-      "repoUrl": "https://github.com/jul1n/concours-photo-cfbr",
-      "license": "Open Source",
-      "openSource": true,
-      "forkable": true,
+      "liveUrl": "https://concours-photo.barrages-cfbr.eu/",
+      "presentationUrl": "https://concours-photo.barrages-cfbr.eu/",
+      "repoUrl": "",
+      "license": "Gratuit (sources privées)",
+      "openSource": false,
+      "forkable": false,
       "stack": [
         "PHP",
         "SQLite",
@@ -1360,7 +1360,7 @@
           "Harmoniser dates et formats acceptés dans la config",
           "Ajouter un module de vote jury"
         ],
-        "customizeTip": "Un excellent modèle open-source pour tout concours photo associatif sur un petit hébergement mutualisé."
+        "customizeTip": "Un bon exemple de concours photo associatif sur un petit hébergement mutualisé."
       },
       "screenshots": {
         "pc": "../assets/screenshots/concours-photo-cfbr-pc.webp",

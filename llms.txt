@@ -36,7 +36,7 @@
 - **Rebond · Veille BODACC** (Outils · GitHub Pages · ~85 Ko) — Consultation des annonces commerciales via API publiques. Live: https://jul1n.github.io/rebond-veille/ · Code: https://github.com/jul1n/rebond-veille
 - **Compil** (Outils · GitHub Pages · ~42 Ko · 0 dép.) — Comparateur d'avantages commerçants. Live: https://jul1n.github.io/compil/ · Code: https://github.com/jul1n/compil
 - **EnerGénie6P** (Jeux · GitHub Pages · ~520 Ko) — Répétition espacée SM-2 avec mode invité. Live: https://jul1n.github.io/energenie6p/ · Code: https://github.com/jul1n/energenie6p
-- **Concours Photo CFBR** (Outils · Mutualisé PHP/SQLite, VPS · ~65 Ko) — Dépôt et galerie photo auto-hébergés. Live: https://houss.in/Cfbr/ · Code: https://github.com/jul1n/concours-photo-cfbr
+- **Concours Photo CFBR** (Outils · Mutualisé PHP/SQLite, VPS · ~65 Ko) — Dépôt et galerie photo auto-hébergés. Live: https://concours-photo.barrages-cfbr.eu/ · Sources privées
 - **Bailance · Maquette 3D** (Territoire · GitHub Pages · ~680 Ko) — Maquette éditoriale 3D logement/urbanisme. Live: https://jul1n.github.io/baillance/ · Code: https://github.com/jul1n/baillance
 - **L'Oracle** (Outils · GitHub Pages · ~55 Ko · 0 dép.) — Prototype de marchés prédictifs en atelier. Live: https://jul1n.github.io/oracle-demo/ · Code: https://github.com/jul1n/oracle-demo
 - **Bibi · Lecteur EPUB** (Audio · Mutualisé PHP, VPS, PWA · ~190 Ko · MIT) — Bibliothèque EPUB personnelle auto-hébergée. Live: https://houss.in/bibi/ · Code: https://github.com/jul1n/bibi
