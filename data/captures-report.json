@@ -365,7 +365,7 @@
           "fonts.gstatic.com"
         ],
         "overflowPx": 0,
-        "fileKb": 69.0
+        "fileKb": 69
       },
       "mobile": {
         "status": 200,
@@ -378,6 +378,33 @@
         ],
         "overflowPx": 0,
         "fileKb": 56.1
+      }
+    },
+    "localiser-logement": {
+      "url": "https://localiser.cosmics.fr/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 33,
+        "transferredKb": 1061,
+        "thirdPartyHosts": [
+          "cdnjs.cloudflare.com",
+          "data.geopf.fr"
+        ],
+        "overflowPx": 0,
+        "fileKb": 175.2
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 14,
+        "transferredKb": 194.7,
+        "thirdPartyHosts": [
+          "cdnjs.cloudflare.com",
+          "data.geopf.fr"
+        ],
+        "overflowPx": 0,
+        "fileKb": 39.5
       }
     }
   }

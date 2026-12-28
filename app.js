@@ -982,6 +982,7 @@ function renderApps() {
         .join('')}</div>`;
     }
 
+    const serverLabel = app.hosting?.shared_hosting?.compatible ? 'Hébergement PHP' : 'Service en ligne';
     const footerLine = state.techMode
       ? app.harness?.measured
         ? `Mesuré : ${Math.round(app.harness.measured.pcTransferredKb)} Ko · Mobile ${app.harness.measured.mobileOverflowPx}px débord.`
@@ -991,8 +992,8 @@ function renderApps() {
           ? '☁ Publiable gratuitement · ✨ Personnalisable'
           : '☁ Publiable gratuitement · Sans compte'
         : app.forkable
-          ? '🏠 Hébergement PHP · ✨ Personnalisable'
-          : '🏠 Hébergement PHP · Sans compte';
+          ? `🏠 ${serverLabel} · ✨ Personnalisable`
+          : `🏠 ${serverLabel} · Sans compte`;
 
     const visualHtml = app.screenshots?.pc
       ? `
@@ -1098,7 +1099,9 @@ function openAppModal(app, focusRemix = false) {
   const isFreeStatic = Boolean(app.hosting?.github_pages?.compatible);
   document.getElementById('modal-hosting-human-note').textContent = isFreeStatic
     ? '✅ Mise en ligne gratuite possible en 2 minutes (aucun serveur à louer).'
-    : 'ℹ️ Cette application nécessite un hébergement web classique (PHP) pour sa version complète.';
+    : app.hosting?.shared_hosting?.compatible
+      ? 'ℹ️ Cette application nécessite un hébergement web classique (PHP) pour sa version complète.'
+      : 'ℹ️ Cette application s’utilise en ligne : elle a besoin de son propre serveur.';
 
   // Technical details (auto-open only if techMode is active)
   const techDetails = document.getElementById('modal-tech-details');

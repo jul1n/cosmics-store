@@ -4,7 +4,7 @@
 
 ## Fichiers structurés (machine-readable)
 
-- [Catalogue complet des applications (JSON)](./data/store.json): 15 webapps, captures PC/Mobile, icônes, matrice d'hébergement (GitHub Pages, espace mutualisé, VPS, local), métriques mesurées du harnais et pistes de personnalisation.
+- [Catalogue complet des applications (JSON)](./data/store.json): 16 webapps, captures PC/Mobile, icônes, matrice d'hébergement (GitHub Pages, espace mutualisé, VPS, local), métriques mesurées du harnais et pistes de personnalisation.
 - [Schéma JSON du protocole cosmics-store/1.0](./data/store.schema.json): JSON Schema Draft 2020-12 pour valider tout store fédéré.
 - [Découverte fédérée well-known](./.well-known/cosmics-store.json): point d'entrée standard de découverte décentralisée.
 - [Harnais de développement partagé (JSON)](./data/harness.json): budgets de taille, vitesse, sobriété des dépendances, sécurité/confidentialité et cibles d'hébergement.
@@ -32,6 +32,7 @@
 - **7 Familles des Barrages** (Jeux · GitHub Pages · ~480 Ko) — 42 cartes illustrées, audio et quiz. Live: https://jul1n.github.io/7familles/ · Code: https://github.com/jul1n/7familles
 - **Habita Scope · CartoLogement** (Territoire · GitHub Pages, VPS · ~210 Ko) — Observatoire & simulateur du logement en France. Live: https://habita.cosmics.fr · Code: https://github.com/jul1n/habita-scope
 - **Garage solaire** (Territoire · GitHub Pages, Mutualisé, VPS, Local · ~113 Ko · 0 dép.) — Panneaux et batterie ou compteur EDF pour recharger une voiture dans un garage isolé, comparés sur 25 ans. Live: https://solaire.cosmics.fr/ · Sources privées
+- **Localiser un logement** (Territoire · VPS · ~90 Ko) — Retrouve l'adresse et la parcelle d'un logement à partir de son annonce et compare son prix aux ventes voisines. Live: https://localiser.cosmics.fr/ · Sources privées
 - **Rebond · Veille BODACC** (Outils · GitHub Pages · ~85 Ko) — Consultation des annonces commerciales via API publiques. Live: https://jul1n.github.io/rebond-veille/ · Code: https://github.com/jul1n/rebond-veille
 - **Compil** (Outils · GitHub Pages · ~42 Ko · 0 dép.) — Comparateur d'avantages commerçants. Live: https://jul1n.github.io/compil/ · Code: https://github.com/jul1n/compil
 - **EnerGénie6P** (Jeux · GitHub Pages · ~520 Ko) — Répétition espacée SM-2 avec mode invité. Live: https://jul1n.github.io/energenie6p/ · Code: https://github.com/jul1n/energenie6p

@@ -879,6 +879,105 @@
       "iconUrl": "../assets/icons/garage-solaire.svg"
     },
     {
+      "id": "localiser-logement",
+      "name": "Localiser un logement",
+      "tagline": "Collez une annonce immobilière : l'outil propose l'adresse, la parcelle et compare le prix aux ventes voisines.",
+      "description": "L'outil lit le texte de l'annonce, cherche les diagnostics énergie (DPE) qui correspondent, puis la parcelle du cadastre. Il compare ensuite le prix demandé aux ventes voisines et liste les commodités proches. Les adresses proposées sont des hypothèses à vérifier sur place. France entière, sauf les prix en Alsace, en Moselle et à Mayotte.",
+      "category": "territoire",
+      "featured": false,
+      "accent": "#14344f",
+      "iconBg": "#dfe8f0",
+      "iconGlyph": "LL",
+      "appType": "webapp",
+      "liveUrl": "https://localiser.cosmics.fr/",
+      "presentationUrl": "https://localiser.cosmics.fr/",
+      "repoUrl": "",
+      "license": "Gratuit (sources privées)",
+      "openSource": false,
+      "forkable": false,
+      "stack": [
+        "JavaScript Vanilla",
+        "Leaflet",
+        "Données publiques (ADEME, cadastre, DVF, OpenStreetMap)"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Carte et résultats côte à côte",
+            "Annonce collée en entier, critères remplis tout seuls",
+            "Liens vers Google Maps, Street View et le DPE"
+          ],
+          "previewNotes": "Formulaire à gauche, carte IGN à droite (plan ou photo aérienne)."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Annonce à coller depuis l'appli immobilière",
+            "Formulaire en une colonne"
+          ],
+          "previewNotes": "Formulaire vertical, puis résultats."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": false,
+          "level": "incompatible",
+          "note": "Les prix de vente (DVF) passent par un relais côté serveur."
+        },
+        "shared_hosting": {
+          "compatible": false,
+          "level": "incompatible",
+          "note": "Demande un relais nginx vers les fichiers DVF."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "En service sur VPS avec Docker et nginx."
+        },
+        "local": {
+          "compatible": false,
+          "level": "incompatible",
+          "note": "Connexion nécessaire : les données viennent de services publics en ligne."
+        }
+      },
+      "harness": {
+        "profile": "vanilla-open-data",
+        "footprint": "Faible",
+        "estimatedSizeKb": 90,
+        "dependencies": "1 dépendance (Leaflet, pour la carte)",
+        "speed": "Rapide (quelques secondes par recherche)",
+        "privacy": "Sans compte · Annonce lue dans le navigateur, critères envoyés à des services publics",
+        "security": [
+          "Politique de sécurité du contenu (CSP) stricte",
+          "Débit limité par visiteur"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 1061,
+          "pcRequests": 33,
+          "thirdPartyHostCount": 2,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Signaler une annonce mal lue",
+          "Signaler une adresse ou une parcelle fausse"
+        ],
+        "customizeTip": "Pour un meilleur résultat, ajoutez le terrain exact et les chiffres du DPE."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/localiser-logement-pc.webp",
+        "mobile": "../assets/screenshots/localiser-logement-mobile.webp",
+        "capturedAt": "2026-12-28"
+      },
+      "iconUrl": "../assets/icons/localiser-logement.svg"
+    },
+    {
       "id": "rebond-veille",
       "name": "Rebond · Veille BODACC",
       "tagline": "Consultez les annonces commerciales et procédures collectives en direct via API publiques.",
