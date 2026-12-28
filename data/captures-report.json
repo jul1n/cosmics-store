@@ -352,6 +352,33 @@
         "overflowPx": 0,
         "fileKb": 0
       }
+    },
+    "garage-solaire": {
+      "url": "https://solaire.cosmics.fr/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 9,
+        "transferredKb": 366.3,
+        "thirdPartyHosts": [
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 69.0
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 9,
+        "transferredKb": 366.3,
+        "thirdPartyHosts": [
+          "fonts.googleapis.com",
+          "fonts.gstatic.com"
+        ],
+        "overflowPx": 0,
+        "fileKb": 56.1
+      }
     }
   }
 }

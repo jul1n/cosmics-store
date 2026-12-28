@@ -1065,6 +1065,11 @@ function openAppModal(app, focusRemix = false) {
   forkLink.href = app.repoUrl ? `${app.repoUrl.replace(/\/$/, '')}/fork` : '#';
   forkLink.hidden = !app.forkable || !app.repoUrl;
 
+  // Sans code accessible, ne pas proposer d'en faire sa version
+  const noSource = !app.forkable && !app.repoUrl;
+  document.getElementById('modal-scroll-remix').hidden = noSource;
+  document.getElementById('modal-remix-section').hidden = noSource;
+
   // PC & Mobile Showcase
   document.getElementById('modal-pc-rating').textContent = RATING_LABELS[app.devices?.pc?.rating] || 'Compatible';
   document.getElementById('modal-mobile-rating').textContent = RATING_LABELS[app.devices?.mobile?.rating] || 'Compatible';

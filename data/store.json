@@ -14,7 +14,7 @@
     "templateRepo": "https://github.com/jul1n/cosmics-store",
     "harnessUrl": "./data/harness.json",
     "llmsTxtUrl": "./llms.txt",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-28",
     "theme": {
       "accent": "#247958",
       "surface": "#f5f4ee"
@@ -777,6 +777,106 @@
         "capturedAt": "2026-12-19"
       },
       "iconUrl": "../assets/icons/habita-scope.svg"
+    },
+    {
+      "id": "garage-solaire",
+      "name": "Garage solaire",
+      "tagline": "Panneaux solaires ou compteur EDF ? Le calcul pour recharger une voiture dans un garage isolé.",
+      "description": "Choisissez votre voiture, vos trajets et les heures où elle est branchée : l'appli calcule les panneaux et la batterie nécessaires, puis compare le coût sur 25 ans avec un compteur EDF. Dix ans de météo réelle, tous les prix modifiables et une aide à chaque réglage.",
+      "category": "territoire",
+      "featured": false,
+      "accent": "#0f3a80",
+      "iconBg": "#ffcf1f",
+      "iconGlyph": "GS",
+      "appType": "webapp",
+      "liveUrl": "https://solaire.cosmics.fr/",
+      "presentationUrl": "https://solaire.cosmics.fr/",
+      "repoUrl": "",
+      "license": "Gratuit (sources privées)",
+      "openSource": false,
+      "forkable": false,
+      "stack": [
+        "JavaScript",
+        "PWA",
+        "Données Open-Meteo"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Résultat mis à jour pendant que vous bougez les curseurs",
+            "Planning de recharge de la semaine, jour par jour",
+            "Courbes de coût sur 25 ans et tableaux détaillés"
+          ],
+          "previewNotes": "Schéma du garage, curseurs et dépense annuelle sur un seul écran."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "S'installe sur l'écran d'accueil",
+            "Aides par appui long sur chaque réglage",
+            "Thème clair ou sombre"
+          ],
+          "previewNotes": "Une colonne, avec les résultats toujours visibles en haut."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Page statique autonome, compatible GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Compatible mutualisé (fichiers statiques)."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Actuellement servi sur solaire.cosmics.fr."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fonctionne hors ligne après installation ; seule la recherche d'une autre commune demande le réseau."
+        }
+      },
+      "harness": {
+        "profile": "static-calculator",
+        "footprint": "Faible",
+        "estimatedSizeKb": 113,
+        "dependencies": "Aucune",
+        "speed": "Rapide",
+        "privacy": "Calculs et réglages dans le navigateur ; le nom d'une commune recherchée est envoyé à Open-Meteo",
+        "security": [
+          "Politique de contenu (CSP) stricte",
+          "Aucun compte, aucun traceur"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 366.3,
+          "pcRequests": 9,
+          "thirdPartyHostCount": 2,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Signaler un prix ou un tarif à mettre à jour",
+          "Proposer un modèle de voiture manquant"
+        ],
+        "customizeTip": "Tous les prix, tarifs et rendements se modifient dans les réglages, et un lien garde votre étude."
+      },
+      "screenshots": {
+        "pc": "../assets/screenshots/garage-solaire-pc.webp",
+        "mobile": "../assets/screenshots/garage-solaire-mobile.webp",
+        "capturedAt": "2026-12-28"
+      },
+      "iconUrl": "../assets/icons/garage-solaire.svg"
     },
     {
       "id": "rebond-veille",
