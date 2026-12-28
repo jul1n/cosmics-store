@@ -39,6 +39,7 @@ function validateCatalogFile(relPath, checkLocalAssets = true) {
     assert.ok(app.tagline, `${relPath}: missing tagline for ${app.id}`);
     assertHttpUrl(app.liveUrl, `${relPath}:${app.id}.liveUrl`);
     if (app.repoUrl) assertHttpUrl(app.repoUrl, `${relPath}:${app.id}.repoUrl`);
+    if (app.tour3dUrl) assertHttpUrl(app.tour3dUrl, `${relPath}:${app.id}.tour3dUrl`);
     assert.ok(app.devices?.pc && app.devices?.mobile, `${relPath}:${app.id} missing devices.pc/mobile`);
     for (const target of ['github_pages', 'shared_hosting', 'vps', 'local']) {
       assert.ok(app.hosting?.[target], `${relPath}:${app.id} missing hosting.${target}`);

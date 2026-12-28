@@ -37,6 +37,7 @@ const PUBLIC_DIRS = [
   'docs',
   'mcp',
   'decouvrir',
+  'jeux',
 ];
 
 const EXTRA_FILES = ['assets/badge-cosmics-store.svg'];

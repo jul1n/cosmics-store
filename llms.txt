@@ -4,7 +4,7 @@
 
 ## Fichiers structurés (machine-readable)
 
-- [Catalogue complet des applications (JSON)](./data/store.json): 16 webapps, captures PC/Mobile, icônes, matrice d'hébergement (GitHub Pages, espace mutualisé, VPS, local), métriques mesurées du harnais et pistes de personnalisation.
+- [Catalogue complet des applications (JSON)](./data/store.json): 20 applications, captures PC/Mobile, icônes, matrice d'hébergement (GitHub Pages, espace mutualisé, VPS, local), métriques mesurées du harnais et pistes de personnalisation.
 - [Schéma JSON du protocole cosmics-store/1.0](./data/store.schema.json): JSON Schema Draft 2020-12 pour valider tout store fédéré.
 - [Découverte fédérée well-known](./.well-known/cosmics-store.json): point d'entrée standard de découverte décentralisée.
 - [Harnais de développement partagé (JSON)](./data/harness.json): budgets de taille, vitesse, sobriété des dépendances, sécurité/confidentialité et cibles d'hébergement.
@@ -28,14 +28,18 @@
 - **MonPhy (Fit)** (Santé · Export statique, Mutualisé, VPS, Local · ~320 Ko) — Planificateur nutritionnel sans compte avec liste de courses chiffrée. Live: https://houss.in/Fit · Export: https://github.com/jul1n/monphy-web
 - **GéoDam** (Jeux · GitHub Pages, Mutualisé, VPS · ~95 Ko) — Jeu géographique autour des barrages du monde. Live: https://jul1n.github.io/GeoDam/ · Code: https://github.com/jul1n/GeoDam
 - **AudioLivreur** (Audio · GitHub Pages, Mutualisé, VPS, Local · ~110 Ko) — Lecture audio d'EPUB dans le navigateur. Live: https://jul1n.github.io/AudioLivreur/ · Code: https://github.com/jul1n/AudioLivreur
+- **CalibAudio** (Audio · À installer sur PC · MIT) — Plugin Calibre : EPUB vers livre audio M4B ; le texte est envoyé à Microsoft. Démonstration : https://jul1n.github.io/CalibAudio/ · Code: https://github.com/jul1n/CalibAudio
+- **NotebookLM YouTube Pipeline** (Outils · À installer sur PC ou VPS · MIT) — Sous-titres YouTube nettoyés et découpés pour NotebookLM. Démonstration : https://jul1n.github.io/NotebookLM-YouTube-Pipeline/ · Code: https://github.com/jul1n/NotebookLM-YouTube-Pipeline
+- **MAM+ H** (Audio · Script à installer dans le navigateur · Unlicense) — Recherche de livres sur MyAnonamouse, pour ses membres. Démonstration : https://jul1n.github.io/mam-plus-H/ · Code: https://github.com/jul1n/mam-plus-H
+- **La France à Découvert** (Jeux · GitHub Pages, Mutualisé, VPS, Local · ~1,1 Mo) — Jeu de simulation budgétaire et sociale, modèle simplifié. Live: https://jul1n.github.io/cosmics-store/jeux/la-france-a-decouvert/ · Sources privées
 - **Bloqueur** (Outils · GitHub Pages + Actions · ~38 Ko · MIT) — Listes anti-pub/pisteurs pour Pi-hole, AdGuard et uBlock. Live: https://jul1n.github.io/bloqueur/ · Code: https://github.com/jul1n/bloqueur
 - **7 Familles des Barrages** (Jeux · GitHub Pages · ~480 Ko) — 42 cartes illustrées, audio et quiz. Live: https://jul1n.github.io/7familles/ · Code: https://github.com/jul1n/7familles
 - **Habita Scope · CartoLogement** (Territoire · GitHub Pages, VPS · ~210 Ko) — Observatoire & simulateur du logement en France. Live: https://habita.cosmics.fr · Code: https://github.com/jul1n/habita-scope
 - **Garage solaire** (Territoire · GitHub Pages, Mutualisé, VPS, Local · ~113 Ko · 0 dép.) — Panneaux et batterie ou compteur EDF pour recharger une voiture dans un garage isolé, comparés sur 25 ans. Live: https://solaire.cosmics.fr/ · Sources privées
 - **Localiser un logement** (Territoire · VPS · ~90 Ko) — Retrouve l'adresse et la parcelle d'un logement à partir de son annonce et compare son prix aux ventes voisines. Live: https://localiser.cosmics.fr/ · Sources privées
-- **Rebond · Veille BODACC** (Outils · GitHub Pages · ~85 Ko) — Consultation des annonces commerciales via API publiques. Live: https://jul1n.github.io/rebond-veille/ · Code: https://github.com/jul1n/rebond-veille
+- **Rebond · Veille BODACC** (Outils · GitHub Pages · ~85 Ko) — Consultation des annonces commerciales via API publiques. Démonstration : https://jul1n.github.io/rebond-veille/decouvrir/ · Code: https://github.com/jul1n/rebond-veille
 - **Compil** (Outils · GitHub Pages · ~42 Ko · 0 dép.) — Comparateur d'avantages commerçants. Live: https://jul1n.github.io/compil/ · Code: https://github.com/jul1n/compil
-- **EnerGénie6P** (Jeux · GitHub Pages · ~520 Ko) — Répétition espacée SM-2 avec mode invité. Live: https://jul1n.github.io/energenie6p/ · Code: https://github.com/jul1n/energenie6p
+- **EnerGénie** (Jeux · ~2,2 Mo) — Répétition espacée, essai sans compte. Live: https://houss.in/pe/ · Code de la version précédente : https://github.com/jul1n/energenie6p
 - **Concours Photo CFBR** (Outils · Mutualisé PHP/SQLite, VPS · ~65 Ko) — Dépôt et galerie photo auto-hébergés. Live: https://concours-photo.barrages-cfbr.eu/ · Sources privées
 - **Bailance · Maquette 3D** (Territoire · GitHub Pages · ~680 Ko) — Maquette éditoriale 3D logement/urbanisme. Live: https://jul1n.github.io/baillance/ · Code: https://github.com/jul1n/baillance
 - **L'Oracle** (Outils · GitHub Pages · ~55 Ko · 0 dép.) — Prototype de marchés prédictifs en atelier. Live: https://jul1n.github.io/oracle-demo/ · Code: https://github.com/jul1n/oracle-demo

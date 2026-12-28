@@ -169,34 +169,28 @@
       }
     },
     "rebond-veille": {
-      "url": "https://jul1n.github.io/rebond-veille/",
+      "url": "https://jul1n.github.io/rebond-veille/decouvrir/",
       "pc": {
         "status": 200,
         "error": null,
-        "requests": 28,
-        "transferredKb": 337.6,
+        "requests": 11,
+        "transferredKb": 896.9,
         "thirdPartyHosts": [
-          "bodacc-datadila.opendatasoft.com",
-          "fonts.googleapis.com",
-          "fonts.gstatic.com",
           "pouralex.houss.in"
         ],
         "overflowPx": 0,
-        "fileKb": 0
+        "fileKb": 88.3
       },
       "mobile": {
         "status": 200,
         "error": null,
-        "requests": 28,
-        "transferredKb": 337.6,
+        "requests": 11,
+        "transferredKb": 896.9,
         "thirdPartyHosts": [
-          "bodacc-datadila.opendatasoft.com",
-          "fonts.googleapis.com",
-          "fonts.gstatic.com",
           "pouralex.houss.in"
         ],
         "overflowPx": 0,
-        "fileKb": 0
+        "fileKb": 75.4
       }
     },
     "compil": {
@@ -221,24 +215,24 @@
       }
     },
     "energenie6p": {
-      "url": "https://jul1n.github.io/energenie6p/",
+      "url": "https://houss.in/pe/",
       "pc": {
         "status": 200,
         "error": null,
-        "requests": 1,
-        "transferredKb": 5.5,
+        "requests": 25,
+        "transferredKb": 2162.5,
         "thirdPartyHosts": [],
         "overflowPx": 0,
-        "fileKb": 0
+        "fileKb": 44.6
       },
       "mobile": {
         "status": 200,
         "error": null,
-        "requests": 1,
-        "transferredKb": 5.5,
+        "requests": 25,
+        "transferredKb": 2162.5,
         "thirdPartyHosts": [],
         "overflowPx": 0,
-        "fileKb": 0
+        "fileKb": 52.6
       }
     },
     "concours-photo-cfbr": {
@@ -405,6 +399,90 @@
         ],
         "overflowPx": 0,
         "fileKb": 39.5
+      }
+    },
+    "calibaudio": {
+      "url": "https://jul1n.github.io/CalibAudio/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 15,
+        "transferredKb": 1092.4,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 71.0
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 11,
+        "transferredKb": 989.3,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 47.7
+      }
+    },
+    "notebooklm-youtube": {
+      "url": "https://jul1n.github.io/NotebookLM-YouTube-Pipeline/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 17,
+        "transferredKb": 1199.8,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 54.2
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 17,
+        "transferredKb": 1199.8,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 52.4
+      }
+    },
+    "mam-plus-h": {
+      "url": "https://jul1n.github.io/mam-plus-H/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 25,
+        "transferredKb": 1583.2,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 105.5
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 25,
+        "transferredKb": 1583.2,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 81.8
+      }
+    },
+    "la-france-a-decouvert": {
+      "url": "https://jul1n.github.io/cosmics-store/jeux/la-france-a-decouvert/",
+      "pc": {
+        "status": 200,
+        "error": null,
+        "requests": 11,
+        "transferredKb": 870.4,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 31.1
+      },
+      "mobile": {
+        "status": 200,
+        "error": null,
+        "requests": 11,
+        "transferredKb": 870.4,
+        "thirdPartyHosts": [],
+        "overflowPx": 0,
+        "fileKb": 25.3
       }
     }
   }

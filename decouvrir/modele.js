@@ -2,7 +2,7 @@
 export const normalize = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const HEBERGEMENTS = { github_pages: "GitHub Pages", shared_hosting: "Espace mutualisé", vps: "VPS", local: "Local / Hors-ligne" };
-export const TELEPHONE = { optimal: "Optimal", bon: "Bon", "a-ameliorer": "À améliorer" };
+export const TELEPHONE = { optimal: "Optimal", bon: "Bon", "a-ameliorer": "À améliorer", demo: "Démo seulement" };
 
 function safeHttpUrl(url, sinon = "") {
   try { const u = new URL(String(url).trim()); if (u.protocol === "https:" || u.protocol === "http:") return u.href; } catch { /* adresse refusée */ }
@@ -15,7 +15,7 @@ function resolveUrl(chemin, base) {
 }
 
 // Copies réduites des captures du dépôt (voir CREDITS.md). Une œuvre absente de cette liste montre son icône.
-const COPIES = new Set("7familles audiolivreur bailance-maquette bloqueur compil energenie6p garage-solaire geodam habita-scope localiser-logement monphy oracle-demo rebond-veille slideslim".split(" "));
+const COPIES = new Set("7familles audiolivreur bailance-maquette bloqueur calibaudio compil energenie6p garage-solaire geodam habita-scope la-france-a-decouvert localiser-logement mam-plus-h monphy notebooklm-youtube oracle-demo rebond-veille slideslim".split(" "));
 function capture(chemin) {
   const [, nom, vue] = String(chemin || "").match(/([a-z0-9-]+)-(pc|mobile)\.\w+$/) || [];
   return COPIES.has(nom) ? new URL(`./captures/${nom}-${vue}.webp`, import.meta.url).href : "";

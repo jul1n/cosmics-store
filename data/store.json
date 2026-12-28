@@ -81,6 +81,7 @@
       "appType": "webapp",
       "liveUrl": "https://jul1n.github.io/SlideSlim/",
       "presentationUrl": "https://jul1n.github.io/SlideSlim/presentation.html",
+      "tour3dUrl": "https://jul1n.github.io/SlideSlim/presentation.html",
       "repoUrl": "https://github.com/jul1n/SlideSlim",
       "license": "Open Source",
       "openSource": true,
@@ -183,7 +184,8 @@
       "iconGlyph": "MP",
       "appType": "webapp",
       "liveUrl": "https://houss.in/Fit",
-      "presentationUrl": "https://houss.in/Fit",
+      "presentationUrl": "https://jul1n.github.io/monphy-web/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/monphy-web/decouvrir/",
       "repoUrl": "https://github.com/jul1n/monphy-web",
       "license": "Export web ouvert (sources privées)",
       "openSource": false,
@@ -285,7 +287,8 @@
       "iconGlyph": "GD",
       "appType": "webapp",
       "liveUrl": "https://jul1n.github.io/GeoDam/",
-      "presentationUrl": "https://jul1n.github.io/GeoDam/presentation.html",
+      "presentationUrl": "https://jul1n.github.io/GeoDam/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/GeoDam/decouvrir/",
       "repoUrl": "https://github.com/jul1n/GeoDam",
       "license": "Open Source",
       "openSource": true,
@@ -387,7 +390,8 @@
       "iconGlyph": "AL",
       "appType": "webapp",
       "liveUrl": "https://jul1n.github.io/AudioLivreur/",
-      "presentationUrl": "https://jul1n.github.io/AudioLivreur/presentation.html",
+      "presentationUrl": "https://jul1n.github.io/AudioLivreur/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/AudioLivreur/decouvrir/",
       "repoUrl": "https://github.com/jul1n/AudioLivreur",
       "license": "Open Source",
       "openSource": true,
@@ -477,6 +481,208 @@
       "iconUrl": "../assets/icons/audiolivreur.png"
     },
     {
+      "id": "calibaudio",
+      "name": "CalibAudio",
+      "tagline": "Plugin Calibre qui transforme un EPUB en livre audio M4B, avec ses chapitres.",
+      "description": "Choisissez une voix et une vitesse : le plugin lit l’EPUB, fait parler chaque chapitre et range le M4B dans la fiche du livre. À installer sur Windows avec Calibre 5 ou plus récent, FFmpeg et Python. Le texte du livre est envoyé au service de voix en ligne de Microsoft.",
+      "category": "audio",
+      "featured": false,
+      "accent": "#c2571a",
+      "iconBg": "#fde6d8",
+      "iconGlyph": "CA",
+      "appType": "logiciel",
+      "liveUrl": "https://jul1n.github.io/CalibAudio/",
+      "presentationUrl": "https://jul1n.github.io/CalibAudio/",
+      "tour3dUrl": "https://jul1n.github.io/CalibAudio/",
+      "repoUrl": "https://github.com/jul1n/CalibAudio",
+      "license": "MIT",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "Python",
+        "Calibre",
+        "edge-tts",
+        "FFmpeg"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Un repère de chapitre par texte lu",
+            "Le M4B s’ajoute à la fiche du livre dans Calibre",
+            "Démonstration en 3D à manipuler avant d’installer"
+          ],
+          "previewNotes": "Machine en 3D qui montre le trajet du livre, du texte à la bobine."
+        },
+        "mobile": {
+          "supported": false,
+          "rating": "demo",
+          "highlights": [
+            "Démonstration consultable sur téléphone",
+            "Le plugin, lui, s’installe sur un ordinateur"
+          ],
+          "previewNotes": "Démonstration seulement."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": false,
+          "level": "non",
+          "note": "GitHub Pages ne sert que la démonstration et le fichier du plugin."
+        },
+        "shared_hosting": {
+          "compatible": false,
+          "level": "non",
+          "note": "Plugin de bureau : rien à héberger."
+        },
+        "vps": {
+          "compatible": false,
+          "level": "non",
+          "note": "Plugin de bureau : rien à héberger."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "S’installe dans Calibre sur Windows ; prévu pour macOS et Linux, mais pas essayé."
+        }
+      },
+      "harness": {
+        "profile": "desktop-plugin",
+        "footprint": "Légère",
+        "estimatedSizeKb": 60,
+        "dependencies": "Calibre, FFmpeg, Python et edge-tts",
+        "speed": "Selon la longueur du livre",
+        "privacy": "Le texte du livre est envoyé à Microsoft",
+        "security": [
+          "Aucune clé API requise",
+          "Aucun compte",
+          "Licence MIT"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 1092.4,
+          "pcRequests": 15,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Essayer le plugin sur macOS ou Linux",
+          "Convertir plusieurs livres à la suite"
+        ],
+        "customizeTip": "Changez la voix, la vitesse et le débit par défaut pour vos propres livres."
+      },
+      "iconUrl": "../assets/icons/calibaudio.png",
+      "screenshots": {
+        "pc": "../assets/screenshots/calibaudio-pc.webp",
+        "mobile": "../assets/screenshots/calibaudio-mobile.webp",
+        "capturedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "mam-plus-h",
+      "name": "MAM+ H",
+      "tagline": "Cherchez un livre sur MyAnonamouse depuis Goodreads, Amazon, Babelio ou StoryGraph.",
+      "description": "Script pour navigateur, réservé en pratique aux membres de MyAnonamouse. Quand vous ouvrez la fiche d’un livre, il envoie son titre et son auteur à MyAnonamouse pour afficher le nombre de résultats. S’installe avec Violentmonkey ou Tampermonkey. Version modifiée du script libre MAM+.",
+      "category": "audio",
+      "featured": false,
+      "accent": "#7a3b1d",
+      "iconBg": "#f3e3d3",
+      "iconGlyph": "M+",
+      "appType": "logiciel",
+      "liveUrl": "https://jul1n.github.io/mam-plus-H/",
+      "presentationUrl": "https://jul1n.github.io/mam-plus-H/",
+      "tour3dUrl": "https://jul1n.github.io/mam-plus-H/",
+      "repoUrl": "https://github.com/jul1n/mam-plus-H",
+      "license": "Unlicense (version modifiée de MAM+)",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript",
+        "Script de navigateur"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Recherche par titre, ou par titre et auteur",
+            "Recherche sur toute une étagère Goodreads, à votre clic",
+            "Démonstration en 3D avec de vrais livres anciens"
+          ],
+          "previewNotes": "Cabinet de livres anciens à manipuler en 3D."
+        },
+        "mobile": {
+          "supported": false,
+          "rating": "demo",
+          "highlights": [
+            "Démonstration consultable sur téléphone",
+            "Le script, lui, demande une extension de navigateur"
+          ],
+          "previewNotes": "Démonstration seulement."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": false,
+          "level": "non",
+          "note": "GitHub Pages ne sert que la démonstration."
+        },
+        "shared_hosting": {
+          "compatible": false,
+          "level": "non",
+          "note": "Script de navigateur : rien à héberger."
+        },
+        "vps": {
+          "compatible": false,
+          "level": "non",
+          "note": "Script de navigateur : rien à héberger."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "S’installe dans le navigateur, avec Violentmonkey ou Tampermonkey."
+        }
+      },
+      "harness": {
+        "profile": "userscript",
+        "footprint": "Légère",
+        "estimatedSizeKb": 200,
+        "dependencies": "Extension Violentmonkey ou Tampermonkey",
+        "speed": "Rapide",
+        "privacy": "Titre et auteur du livre ouvert envoyés à MyAnonamouse, avec votre session",
+        "security": [
+          "Aucun autre site ne reçoit les recherches",
+          "Code public",
+          "Licence Unlicense"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 1583.2,
+          "pcRequests": 25,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter un site de livres",
+          "Suivre les changements de page de Goodreads"
+        ],
+        "customizeTip": "Choisissez les sites où les boutons de recherche apparaissent."
+      },
+      "iconUrl": "../assets/icons/mam-plus-h.svg",
+      "screenshots": {
+        "pc": "../assets/screenshots/mam-plus-h-pc.webp",
+        "mobile": "../assets/screenshots/mam-plus-h-mobile.webp",
+        "capturedAt": "2026-12-28"
+      }
+    },
+    {
       "id": "bloqueur",
       "name": "Bloqueur",
       "tagline": "Listes de blocage publicitaire et anti-pisteurs agrégées chaque nuit pour Pi-hole, AdGuard et uBlock.",
@@ -489,7 +695,8 @@
       "iconGlyph": "BL",
       "appType": "webapp",
       "liveUrl": "https://jul1n.github.io/bloqueur/",
-      "presentationUrl": "https://jul1n.github.io/bloqueur/presentation.html",
+      "presentationUrl": "https://jul1n.github.io/bloqueur/",
+      "tour3dUrl": "https://jul1n.github.io/bloqueur/",
       "repoUrl": "https://github.com/jul1n/bloqueur",
       "license": "MIT",
       "openSource": true,
@@ -590,7 +797,8 @@
       "iconGlyph": "7F",
       "appType": "webapp",
       "liveUrl": "https://jul1n.github.io/7familles/",
-      "presentationUrl": "https://jul1n.github.io/7familles/presentation.html",
+      "presentationUrl": "https://jul1n.github.io/7familles/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/7familles/decouvrir/",
       "repoUrl": "https://github.com/jul1n/7familles",
       "license": "Open Source",
       "openSource": true,
@@ -679,6 +887,102 @@
       "iconUrl": "../assets/icons/7familles.png"
     },
     {
+      "id": "la-france-a-decouvert",
+      "name": "La France à Découvert",
+      "tagline": "Gouvernez la France de 2027 à 2032 : budget, réformes, Assemblée et climat social.",
+      "description": "Jeu de simulation : ramenez le déficit sous 3 % du PIB sans être renversé ni provoquer l’explosion sociale. 17 réformes, une Assemblée sans majorité, le 49.3 et des crises imprévues. Modèle simplifié, à visée ludique : les chiffres et leurs effets sont en cours de vérification.",
+      "category": "jeux",
+      "featured": false,
+      "accent": "#1d5fa7",
+      "iconBg": "#e3effc",
+      "iconGlyph": "FD",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/cosmics-store/jeux/la-france-a-decouvert/",
+      "repoUrl": "",
+      "license": "Gratuit (sources privées)",
+      "openSource": false,
+      "forkable": false,
+      "stack": [
+        "TypeScript",
+        "React",
+        "PWA"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Quatre tableaux de bord : social, politique, économie, réformes",
+            "Une partie se joue en quelques minutes",
+            "Note sur 100 en fin de mandat"
+          ],
+          "previewNotes": "Tableau de bord avec jauges, actions et fil d’actualité."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Partie complète jouable au pouce",
+            "Installable sur l’écran d’accueil"
+          ],
+          "previewNotes": "Tableau de bord empilé."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Jeu statique, publié avec le store."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichiers statiques."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichiers statiques."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fonctionne hors connexion après la première visite."
+        }
+      },
+      "harness": {
+        "profile": "static-spa",
+        "footprint": "Modérée",
+        "estimatedSizeKb": 1100,
+        "dependencies": "React et Recharts",
+        "speed": "Rapide",
+        "privacy": "Tout se passe dans le navigateur",
+        "security": [
+          "Aucun compte",
+          "Aucun service externe",
+          "Tests du moteur de jeu"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 870.4,
+          "pcRequests": 11,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [],
+        "customizeTip": ""
+      },
+      "iconUrl": "../assets/icons/la-france-a-decouvert.png",
+      "screenshots": {
+        "pc": "../assets/screenshots/la-france-a-decouvert-pc.webp",
+        "mobile": "../assets/screenshots/la-france-a-decouvert-mobile.webp",
+        "capturedAt": "2026-12-28"
+      }
+    },
+    {
       "id": "habita-scope",
       "name": "Habita Scope · CartoLogement",
       "tagline": "Observatoire cartographique du logement en Île-de-France et simulateur d'éligibilité.",
@@ -690,7 +994,8 @@
       "iconGlyph": "HS",
       "appType": "webapp",
       "liveUrl": "https://habita.cosmics.fr",
-      "presentationUrl": "https://habita.cosmics.fr",
+      "presentationUrl": "https://jul1n.github.io/habita-scope/",
+      "tour3dUrl": "https://jul1n.github.io/habita-scope/",
       "repoUrl": "https://github.com/jul1n/habita-scope",
       "license": "Open Source",
       "openSource": true,
@@ -980,16 +1285,17 @@
     {
       "id": "rebond-veille",
       "name": "Rebond · Veille BODACC",
-      "tagline": "Consultez les annonces commerciales et procédures collectives en direct via API publiques.",
-      "description": "Outil de veille économique léger permettant de rechercher des entreprises, filtrer les procédures collectives et consulter le détail des publications BODACC sans intermédiaire.",
+      "tagline": "Repérez les commerces à reprendre dans les annonces légales du BODACC.",
+      "description": "Rebond lit les annonces du BODACC et y cherche les commerces de votre ville et de votre métier. La démonstration en 3D montre le principe avec des commerces inventés ; le code est libre pour créer votre propre veille.",
       "category": "outils",
       "featured": false,
       "accent": "#1d4ed8",
       "iconBg": "#dbeafe",
       "iconGlyph": "RB",
       "appType": "webapp",
-      "liveUrl": "https://jul1n.github.io/rebond-veille/",
-      "presentationUrl": "https://jul1n.github.io/rebond-veille/",
+      "liveUrl": "https://jul1n.github.io/rebond-veille/decouvrir/",
+      "presentationUrl": "https://jul1n.github.io/rebond-veille/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/rebond-veille/decouvrir/",
       "repoUrl": "https://github.com/jul1n/rebond-veille",
       "license": "Open Source",
       "openSource": true,
@@ -1004,20 +1310,20 @@
           "supported": true,
           "rating": "optimal",
           "highlights": [
-            "Tableau dense avec filtres combinés (département, type, date)",
-            "Ouverture rapide des fiches d'annonces détaillées",
-            "Veille fluide sans création de compte"
+            "Ville en 3D où chaque annonce pose une épingle",
+            "Tri par type de procédure",
+            "Démonstration sans compte"
           ],
-          "previewNotes": "Barre de filtres avancés et liste tabulaire des annonces BODACC."
+          "previewNotes": "Plan de Neuf-Brisach en 3D, commerces inventés."
         },
         "mobile": {
           "supported": true,
-          "rating": "a-ameliorer",
+          "rating": "bon",
           "highlights": [
-            "Consultation rapide d'une entreprise par nom ou SIREN",
-            "Note transparence : débordement horizontal encore présent sur petits écrans (contribution bienvenue !)"
+            "Démonstration adaptée au téléphone",
+            "Commandes sous le plan, au pouce"
           ],
-          "previewNotes": "Fonctionnel pour la recherche, idéal pour une PR responsive mobile."
+          "previewNotes": "Plan et commandes empilés."
         }
       },
       "hosting": {
@@ -1054,10 +1360,10 @@
           "Données open-data gouvernementales"
         ],
         "measured": {
-          "capturedAt": "2026-12-27",
-          "pcTransferredKb": 337.6,
-          "pcRequests": 28,
-          "thirdPartyHostCount": 4,
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 896.9,
+          "pcRequests": 11,
+          "thirdPartyHostCount": 1,
           "mobileOverflowPx": 0,
           "httpStatus": 200
         }
@@ -1072,9 +1378,112 @@
       "screenshots": {
         "pc": "../assets/screenshots/rebond-veille-pc.webp",
         "mobile": "../assets/screenshots/rebond-veille-mobile.webp",
-        "capturedAt": "2026-12-19"
+        "capturedAt": "2026-12-28"
       },
-      "iconUrl": "../assets/icons/rebond-veille.svg"
+      "iconUrl": "../assets/icons/rebond-veille.svg",
+      "liveIsDemo": true
+    },
+    {
+      "id": "notebooklm-youtube",
+      "name": "NotebookLM YouTube Pipeline",
+      "tagline": "Récupère les sous-titres de vos chaînes YouTube et prépare des fichiers prêts pour NotebookLM.",
+      "description": "Le programme prend les sous-titres, retire les lignes en double, garde les textes sur votre ordinateur et les découpe en fichiers à déposer dans NotebookLM. Vous pouvez aussi interroger vos textes, avec un modèle local ou votre propre clé. Vérifiez que votre usage respecte les conditions de YouTube. Projet indépendant de YouTube et de Google.",
+      "category": "outils",
+      "featured": false,
+      "accent": "#8a6d00",
+      "iconBg": "#fff3b8",
+      "iconGlyph": "NY",
+      "appType": "logiciel",
+      "liveUrl": "https://jul1n.github.io/NotebookLM-YouTube-Pipeline/",
+      "presentationUrl": "https://jul1n.github.io/NotebookLM-YouTube-Pipeline/",
+      "tour3dUrl": "https://jul1n.github.io/NotebookLM-YouTube-Pipeline/",
+      "repoUrl": "https://github.com/jul1n/NotebookLM-YouTube-Pipeline",
+      "license": "MIT",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "Python",
+        "SQLite",
+        "Tampermonkey",
+        "Docker"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Nettoyage des sous-titres automatiques",
+            "Textes gardés dans une base sur votre ordinateur",
+            "Démonstration en 3D : une presse d’imprimerie"
+          ],
+          "previewNotes": "Presse d’imprimerie en 3D où passent de vrais textes."
+        },
+        "mobile": {
+          "supported": false,
+          "rating": "demo",
+          "highlights": [
+            "Démonstration consultable sur téléphone",
+            "Le programme, lui, s’installe sur un ordinateur"
+          ],
+          "previewNotes": "Démonstration seulement."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": false,
+          "level": "non",
+          "note": "GitHub Pages ne sert que la démonstration."
+        },
+        "shared_hosting": {
+          "compatible": false,
+          "level": "non",
+          "note": "Demande Python : un hébergement mutualisé ne suffit pas."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Image Docker fournie, à placer derrière un serveur HTTPS."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "start.bat sur Windows, start.sh sur macOS et Linux."
+        }
+      },
+      "harness": {
+        "profile": "python-local",
+        "footprint": "Importante",
+        "estimatedSizeKb": 1800,
+        "dependencies": "Python et ses bibliothèques",
+        "speed": "Volontairement lente, pour ménager YouTube",
+        "privacy": "Textes gardés sur votre ordinateur ; un modèle en ligne reçoit les extraits si vous en choisissez un",
+        "security": [
+          "Accès protégé par jeton avec Docker",
+          "Clés gardées dans un fichier local",
+          "Licence MIT"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 1199.8,
+          "pcRequests": 17,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter des familles de chaînes",
+          "Améliorer le nettoyage des sous-titres"
+        ],
+        "customizeTip": "Choisissez vos chaînes, vos thèmes et la taille des fichiers produits."
+      },
+      "iconUrl": "../assets/icons/notebooklm-youtube.svg",
+      "screenshots": {
+        "pc": "../assets/screenshots/notebooklm-youtube-pc.webp",
+        "mobile": "../assets/screenshots/notebooklm-youtube-mobile.webp",
+        "capturedAt": "2026-12-28"
+      }
     },
     {
       "id": "compil",
@@ -1088,7 +1497,8 @@
       "iconGlyph": "CP",
       "appType": "webapp",
       "liveUrl": "https://jul1n.github.io/compil/",
-      "presentationUrl": "https://jul1n.github.io/compil/",
+      "presentationUrl": "https://jul1n.github.io/compil/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/compil/decouvrir/",
       "repoUrl": "https://github.com/jul1n/compil",
       "license": "Open Source",
       "openSource": true,
@@ -1175,17 +1585,18 @@
     },
     {
       "id": "energenie6p",
-      "name": "EnerGénie6P",
-      "tagline": "Cartes de révision et répétition espacée (SM-2) avec mode invité immédiat.",
-      "description": "Application pédagogique de mémorisation active basée sur l'algorithme de répétition espacée. Commencez immédiatement en mode invité sans créer de compte.",
+      "name": "EnerGénie",
+      "tagline": "Cartes de révision et répétition espacée : une ville s’éclaire à mesure que vous apprenez.",
+      "description": "Application de mémorisation par répétition espacée. Essayez-la tout de suite avec dix capitales, sans compte, ou ajoutez votre cours : PDF, notes, paquet Anki ou tableau. Le code public est celui de la version précédente, EnerGénie6P.",
       "category": "jeux",
       "featured": false,
       "accent": "#15803d",
       "iconBg": "#dcfce7",
       "iconGlyph": "E6",
       "appType": "webapp",
-      "liveUrl": "https://jul1n.github.io/energenie6p/",
-      "presentationUrl": "https://jul1n.github.io/energenie6p/",
+      "liveUrl": "https://houss.in/pe/",
+      "presentationUrl": "https://jul1n.github.io/energenie6p/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/energenie6p/decouvrir/",
       "repoUrl": "https://github.com/jul1n/energenie6p",
       "license": "Open Source",
       "openSource": true,
@@ -1200,26 +1611,26 @@
           "supported": true,
           "rating": "optimal",
           "highlights": [
-            "Raccourcis clavier pour enchaîner les cartes",
-            "Vue de progression et gestion des paquets"
+            "Essai immédiat avec dix capitales",
+            "Import d’un PDF, de notes, d’un paquet Anki ou d’un tableau"
           ],
-          "previewNotes": "Carte centrale avec raccourcis d'évaluation et statistiques."
+          "previewNotes": "Une ville dont les fenêtres s’allument au fil des cartes apprises."
         },
         "mobile": {
           "supported": true,
           "rating": "optimal",
           "highlights": [
             "Sessions de révision quotidiennes de 5 minutes",
-            "Mode invité sans friction au premier lancement"
+            "Essai sans compte au premier lancement"
           ],
-          "previewNotes": "Flashcards tactiles plein écran avec boutons d'auto-évaluation."
+          "previewNotes": "Accueil et navigation au pouce."
         }
       },
       "hosting": {
         "github_pages": {
           "compatible": true,
           "level": "natif",
-          "note": "Déployé sur GitHub Pages ; synchronisation cloud optionnelle via Supabase."
+          "note": "Version précédente publiée sur GitHub Pages ; synchronisation optionnelle via Supabase."
         },
         "shared_hosting": {
           "compatible": true,
@@ -1240,7 +1651,7 @@
       "harness": {
         "profile": "static-plus-optional-baas",
         "footprint": "Modérée",
-        "estimatedSizeKb": 520,
+        "estimatedSizeKb": 2160,
         "dependencies": "TypeScript + SDK optionnel",
         "speed": "Bon (~1.5s)",
         "privacy": "Mode invité local · Zéro clé secrète dans le dépôt",
@@ -1249,9 +1660,9 @@
           "Tests unitaires SM-2 inclus"
         ],
         "measured": {
-          "capturedAt": "2026-12-27",
-          "pcTransferredKb": 5.5,
-          "pcRequests": 1,
+          "capturedAt": "2026-12-28",
+          "pcTransferredKb": 2162.5,
+          "pcRequests": 25,
           "thirdPartyHostCount": 0,
           "mobileOverflowPx": 0,
           "httpStatus": 200
@@ -1267,7 +1678,7 @@
       "screenshots": {
         "pc": "../assets/screenshots/energenie6p-pc.webp",
         "mobile": "../assets/screenshots/energenie6p-mobile.webp",
-        "capturedAt": "2026-12-19"
+        "capturedAt": "2026-12-28"
       },
       "iconUrl": "../assets/icons/energenie6p.svg"
     },
@@ -1479,7 +1890,8 @@
       "iconGlyph": "OR",
       "appType": "demo",
       "liveUrl": "https://jul1n.github.io/oracle-demo/",
-      "presentationUrl": "https://jul1n.github.io/oracle-demo/",
+      "presentationUrl": "https://jul1n.github.io/oracle-demo/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/oracle-demo/decouvrir/",
       "repoUrl": "https://github.com/jul1n/oracle-demo",
       "license": "Open Source",
       "openSource": true,
@@ -1577,7 +1989,8 @@
       "iconGlyph": "BB",
       "appType": "selfhost",
       "liveUrl": "https://houss.in/bibi/",
-      "presentationUrl": "https://houss.in/bibi/",
+      "presentationUrl": "https://jul1n.github.io/bibi-lecteur/decouvrir/",
+      "tour3dUrl": "https://jul1n.github.io/bibi-lecteur/decouvrir/",
       "repoUrl": "https://github.com/jul1n/bibi",
       "license": "MIT (fork de satorumurmur/bibi)",
       "openSource": true,
