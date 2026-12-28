@@ -28,7 +28,7 @@ const LANG_KEY = 'cosmics-lang-v1';
 const COLLECTIONS = {
   atelier: ['geodam', '7familles', 'energenie6p', 'oracle-demo'],
   quotidien: ['slideslim', 'bloqueur', 'monphy', 'compil'],
-  lecture: ['audiolivreur', 'bibi-epub', 'habita-scope', 'rebond-veille'],
+  lecture: ['audiolivreur', 'calibaudio', 'bibi-epub', 'habita-scope', 'rebond-veille'],
 };
 
 const BUILDER_KITS = {
@@ -105,6 +105,9 @@ const I18N = {
     stat_free: 'Publiables gratuitement',
     stat_no_account: 'Sans compte, ni publicité',
     stat_median: 'Poids médian mesuré',
+    card_demo: 'Voir la démo ↗',
+    tour_3d: '🧊 Visite en 3D ↗',
+    store_tour_3d: '🧊 Visiter le store en 3D',
     dock_title: '📌 Mon dock d’apps',
     dock_hint: 'Lancez vos favorites en 1 clic · Glissez une icône pour réorganiser',
     dock_clear: 'Vider',
@@ -197,6 +200,9 @@ const I18N = {
     hero_remix: '✨ Make my version',
     hero_preview: 'PC & Mobile preview',
     card_try: 'Try ↗',
+    card_demo: 'See the demo ↗',
+    tour_3d: '🧊 3D tour ↗',
+    store_tour_3d: '🧊 Tour the store in 3D',
     card_customize: 'Customize',
     card_details: 'Details',
   },
@@ -424,6 +430,7 @@ const RATING_LABELS = {
   optimal: 'Optimal',
   bon: 'Bon',
   'a-ameliorer': 'À améliorer (PR bienvenue)',
+  demo: 'Démo seulement',
 };
 
 const CANONICAL_STORE_BASE = 'https://jul1n.github.io/cosmics-store/';
@@ -519,6 +526,7 @@ function hydrateStoreEntry(data, catalogUrl, trust = 'verified', enabled = true)
       ...app,
       liveUrl: safeHttpUrl(app.liveUrl, '#'),
       repoUrl: app.repoUrl ? safeHttpUrl(app.repoUrl, '') : '',
+      tour3dUrl: app.tour3dUrl ? safeHttpUrl(app.tour3dUrl, '') : '',
       accent: safeColor(app.accent, '#247958'),
       iconBg: safeColor(app.iconBg, '#e4f2eb'),
       _federatedKey: `${data.store.id}::${app.id}`,
@@ -810,6 +818,25 @@ function getEffectiveSizeKb(app) {
   return Math.round(app.harness?.measured?.pcTransferredKb ?? app.harness?.estimatedSizeKb ?? 0);
 }
 
+/** Logiciel à installer : la page en ligne n'est qu'une démonstration. */
+function isDesktopSoftware(app) {
+  return app.appType === 'logiciel';
+}
+
+function liveLabel(app, fallback) {
+  return isDesktopSoftware(app) || app.liveIsDemo ? t('card_demo') : fallback;
+}
+
+/** Lien vers la visite en 3D, masqué quand l'adresse principale y mène déjà. */
+function setTourLink(id, app) {
+  const link = document.getElementById(id);
+  if (!link) return;
+  const show = Boolean(app.tour3dUrl) && app.tour3dUrl !== app.liveUrl;
+  link.hidden = !show;
+  if (show) link.href = app.tour3dUrl;
+  else link.removeAttribute('href');
+}
+
 function renderHero() {
   const heroSection = document.querySelector('.hero-store');
   const all = getAllActiveApps();
@@ -846,6 +873,7 @@ function renderHero() {
   }
 
   document.getElementById('hero-open-btn').href = app.liveUrl;
+  setTourLink('hero-tour-btn', app);
   document.getElementById('hero-remix-btn').onclick = () => openAppModal(app, true);
   document.getElementById('hero-details-btn').onclick = () => openAppModal(app, false);
   const heroStage = document.querySelector('.hero-stage');
@@ -987,6 +1015,8 @@ function renderApps() {
       ? app.harness?.measured
         ? `Mesuré : ${Math.round(app.harness.measured.pcTransferredKb)} Ko · Mobile ${app.harness.measured.mobileOverflowPx}px débord.`
         : `Harnais : ~${app.harness?.estimatedSizeKb || 50} Ko · ${app.harness?.speed || 'Rapide'}`
+      : isDesktopSoftware(app)
+        ? `💻 À installer sur ordinateur${app.forkable ? ' · ✨ Personnalisable' : ''}`
       : isFreeStatic
         ? app.forkable
           ? '☁ Publiable gratuitement · ✨ Personnalisable'
@@ -1020,8 +1050,9 @@ function renderApps() {
       </div>
       ${chipsHtml}
       <div class="harness-line">${escapeHtml(footerLine)}</div>
+      ${app.tour3dUrl && app.tour3dUrl !== app.liveUrl ? `<a class="btn-link card-tour" href="${escapeHtml(app.tour3dUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t('tour_3d'))} ${escapeHtml(app.name)}">${escapeHtml(t('tour_3d'))}</a>` : ''}
       <div class="app-card-actions">
-        <a class="btn-primary-sm btn-launch" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('card_try'))}</a>
+        <a class="btn-primary-sm btn-launch" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(liveLabel(app, t('card_try')))}</a>
         <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">${escapeHtml(app.forkable ? t('card_customize') : t('card_details'))}</button>
         <button type="button" class="btn-pin" data-pin-id="${escapeHtml(app.id)}" aria-pressed="${String(state.pinnedIds.includes(app.id))}" title="${state.pinnedIds.includes(app.id) ? 'Retirer du dock' : 'Épingler dans mon dock'}" aria-label="Épingler ${escapeHtml(app.name)}">📌</button>
       </div>
@@ -1051,7 +1082,10 @@ function openAppModal(app, focusRemix = false) {
   document.getElementById('modal-app-tagline').textContent = app.tagline;
   document.getElementById('modal-app-desc').textContent = app.description || app.tagline;
 
-  document.getElementById('modal-live-link').href = app.liveUrl;
+  const liveLink = document.getElementById('modal-live-link');
+  liveLink.href = app.liveUrl;
+  liveLink.textContent = liveLabel(app, "Essayer l'application ↗");
+  setTourLink('modal-tour-link', app);
   const modalPinBtn = document.getElementById('modal-pin-btn');
   if (modalPinBtn) {
     const pinned = state.pinnedIds.includes(app.id);
@@ -1097,7 +1131,9 @@ function openAppModal(app, focusRemix = false) {
     .join('');
 
   const isFreeStatic = Boolean(app.hosting?.github_pages?.compatible);
-  document.getElementById('modal-hosting-human-note').textContent = isFreeStatic
+  document.getElementById('modal-hosting-human-note').textContent = isDesktopSoftware(app)
+    ? '💻 Ce logiciel s’installe sur un ordinateur : la page en ligne en montre le fonctionnement.'
+    : isFreeStatic
     ? '✅ Mise en ligne gratuite possible en 2 minutes (aucun serveur à louer).'
     : app.hosting?.shared_hosting?.compatible
       ? 'ℹ️ Cette application nécessite un hébergement web classique (PHP) pour sa version complète.'
