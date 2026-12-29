@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concours Photo CFBR : du déclenchement à l’accrochage, en 3D</title>
+<meta name="description" content="Cadrez un barrage-voûte en 3D, déclenchez, puis suivez votre tirage dans l’outil du concours photo du CFBR : dépôt, contrôle, copies, signature, jury, galerie.">
+<meta name="theme-color" content="#12406b">
+<link rel="icon" href="../../assets/icons/concours-photo-cfbr.ico">
+<link rel="canonical" href="https://jul1n.github.io/cosmics-store/visites/concours-photo-cfbr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Concours Photo CFBR : suivez un tirage, du barrage au mur">
+<meta property="og:description" content="Un barrage-voûte à cadrer soi-même, puis le parcours de la photo : dépôt, contrôle, copies, signature, jury, galerie.">
+<meta property="og:url" content="https://jul1n.github.io/cosmics-store/visites/concours-photo-cfbr/">
+<meta property="og:image" content="https://jul1n.github.io/cosmics-store/visites/concours-photo-cfbr/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Barrage-voûte modélisé en 3D, vu derrière un appareil photo sur trépied">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="scene.js">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="saut" href="#cadrer">Aller à la visite</a>
+<header>
+  <a href="../../">Cosmics Store</a>
+  <a class="vers" href="https://concours-photo.barrages-cfbr.eu/">Ouvrir le site du concours</a>
+</header>
+<div id="scene" aria-hidden="true"><div id="viseur"><i></i><i></i><i></i><i></i><b></b><span id="viseur-dit"></span></div><div id="voile"></div><div id="eclair"></div></div>
+<nav id="echelle" aria-label="Étapes de la visite" hidden></nav>
+<main id="parcours">
+<section id="accueil" data-court="Belvédère">
+  <div class="plaque panneau">
+    <h1>Concours Photo <abbr title="Comité français des barrages et réservoirs">CFBR</abbr></h1>
+    <p>Un concours photo sur les barrages, tenu par un seul outil : il reçoit les candidatures, contrôle et prépare les images, puis conduit le jury jusqu’au classement.</p>
+    <p class="v3d">Prenez une photo ici, et suivez le tirage.</p>
+    <p class="suite"><a class="bouton plein" href="https://concours-photo.barrages-cfbr.eu/">Ouvrir le site du concours</a><a class="bouton v3d" href="#cadrer">Prendre la photo</a></p>
+  </div>
+  <img class="fixe" src="etapes/0.webp" width="960" height="600" alt="Appareil photo sur trépied face à un barrage-voûte, dans une vallée boisée">
+</section>
+<section id="cadrer" data-court="Cadrer">
+  <div class="plaque">
+    <h2>Cadrez le barrage</h2>
+    <p>Le concours a deux catégories : l’ouvrage dans son paysage, et les femmes et les hommes qui y travaillent. Tout part d’une photo.<span class="v3d"> Faites glisser l’image pour viser, puis déclenchez.</span></p>
+    <form id="appareil" class="v3d">
+      <label for="r-focale">Focale <output id="d-focale" for="r-focale">32 mm</output><input type="range" id="r-focale" min="24" max="135" step="1" value="32"></label>
+      <label for="r-heure">Heure <output id="d-heure" for="r-heure">9 h 45</output><input type="range" id="r-heure" min="5.75" max="22" step="0.25" value="9.75"></label>
+      <label for="r-lacet">Gauche, droite<input type="range" id="r-lacet" min="-34" max="34" step="1" value="0"></label>
+      <label for="r-tangage">Bas, haut<input type="range" id="r-tangage" min="-16" max="16" step="1" value="0"></label>
+      <button type="submit" class="bouton plein">Déclencher</button>
+      <p id="d-tirages" role="status">Vos tirages restent dans cette page, rien n’est envoyé.</p>
+    </form>
+  </div>
+  <img class="fixe" src="etapes/1.webp" width="960" height="600" loading="lazy" alt="Le barrage vu dans le viseur">
+</section>
+<section id="deposer" class="longue" data-court="Déposer">
+  <div class="plaque">
+    <h2>Déposez jusqu’à cinq photos</h2>
+    <p>On candidate en son nom ou pour un organisme. Les fichiers se glissent dans le formulaire ; chacun reçoit un titre, un lieu et, si on le souhaite, une note d’intention.</p>
+    <p>Photo couchée ? Elle se redresse avant l’envoi.</p>
+    <p class="suite v3d"><button type="button" class="bouton" data-pivot="-1">Pivoter à gauche</button><button type="button" class="bouton" data-pivot="1">Pivoter à droite</button></p>
+  </div>
+  <img class="fixe" src="etapes/2.webp" width="960" height="600" loading="lazy" alt="Le tirage dans le premier de cinq emplacements, au-dessus de sa fiche">
+</section>
+<section id="controler" data-court="Contrôler">
+  <div class="plaque">
+    <h2>Un contrôle avant d’enregistrer</h2>
+    <p>JPEG ou PNG, 25 Mo au plus par photo. Sous 3 000 pixels de grand côté, une alerte s’affiche ; 4 960 sont recommandés.</p>
+    <p>Un fichier refusé est nommé, avec la raison et la correction à faire.</p>
+    <label class="v3d" for="r-px">Grand côté de la photo <output id="d-px" for="r-px">6 000 px</output><input type="range" id="r-px" min="1200" max="6000" step="40" value="6000"></label>
+    <p class="v3d verdict" id="d-verdict" role="status">Taille conseillée atteinte.</p>
+  </div>
+  <img class="fixe" src="etapes/3.webp" width="960" height="600" loading="lazy" alt="Le tirage mesuré sur une règle graduée en pixels">
+</section>
+<section id="copier" data-court="Copier">
+  <div class="plaque">
+    <h2>Un original, deux copies</h2>
+    <p>L’original est rangé tel qu’il a été envoyé. L’outil en tire une version d’affichage de 3 840 pixels et une vignette de 400 pixels, remises d’aplomb.</p>
+    <p>Les listes se chargent avec les vignettes ; le jury ouvre la grande version d’un clic. Les trois formats sont ici à la même échelle.</p>
+  </div>
+  <img class="fixe" src="etapes/4.webp" width="960" height="600" loading="lazy" alt="L’original dans un tiroir de meuble à plans, la copie d’affichage et la vignette au mur">
+</section>
+<section id="signer" data-court="Signer">
+  <div class="plaque">
+    <h2>La signature passe par un courriel</h2>
+    <p>Le candidat reçoit un lien. L’ouvrir confirme sa signature du règlement et des autorisations ; un récépissé PDF lui revient, avec la miniature de ses photos.</p>
+    <p>Il garde ensuite une page de suivi : dossier soumis, signé, validé, en cours de notation.</p>
+  </div>
+  <img class="fixe" src="etapes/5.webp" width="960" height="600" loading="lazy" alt="Un récépissé signé et un tableau de suivi à quatre voyants">
+</section>
+<section id="juger" class="longue" data-court="Juger">
+  <div class="plaque">
+    <h2>Le jury trie, note, classe</h2>
+    <p>Un dossier écarté passe par une seconde validation. Les autres photos reçoivent deux notes sur 10. Chaque juré range ensuite les 100 mieux notées : 100 points à la première, 99 à la suivante.</p>
+    <p class="v3d">À vous : glissez les tirages le long du câble, ou utilisez cette liste. Les notes sont fictives.</p>
+    <ol id="classement" class="v3d"></ol>
+    <p class="v3d"><button type="button" class="bouton" id="par-note">Ranger par note</button></p>
+  </div>
+  <img class="fixe" src="etapes/6.webp" width="960" height="600" loading="lazy" alt="Cinq tirages pendus à un câble, avec leurs notes et leurs points">
+</section>
+<section id="accrocher" class="longue" data-court="Accrocher">
+  <div class="plaque">
+    <h2>Du classement à la galerie</h2>
+    <p>Les points de tous les jurés s’additionnent. L’organisation télécharge alors les originaux classés, des 3 premiers aux 100 premiers, et le rapport du jury en PDF.</p>
+    <p>Un diaporama plein écran fait défiler une sélection de photos, avec le nom de leur auteur.</p>
+    <p class="suite v3d"><button type="button" class="bouton" data-cadre="-1">Photo précédente</button><button type="button" class="bouton" data-cadre="1">Photo suivante</button></p>
+    <p class="v3d petit" id="d-cadre" role="status">Toutes ces images sont des vues de cette scène, pas des photos reçues.</p>
+  </div>
+  <img class="fixe" src="etapes/7.webp" width="960" height="600" loading="lazy" alt="Des photos encadrées dans la galerie de visite du barrage">
+</section>
+<section id="ouvrir" data-court="Ouvrir">
+  <div class="plaque panneau">
+    <h2>Un concours, un petit hébergement</h2>
+    <p>PHP et une base SQLite tenue dans un seul fichier suffisent à faire tourner l’ensemble. Quand la date limite est passée, le formulaire se ferme de lui-même et chacun peut encore consulter son dossier.</p>
+    <p class="suite"><a class="bouton plein" href="https://concours-photo.barrages-cfbr.eu/">Ouvrir le site du concours</a><a class="bouton" href="../../?app=concours-photo-cfbr">Fiche dans le store</a></p>
+    <p class="petit">Site du Comité français des barrages et réservoirs. Usage gratuit, sources privées. Le barrage et la vallée de cette page sont imaginaires. <a href="CREDITS.md">Crédits</a></p>
+  </div>
+  <img class="fixe" src="etapes/8.webp" width="960" height="600" loading="lazy" alt="Le barrage éclairé au crépuscule">
+</section>
+</main>
+</body>
+</html>
