@@ -898,6 +898,7 @@
       "iconGlyph": "FD",
       "appType": "webapp",
       "liveUrl": "https://jul1n.github.io/cosmics-store/jeux/la-france-a-decouvert/",
+      "tour3dUrl": "https://jul1n.github.io/cosmics-store/visites/la-france-a-decouvert/",
       "repoUrl": "",
       "license": "Gratuit (sources privées)",
       "openSource": false,
@@ -1096,6 +1097,7 @@
       "appType": "webapp",
       "liveUrl": "https://solaire.cosmics.fr/",
       "presentationUrl": "https://solaire.cosmics.fr/",
+      "tour3dUrl": "https://jul1n.github.io/cosmics-store/visites/garage-solaire/",
       "repoUrl": "",
       "license": "Gratuit (sources privées)",
       "openSource": false,
@@ -1196,6 +1198,7 @@
       "appType": "webapp",
       "liveUrl": "https://localiser.cosmics.fr/",
       "presentationUrl": "https://localiser.cosmics.fr/",
+      "tour3dUrl": "https://jul1n.github.io/cosmics-store/visites/localiser-logement/",
       "repoUrl": "",
       "license": "Gratuit (sources privées)",
       "openSource": false,
@@ -1695,6 +1698,7 @@
       "appType": "webapp",
       "liveUrl": "https://concours-photo.barrages-cfbr.eu/",
       "presentationUrl": "https://concours-photo.barrages-cfbr.eu/",
+      "tour3dUrl": "https://jul1n.github.io/cosmics-store/visites/concours-photo-cfbr/",
       "repoUrl": "",
       "license": "Gratuit (sources privées)",
       "openSource": false,
@@ -1768,8 +1772,7 @@
       },
       "contribute": {
         "goodFor": [
-          "Harmoniser dates et formats acceptés dans la config",
-          "Ajouter un module de vote jury"
+          "Harmoniser dates et formats acceptés dans la config"
         ],
         "customizeTip": "Un bon exemple de concours photo associatif sur un petit hébergement mutualisé."
       },
