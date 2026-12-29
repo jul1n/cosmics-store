@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage solaire : panneaux ou compteur EDF ? La visite en 3D</title>
+<meta name="description" content="Une maquette de garage sous un héliodon montre ce que calcule Garage solaire : panneaux, batterie, semaine de recharge, hiver, tranchée et dépense sur 25 ans.">
+<link rel="canonical" href="https://jul1n.github.io/cosmics-store/visites/garage-solaire/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Garage solaire : panneaux ou compteur EDF ?">
+<meta property="og:description" content="Un garage sans électricité, une voiture à recharger. La visite en 3D du calcul, chiffres du modèle à l'appui.">
+<meta property="og:url" content="https://jul1n.github.io/cosmics-store/visites/garage-solaire/">
+<meta property="og:image" content="https://jul1n.github.io/cosmics-store/visites/garage-solaire/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maquette d'un garage à toit de tuiles couvert de panneaux, voiture bleue et arceaux gradués du soleil, sur fond jaune">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffcf1f">
+<link rel="icon" href="../../assets/icons/garage-solaire.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="saut" href="#trajets">Aller à la visite</a>
+<header>
+  <a class="nom" href="#haut">Garage solaire</a>
+  <nav aria-label="Navigation">
+    <a href="../../">Cosmics Store</a>
+    <a class="bouton" href="https://solaire.cosmics.fr/">Ouvrir l'outil</a>
+  </nav>
+</header>
+
+<main id="haut">
+<div class="parcours">
+  <div class="atelier" id="atelier"><div class="vue" id="vue"></div><div id="reperes" aria-hidden="true"></div></div>
+
+  <section class="etape accueil" data-etape="0">
+    <div class="texte">
+      <h1>Un garage sans électricité, une voiture à recharger</h1>
+      <p class="chapeau">Garage solaire calcule les panneaux et la batterie qu'il vous faut, puis compare leur coût sur 25 ans avec celui d'un compteur EDF.</p>
+      <p class="actions"><a class="bouton plein" href="https://solaire.cosmics.fr/">Calculer mon garage</a> <a href="#trajets">Voir comment il calcule</a></p>
+      <p class="petit">Gratuit, sans compte. L'exemple de cette page : un garage à Tours, une voiture de 60&nbsp;kWh, 50 km par jour de semaine.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="trajets" data-etape="1" style="--h:230">
+    <div class="texte">
+      <h2>Vos trajets fixent le besoin</h2>
+      <p>Vous choisissez la voiture et les kilomètres de chaque jour. L'outil en déduit ce que la prise doit rendre, pertes de recharge comprises.</p>
+      <div class="reglage"><label for="km1">Kilomètres par jour de semaine</label><output for="km1" data-v="km">50 km</output><input id="km1" class="km" type="range" min="10" max="80" step="10" value="50"></div>
+      <dl><div><dt>À reprendre à la prise</dt><dd data-v="prise">9,4 kWh</dd></div><div><dt>Sur une année</dt><dd data-v="besoin">2 957 kWh</dd></div></dl>
+      <p class="petit"><span class="en3d">Dans la scène, un tour de route vaut 10 km.</span> Votre choix suit jusqu'à la fin de la page.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="soleil" data-etape="2" style="--h:280">
+    <div class="texte">
+      <h2>Le soleil suit sa vraie course</h2>
+      <p><span class="en3d">L'arceau est un héliodon : la lampe y tient la place du soleil à Tours.</span> L'outil refait cette course heure par heure, sur dix ans de météo relevée chaque jour, de 2016 à 2025.</p>
+      <div class="reglage"><label for="heure">Heure solaire</label><output for="heure" id="o-heure">10 h</output><input id="heure" style="--n:16" type="range" min="4" max="20" step="0.25" value="10"></div>
+      <div class="reglage"><label for="mois">Mois</label><output for="mois" id="o-mois">juin</output><input id="mois" style="--n:11" type="range" min="0" max="11" step="1" value="5"></div>
+      <div class="reglage"><label for="pan">Orientation du pan de toit</label><output for="pan" id="o-pan">sud</output><input id="pan" style="--n:8" type="range" min="-180" max="180" step="15" value="0"></div>
+      <dl><div><dt>Puissance moyenne à cette heure</dt><dd id="o-puis">0,44 kW</dd></div><div><dt>Production de l'année</dt><dd id="o-prod">1 186 kWh</dd></div></dl>
+      <p class="petit">Valeurs pour deux panneaux de 500 Wc inclinés à 35°. <span class="en3d">Vous pouvez aussi tirer la lampe ou faire tourner le plateau.</span></p>
+    </div>
+  </section>
+
+  <section class="etape" id="taille" data-etape="3" style="--h:230">
+    <div class="texte">
+      <h2>La taille la moins chère, pas la plus grande</h2>
+      <p>L'outil essaie de nombreux couples panneaux et batterie. Il retient celui qui coûte le moins sur 25 ans, recharges sur borne publique comprises.</p>
+      <div class="reglage"><label for="km2">Kilomètres par jour de semaine</label><output for="km2" data-v="km">50 km</output><input id="km2" class="km" type="range" min="10" max="80" step="10" value="50"></div>
+      <dl><div><dt>Panneaux</dt><dd data-v="panneaux">9, soit 4,5 kWc</dd></div><div><dt>Batterie fixe</dt><dd data-v="batterie">9 kWh</dd></div><div><dt>Part de la recharge couverte</dt><dd data-v="part">85 %</dd></div><div><dt>Achat, pose comprise</dt><dd data-v="achat">17 075 €</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="etape" id="semaine" data-etape="4" style="--h:420">
+    <div class="texte">
+      <h2>Une semaine, heure par heure</h2>
+      <p>La voiture part à 8 h et revient à 18 h, quand le soleil baisse. La batterie du garage garde donc l'énergie de la journée, puis la rend le soir.</p>
+      <fieldset class="choix"><legend>Météo relevée à Tours</legend><label><input type="radio" name="semaine" value="avril" checked> <span>21 au 27 avril 2025</span></label><label><input type="radio" name="semaine" value="decembre"> <span>16 au 22 décembre 2024</span></label></fieldset>
+      <div class="courbe"><svg id="courbe" viewBox="0 0 420 118" aria-hidden="true"></svg><p class="legende"><span class="c-soleil">Soleil sur les panneaux</span><span class="c-bat">Niveau de la batterie</span><span class="c-borne">Pris sur borne publique</span></p></div>
+      <p id="bilan-semaine">Sur ces sept jours, les panneaux et la batterie donnent 54 kWh à la voiture. Il en manque 2,6, à prendre sur une borne publique.</p>
+      <p class="petit">Dans l'outil, branchement et kilomètres se règlent jour par jour.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="hiver" data-etape="5" style="--h:300">
+    <div class="texte">
+      <h2>L'hiver montre le manque</h2>
+      <p>Chaque colonne est un mois moyen sur dix ans : l'énergie de la voiture prise <b class="c-soleil">au soleil direct</b>, <b class="c-bat">à la batterie</b> et <b class="c-borne">sur borne publique</b>. L'été, il reste même du courant perdu.</p>
+      <dl><div><dt id="l-mois">En décembre, par jour</dt><dd id="o-manque">3,4 kWh sur borne</dd></div><div><dt>Sur une année</dt><dd data-v="bornes">451 kWh sur borne</dd></div><div><dt>Production sans usage</dt><dd data-v="perdu">2 644 kWh</dd></div></dl>
+      <p class="petit">Le garage n'est relié à aucun réseau : ce que la voiture et la batterie ne prennent pas est perdu.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="compteur" data-etape="6" style="--h:270">
+    <div class="texte">
+      <h2>L'autre solution : un compteur EDF</h2>
+      <p>Second garage, sans panneau ni batterie. On creuse, on raccorde une fois, puis on paie l'abonnement et l'électricité. Plus le réseau est loin, plus l'entrée coûte cher.</p>
+      <div class="reglage"><label for="dist">Réseau à prolonger</label><output for="dist" id="o-dist">devant le terrain</output><input id="dist" style="--n:6" type="range" min="0" max="300" step="10" value="0"></div>
+      <dl><div><dt>Raccordement</dt><dd data-v="racc">1 904 €</dd></div><div><dt>Total sur 25 ans</dt><dd data-v="edf">24 593 €</dd></div><div><dt>Solaire sur 25 ans</dt><dd data-v="solaire">35 190 €</dd></div></dl>
+      <p class="verdict" data-v="bascule" aria-live="polite">Pour ce trajet, le solaire devient moins cher à partir de 120 m de réseau à prolonger.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="depenses" data-etape="7" style="--h:300">
+    <div class="texte">
+      <h2>Vingt-cinq ans côte à côte</h2>
+      <p>Les deux dépenses montent année après année, avec 2&nbsp;% de hausse par an pour l'électricité et les bornes. La batterie est remplacée quand elle arrive en fin de vie.</p>
+      <p class="annee en3d"><span id="o-an">Année 25</span></p>
+      <table>
+        <caption>Dépense cumulée au bout de 25 ans</caption>
+        <tbody>
+          <tr class="tete"><th scope="row">Solaire et bornes publiques</th><td data-v="solaire">35 190 €</td></tr>
+          <tr><th scope="row"><i style="background:#12397c"></i>Panneaux posés</th><td data-v="cPan">9 875 €</td></tr>
+          <tr><th scope="row"><i style="background:#1f6fd1"></i>Batterie</th><td data-v="cBat">7 200 €</td></tr>
+          <tr><th scope="row"><i style="background:#8a9099"></i>Entretien et remplacements</th><td data-v="cEnt">7 685 €</td></tr>
+          <tr><th scope="row"><i style="background:#d92b34"></i>Bornes publiques</th><td data-v="cPub">10 430 €</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="tete"><th scope="row">Compteur EDF</th><td data-v="edf">24 593 €</td></tr>
+          <tr><th scope="row"><i style="background:#14171c"></i>Raccordement</th><td data-v="racc">1 904 €</td></tr>
+          <tr><th scope="row"><i style="background:#4b525c"></i>Abonnement</th><td data-v="cAbo">7 641 €</td></tr>
+          <tr><th scope="row"><i style="background:#8a929d"></i>Électricité</th><td data-v="cElec">15 048 €</td></tr>
+        </tbody>
+      </table>
+      <p class="verdict" data-v="fin">Ici, le compteur EDF coûte 10 597 € de moins.</p>
+    </div>
+  </section>
+</div>
+
+<section class="final" id="fin">
+  <div class="large">
+    <h2>Le résultat change avec votre garage</h2>
+    <p class="chapeau">Un autre lieu, une autre voiture, un devis reçu : tout se modifie, et le calcul se refait pendant que vous réglez.</p>
+    <p class="actions"><a class="bouton plein" href="https://solaire.cosmics.fr/">Calculer mon garage</a> <a href="../../">Revenir au Cosmics Store</a></p>
+    <div class="deux">
+      <div>
+        <h3>Dans l'outil</h3>
+        <ul>
+          <li>Seize lieux inclus, et toute autre commune par recherche.</li>
+          <li>Une trentaine de voitures, d'autres valeurs à saisir, et les appareils du garage.</li>
+          <li>Inclinaison, orientation, second pan de toit, batterie au lithium ou au plomb.</li>
+          <li>Prix des panneaux, de la batterie, du raccordement, de l'abonnement et des bornes modifiables.</li>
+          <li>Un lien garde votre étude ; l'outil s'installe et fonctionne sans réseau.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ce que cette page simplifie</h3>
+        <ul>
+          <li>Chiffres calculés le 29 décembre 2026 avec le modèle de l'outil. Cas : Tours, 60&nbsp;kWh, 17&nbsp;kWh aux 100&nbsp;km, borne de 7,4 kW, toit à 35° plein sud, moitié des kilomètres le samedi et le dimanche, voiture branchée de 18 h à 8 h en semaine et toute la journée le week-end.</li>
+          <li>Les prix sont ceux proposés par défaut dans l'outil, sans valeur de devis. Il ne compte ni Consuel, ni terrassement sur votre terrain : la tranchée de la scène illustre le chantier.</li>
+          <li>Garage, voiture et panneaux partagent la même échelle. La longueur du réseau et la hauteur des colonnes ont la leur.</li>
+          <li>La puissance selon l'orientation est interpolée tous les 30°. Dans la semaine animée, la lampe suit l'heure affichée moins deux heures, l'écart moyen retenu par l'outil.</li>
+          <li>Dans la courbe de la semaine, chaque tracé a sa propre échelle. Les trajets du week-end sont comptés, mais la voiture ne bouge pas à l'écran.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="petit">Météo : Open-Meteo, CC BY 4.0. <a href="CREDITS.md">Crédits et méthode</a></p>
+  </div>
+</section>
+</main>
+</body>
+</html>
