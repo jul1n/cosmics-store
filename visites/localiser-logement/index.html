@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Localiser un logement : de l'annonce à la parcelle, en 3D</title>
+<meta name="description" content="Dans un village inventé, suivez l'outil de l'annonce immobilière à la parcelle : diagnostics énergie, cadastre, ventes voisines, risques et budget. Le résultat reste une hypothèse à vérifier.">
+<link rel="canonical" href="https://jul1n.github.io/cosmics-store/visites/localiser-logement/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Cosmics Store">
+<meta property="og:title" content="Localiser un logement : de l'annonce à la parcelle, en 3D">
+<meta property="og:description" content="Un village inventé, une annonce fictive, et les maisons qui s'éteignent une à une jusqu'à la bonne parcelle.">
+<meta property="og:url" content="https://jul1n.github.io/cosmics-store/visites/localiser-logement/">
+<meta property="og:image" content="https://jul1n.github.io/cosmics-store/visites/localiser-logement/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maquette d'un village inventé : une parcelle bordée de rouge est soulevée au-dessus du plan cadastral.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1526">
+<link rel="icon" href="../../assets/icons/localiser-logement.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="retour" href="../../">Cosmics Store</a>
+  <a class="bouton" href="https://localiser.cosmics.fr/">Ouvrir l'outil</a>
+</header>
+
+<main id="contenu">
+  <div class="parcours" id="parcours">
+    <div class="maquette" aria-hidden="true"><canvas id="scene"></canvas><div class="etiquettes" id="etiquettes"></div></div>
+
+    <section class="entree" data-etape="0">
+      <div class="titre">
+        <h1>Quelle maison se cache derrière l'annonce&nbsp;?</h1>
+        <p class="chapo">Collez le texte d'une annonce immobilière. «&nbsp;Localiser un logement&nbsp;» propose l'adresse, la parcelle, et compare le prix aux ventes voisines.</p>
+        <p class="actions"><a class="bouton" href="https://localiser.cosmics.fr/">Ouvrir l'outil</a> <a class="suite" href="#lire">Voir comment il cherche</a></p>
+        <p class="fictif">Le village de Sainte-Fiction-sur-Brume, ses maisons, ses adresses, ses prix et l'annonce sont entièrement inventés pour cette visite.</p>
+      </div>
+      <img class="fixe" src="partage.png" width="1200" height="630" alt="Maquette du village inventé : la parcelle de l'annonce, bordée de rouge, est soulevée au-dessus du plan cadastral.">
+    </section>
+
+    <section class="etape nuit" id="lire" data-etape="1" aria-labelledby="t1">
+      <div class="fiche">
+        <h2 id="t1" tabindex="-1">Collez l'annonce, même en désordre</h2>
+        <p>L'outil y relève ce qui distingue le logement : type, surface, terrain, diagnostic énergie (DPE), dépenses, année, étage, prix. Le reste du texte ne sert pas.</p>
+        <p>La lecture se fait dans votre navigateur. Si une information manque, vous la complétez à la main.</p>
+        <blockquote class="annonce">
+          <p><strong>Maison à vendre, Sainte-Fiction-sur-Brume (annonce inventée)</strong></p>
+          <p>Belle <mark>maison</mark> de <mark>118&nbsp;m²</mark> habitables, construite en <mark>1974</mark> et bien entretenue. Séjour lumineux avec <mark>poêle à bois</mark>, cuisine ouverte. Quatre chambres <mark>à l'étage</mark>, garage, terrasse et jardin sur <mark>612&nbsp;m² de terrain</mark>, à deux pas de l'école. Coup de cœur assuré&nbsp;!</p>
+          <p>DPE : <mark>C, 168&nbsp;kWh/m²</mark> par an. Dépenses d'énergie estimées entre <mark>1&nbsp;500&nbsp;€ et 2&nbsp;040&nbsp;€</mark> par an. Prix : <mark>264&nbsp;000&nbsp;€</mark></p>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="etape nuit" id="filtrer" data-etape="2" aria-labelledby="t2">
+      <div class="fiche">
+        <h2 id="t2" tabindex="-1">Chaque critère éteint des maisons</h2>
+        <p>L'outil compare l'annonce aux DPE publiés par l'ADEME. La lettre fait reculer une maison au classement ; le chiffre exact l'écarte. La fourchette de dépenses départage les dernières.</p>
+        <p class="compte" id="compte"><strong>338</strong> maisons au départ, <strong>71</strong> de la bonne surface, <strong>22</strong> aussi de classe C, <strong>3</strong> au bon chiffre, <strong>1</strong> en tête.</p>
+        <form class="reglages avec-js" id="tri">
+          <div class="ligne"><label for="r-surface">Surface</label><output id="o-surface" for="r-surface">118&nbsp;m²</output><input type="range" id="r-surface" min="60" max="200" step="1" value="118"></div>
+          <fieldset class="lettres"><legend>Étiquette énergie</legend>
+            <label><input type="radio" name="lettre" value="A"><span>A</span></label><label><input type="radio" name="lettre" value="B"><span>B</span></label><label><input type="radio" name="lettre" value="C" checked><span>C</span></label><label><input type="radio" name="lettre" value="D"><span>D</span></label><label><input type="radio" name="lettre" value="E"><span>E</span></label><label><input type="radio" name="lettre" value="F"><span>F</span></label><label><input type="radio" name="lettre" value="G"><span>G</span></label>
+          </fieldset>
+          <label class="case"><input type="checkbox" id="c-conso" checked> Chiffre du DPE connu : 168&nbsp;kWh/m²</label>
+          <label class="case"><input type="checkbox" id="c-cout" checked> Dépenses connues : 1&nbsp;500 à 2&nbsp;040&nbsp;€ par an</label>
+          <button type="button" class="lien" id="reprendre" hidden>Reprendre les critères de l'annonce</button>
+        </form>
+        <p class="petit">Règles simplifiées, sur un village où chaque maison a un DPE. En réalité, seuls ceux établis depuis juillet 2021 sont cherchés.</p>
+      </div>
+    </section>
+
+    <section class="etape" id="decouper" data-etape="3" aria-labelledby="t3">
+      <div class="fiche">
+        <h2 id="t3" tabindex="-1">Puis la parcelle, au mètre carré</h2>
+        <p>Le DPE donne une adresse. À moins de 150&nbsp;m, l'outil cherche au cadastre un terrain bâti de la surface annoncée : ici, une seule parcelle fait exactement 612&nbsp;m².</p>
+        <p>Il sait aussi réunir deux parcelles voisines. Et si aucun DPE ne correspond à la maison, il cherche directement les terrains de cette surface dans la commune.</p>
+        <p class="petit">Vous obtenez la référence de la parcelle, et des liens vers la carte, la vue depuis la rue et le DPE.</p>
+      </div>
+    </section>
+
+    <section class="etape" id="comparer" data-etape="4" aria-labelledby="t4">
+      <div class="fiche">
+        <h2 id="t4" tabindex="-1">Le prix face aux ventes voisines</h2>
+        <p>Chaque maison vendue monte à la hauteur de son prix au mètre carré, ramené à la surface, au terrain et à la classe énergie du logement. Plus la colonne est foncée, plus la vente ressemble.</p>
+        <form class="reglages avec-js" id="prix"><div class="ligne"><label for="r-prix">Prix demandé</label><output id="o-prix" for="r-prix">264&nbsp;000&nbsp;€</output><input type="range" id="r-prix" min="180000" max="360000" step="1000" value="264000"></div></form>
+        <dl class="chiffres"><div><dt>Moitié centrale des ventes</dt><dd id="d-four">225&nbsp;000 à 275&nbsp;000&nbsp;€</dd></div><div><dt>Milieu</dt><dd id="d-milieu">240&nbsp;000&nbsp;€, soit 2&nbsp;050&nbsp;€/m²</dd></div></dl>
+        <p class="verdict" id="verdict">Prix demandé cohérent : 9&nbsp;% au-dessus du milieu.</p>
+        <p class="petit">Sources réelles : ventes publiées par la DGFiP. Elles manquent en Alsace, en Moselle et à Mayotte : pas de comparaison de prix là-bas.</p>
+      </div>
+    </section>
+
+    <section class="etape" id="autour" data-etape="5" aria-labelledby="t5">
+      <div class="fiche">
+        <h2 id="t5" tabindex="-1">Ce que l'annonce ne dit pas</h2>
+        <div class="onglets avec-js" role="group" aria-label="Ce que montre la maquette"><button type="button" data-vers="5.2" aria-pressed="true">Commodités</button><button type="button" data-vers="5.48" aria-pressed="false">Nuisances</button><button type="button" data-vers="5.78" aria-pressed="false">Risques</button></div>
+        <div class="volets"><div class="volet"><h3>Commodités</h3><p>Les services les plus proches, avec leur distance à vol d'oiseau. Autour de cette maison inventée :</p><dl class="chiffres"><div><dt>Boulangerie</dt><dd>190&nbsp;m</dd></div><div><dt>Arrêt de bus</dt><dd>190&nbsp;m</dd></div><div><dt>Gare</dt><dd>200&nbsp;m</dd></div><div><dt>Pharmacie</dt><dd>240&nbsp;m</dd></div><div><dt>École</dt><dd>250&nbsp;m</dd></div></dl></div>
+        <div class="volet"><h3>Nuisances</h3><p>Voie ferrée ou rapide, route passante, ligne électrique, ferme, zone industrielle : l'outil signale ce qui mérite une visite à une autre heure. Ici :</p><dl class="chiffres"><div><dt>Voie ferrée</dt><dd>à moins de 300&nbsp;m</dd></div><div><dt>Corps de ferme</dt><dd>à moins de 200&nbsp;m</dd></div></dl></div>
+        <div class="volet"><h3>Risques</h3><p>Inondation, argile, cavités, pollution, radon, monuments historiques. Une source muette est affichée «&nbsp;sans réponse&nbsp;», jamais «&nbsp;rien de signalé&nbsp;». Ici :</p><dl class="chiffres"><div><dt>Zone inondable</dt><dd>rien de signalé</dd></div><div><dt>Sol argileux</dt><dd>exposition moyenne</dd></div><div><dt>Monument historique</dt><dd>travaux soumis à avis</dd></div><div><dt>Radon</dt><dd>sans réponse</dd></div></dl></div></div>
+        <p class="petit">Sources réelles : OpenStreetMap, Géorisques et Géoportail de l'urbanisme.</p>
+      </div>
+    </section>
+
+    <section class="etape" id="compter" data-etape="6" aria-labelledby="t6">
+      <div class="fiche">
+        <h2 id="t6" tabindex="-1">Le vrai coût, couche par couche</h2>
+        <p>Sous la maison, à l'échelle : le prix, les frais de notaire et la garantie du prêt. Devant, ce qui les paie : votre apport, puis l'emprunt.</p>
+        <form class="reglages avec-js" id="budget">
+          <div class="ligne"><label for="r-apport">Apport</label><output id="o-apport" for="r-apport">40&nbsp;000&nbsp;€</output><input type="range" id="r-apport" min="0" max="150000" step="5000" value="40000"></div>
+          <fieldset class="durees"><legend>Durée du prêt</legend><label><input type="radio" name="duree" value="15"><span>15 ans</span></label><label><input type="radio" name="duree" value="20" checked><span>20 ans</span></label><label><input type="radio" name="duree" value="25"><span>25 ans</span></label></fieldset>
+        </form>
+        <dl class="chiffres"><div><dt>Prêt et assurance</dt><dd id="d-mois">1&nbsp;544&nbsp;€ par mois</dd></div><div><dt>Énergie, d'après le DPE</dt><dd>147&nbsp;€ par mois</dd></div></dl>
+        <p class="petit">Ordre de grandeur calculé dans la page, avec des taux moyens de décembre 2026 (<span id="d-taux">3,8&nbsp;% sur 20 ans</span>, assurance 0,3&nbsp;%). Ni une offre de prêt, ni un conseil.</p>
+      </div>
+    </section>
+
+    <section class="etape nuit" id="partager" data-etape="7" aria-labelledby="t7">
+      <div class="fiche">
+        <h2 id="t7" tabindex="-1">Une hypothèse à partager, puis à vérifier</h2>
+        <p>Le bouton «&nbsp;Partager&nbsp;» prépare un message avec le lien du résultat. Les critères sont dans le lien lui-même : la recherche est refaite à l'ouverture.</p>
+        <p class="message">Maison 118&nbsp;m², Sainte-Fiction-sur-Brume, 264&nbsp;000&nbsp;€<br>Adresse probable, à vérifier : 7 chemin des Lucioles</p>
+        <p>Une fenêtre reste allumée, deux autres veillent encore. Comparez avec les photos de l'annonce et allez voir sur place avant de conclure.</p>
+      </div>
+    </section>
+    <nav class="regle avec-3d" aria-label="Étapes de la visite"><ol><li><a href="#lire">Lire</a></li><li><a href="#filtrer">Filtrer</a></li><li><a href="#decouper">Découper</a></li><li><a href="#comparer">Comparer</a></li><li><a href="#autour">Autour</a></li><li><a href="#compter">Compter</a></li><li><a href="#partager">Partager</a></li></ol><div class="tourner"><button type="button" data-tour="-18" aria-label="Tourner la maquette vers la gauche"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" data-tour="18" aria-label="Tourner la maquette vers la droite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></nav>
+  </div>
+
+  <section class="bilan" aria-labelledby="t8">
+    <div class="colonne">
+      <h2 id="t8">Ce que valent les résultats</h2>
+      <p>Mesure du 27 décembre 2026 sur 70 ventes réelles. Les annonces étaient simulées à partir des DPE, avec la surface exacte du terrain : une vraie annonce, plus vague, donnera souvent moins bien.</p>
+      <table>
+        <caption>Fiabilité mesurée dans ces conditions</caption>
+        <tbody>
+          <tr><th scope="row">Bonne adresse en premier</th><td>68 sur 70</td></tr>
+          <tr><th scope="row">Bonne parcelle en premier</th><td>63 sur 70</td></tr>
+          <tr><th scope="row">Écart médian sur le prix, maisons (66 ventes)</th><td>15&nbsp;%</td></tr>
+          <tr><th scope="row">Écart médian sur le prix, appartements (16 ventes)</th><td>17&nbsp;%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="colonne">
+      <h2>À garder en tête</h2>
+      <ul>
+        <li>L'outil situe un bien mis en vente. Il ne dit rien de ses occupants ni de ses propriétaires.</li>
+        <li>Sans DPE publié depuis juillet 2021, l'adresse est bien moins sûre.</li>
+        <li>L'état du logement, la vue et le bruit n'entrent pas dans la comparaison des prix.</li>
+        <li>La recherche couvre toute la France, sauf les prix en Alsace, en Moselle et à Mayotte.</li>
+      </ul>
+    </div>
+    <div class="fin">
+      <h2>Vous avez une annonce sous les yeux&nbsp;?</h2>
+      <p>Collez-la dans l'outil, ou installez son script Tampermonkey : un bouton «&nbsp;Localiser ce bien&nbsp;» s'ajoute alors aux pages d'annonces.</p>
+      <p class="actions"><a class="bouton" href="https://localiser.cosmics.fr/">Ouvrir Localiser un logement</a> <a class="suite" href="../../">Retour au Cosmics Store</a></p>
+    </div>
+  </section>
+</main>
+<footer class="pied"><p>Village, annonce, adresses, parcelles et prix de cette visite : inventés. Toute ressemblance serait un hasard. <a href="CREDITS.md">Crédits</a></p></footer>
+</body>
+</html>

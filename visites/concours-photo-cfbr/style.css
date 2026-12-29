@@ -1,0 +1,71 @@
+/* Signalétique d'ouvrage : tôle émaillée blanche, filet bleu, lettres techniques. */
+:root { --email: #f2f4ef; --encre: #14283a; --doux: #46545f; --bleu: #12406b; --trait: #c4cbc7; --creux: #e1e6e1; --orange: #e07b12; --nuit: #0b0d0e; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; background: #cfd6d6; }
+body { margin: 0; color: var(--encre); font: 17px/1.45 Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+h1, h2, p, ol { margin: 0; }
+h1, h2 { color: var(--bleu); font-weight: 700; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); letter-spacing: -0.02em; line-height: 0.95; }
+h1 abbr { text-decoration: none; }
+h2 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); letter-spacing: -0.01em; }
+a { color: var(--bleu); text-underline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.saut { position: absolute; left: -999px; } .saut:focus { left: 12px; top: 12px; z-index: 20; background: var(--email); padding: 10px 14px; }
+
+header { position: fixed; inset: 0 0 auto; z-index: 6; display: flex; justify-content: space-between; gap: 12px; padding: 12px clamp(12px, 2.4vw, 36px); pointer-events: none; }
+header a { pointer-events: auto; background: var(--email); color: var(--bleu); font-weight: 600; text-decoration: none; padding: 8px 13px; box-shadow: inset 0 0 0 1px var(--email), inset 0 0 0 2px var(--bleu); }
+header a:hover { background: #fff; text-decoration: underline; }
+
+/* Plaque émaillée : le filet est en retrait du bord, comme sur les plaques de galerie */
+.plaque { position: relative; background: var(--email); padding: 26px 28px 26px; display: grid; gap: 12px; align-content: start; box-shadow: inset 0 0 0 6px var(--email), inset 0 0 0 8px var(--bleu), 0 12px 34px rgb(5 14 22 / 0.34); }
+.bouton { display: inline-block; border: 2px solid var(--bleu); background: transparent; color: var(--bleu); font-weight: 600; line-height: 1.2; padding: 10px 14px; text-decoration: none; cursor: pointer; }
+.bouton:hover { background: var(--creux); } .plein { background: var(--bleu); color: #fff; } .plein:hover { background: #0b2c4c; }
+.suite { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.petit { font-size: 0.9rem; color: var(--doux); }
+label { display: block; font-weight: 600; } output { font-weight: 400; margin-left: 0.4em; font-variant-numeric: tabular-nums; }
+input[type="range"] { display: block; width: 100%; height: 30px; margin: 0; accent-color: var(--bleu); cursor: pointer; }
+#appareil { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; align-items: end; } #appareil .bouton { justify-self: start; } #appareil p { font-size: 0.9rem; line-height: 1.3; color: var(--doux); }
+.verdict { padding-left: 12px; border-left: 6px solid #0b6b43; } .verdict.bas { border-color: var(--orange); } .verdict.moyen { border-color: var(--trait); }
+#classement { list-style: none; padding: 0; display: grid; gap: 4px; }
+#classement small { white-space: nowrap; } #classement li { display: grid; grid-template-columns: 2.1em 54px 1fr auto; gap: 9px; align-items: center; font-size: 0.95rem; line-height: 1.15; } #classement strong { font-variant-numeric: tabular-nums; } #classement canvas { width: 54px; height: 36px; display: block; } #classement small { display: block; color: var(--doux); font-size: 0.86rem; }
+#classement div { display: flex; gap: 4px; } #classement button { width: 34px; height: 34px; border: 1.5px solid var(--bleu); background: transparent; color: var(--bleu); padding: 0; cursor: pointer; } #classement button:hover { background: var(--creux); } #classement button[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+
+/* Sans 3D : les images fixes prennent la place de la scène */
+#scene { display: none; } .v3d { display: none !important; }
+main { display: grid; gap: 56px; padding: 88px clamp(14px, 4vw, 60px) 48px; }
+section { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 24px; align-items: center; max-width: 1360px; margin-inline: auto; width: 100%; scroll-margin-top: 70px; } .fixe { width: 100%; height: auto; display: block; }
+
+/* Avec 3D */
+.en-3d #scene { display: block; position: fixed; inset: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #b9c6cc url(etapes/0.webp) center / cover; } #scene canvas { opacity: 0; transition: opacity 0.6s; } #scene[data-vue] canvas { opacity: 1; } .en-3d .v3d { display: revert !important; } .en-3d #appareil.v3d, .en-3d #classement.v3d { display: grid !important; } .en-3d .suite.v3d { display: flex !important; } .en-3d .fixe { display: none; }
+#scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+#voile, #eclair { position: absolute; inset: 0; pointer-events: none; opacity: 0; } #eclair { background: #fff; }
+.en-3d main { display: block; padding: 0; position: relative; pointer-events: none; }
+.en-3d section { display: flex; flex-direction: column; justify-content: flex-end; max-width: none; height: 230vh; padding: 0 clamp(12px, 2.4vw, 36px) 0; scroll-margin-top: -72vh; align-items: flex-start; } .en-3d .longue { height: 290vh; } .en-3d #accueil { height: 100vh; height: 100svh; scroll-margin-top: 0; } .en-3d #accueil + section { height: 270vh; } .en-3d #ouvrir { height: 200vh; }
+.en-3d .plaque { position: sticky; bottom: clamp(12px, 4vh, 40px); width: 392px; max-width: 100%; pointer-events: auto; } .en-3d .panneau { width: min(500px, 100%); } .en-3d #accueil .plaque { margin-bottom: clamp(12px, 4vh, 40px); } .en-3d #ouvrir .plaque { margin-bottom: clamp(12px, 4vh, 40px); }
+
+#viseur { position: absolute; z-index: 1; left: 0; top: 0; opacity: 0; pointer-events: none; box-shadow: 0 0 0 100vmax rgb(6 10 13 / 0.62); }
+#viseur i { position: absolute; width: 26px; height: 26px; border: solid #fff; border-width: 2px 0 0 2px; } #viseur i:nth-child(1) { left: 10px; top: 10px; } #viseur i:nth-child(2) { right: 10px; top: 10px; rotate: 90deg; } #viseur i:nth-child(3) { right: 10px; bottom: 10px; rotate: 180deg; } #viseur i:nth-child(4) { left: 10px; bottom: 10px; rotate: 270deg; }
+#viseur b { position: absolute; inset: 33.33% 0; border: solid rgb(255 255 255 / 0.34); border-width: 1px 0; } #viseur b::after { content: ""; position: absolute; inset: -100% 33.33%; border: solid rgb(255 255 255 / 0.34); border-width: 0 1px; }
+#viseur span { position: absolute; left: 0; top: calc(100% + 8px); color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Échelle limnimétrique : la cote d'eau dit où l'on en est */
+#echelle { position: fixed; z-index: 5; right: clamp(12px, 2.4vw, 36px); top: 50%; translate: 0 -50%; height: min(56vh, 460px); width: 30px; background: var(--email); box-shadow: inset 0 0 0 2px var(--bleu), 0 6px 18px rgb(5 14 22 / 0.3); }
+#echelle::before { content: ""; position: absolute; inset: 6px 14px 6px 6px; background: repeating-linear-gradient(var(--encre) 0 5px, transparent 5px 10px); }
+#echelle .eau { position: absolute; inset: auto 2px 2px 2px; height: calc((100% - 4px) * var(--niveau, 0)); background: rgb(28 112 156 / 0.62); border-top: 3px solid var(--bleu); }
+#echelle a { position: absolute; right: 0; width: 100%; height: 26px; translate: 0 50%; } #echelle a::after { content: ""; position: absolute; right: 4px; top: 12px; width: 9px; height: 3px; background: var(--bleu); }
+#echelle a span { position: absolute; right: calc(100% + 8px); top: -1px; background: var(--email); color: var(--bleu); font-size: 0.9rem; font-weight: 600; padding: 3px 9px; white-space: nowrap; opacity: 0; } #echelle a:hover span, #echelle a:focus-visible span, #echelle a[aria-current] span { opacity: 1; }
+
+@media (max-width: 860px) {
+  #echelle { display: none; }
+  body { font-size: 15.5px; line-height: 1.36; }
+  section { grid-template-columns: 1fr; }
+  .plaque { padding: 19px 20px; gap: 8px; } .en-3d .plaque, .en-3d .panneau { width: 100%; bottom: 10px; } .en-3d #accueil .plaque, .en-3d #ouvrir .plaque { margin-bottom: 10px; }
+  h1 { font-size: clamp(2.1rem, 10.4vw, 3rem); } h2 { font-size: 1.36rem; }
+  .bouton { padding: 9px 12px; } header { padding: 8px 10px; } header a { padding: 7px 10px; font-size: 0.92rem; }
+  #appareil { gap: 2px 14px; } input[type="range"] { height: 28px; }
+  #classement { gap: 2px; } #classement li { grid-template-columns: 1.7em 42px 1fr auto; } #classement canvas { width: 42px; height: 28px; } #classement small { display: inline; } #classement button { width: 32px; height: 30px; }
+}
+@media (max-height: 760px) and (min-width: 861px) { .plaque { padding: 20px 22px; gap: 8px; } body { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

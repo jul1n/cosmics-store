@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La France à Découvert — visite du jeu en 3D</title>
+<meta name="description" content="Un jeu de simulation budgétaire : cinq budgets, 17 réformes, une Assemblée de 577 sièges sans majorité, des crises tirées au sort et une note sur 100. Manipulez la machine, puis jouez.">
+<meta name="theme-color" content="#f2b49f">
+<link rel="icon" href="../../assets/icons/la-france-a-decouvert.png" type="image/png">
+<link rel="canonical" href="https://jul1n.github.io/cosmics-store/visites/la-france-a-decouvert/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La France à Découvert — visite du jeu en 3D">
+<meta property="og:description" content="Posez des réformes, regardez le niveau du déficit et le climat social réagir, faites voter 577 sièges. Un jeu de simulation simplifié et ludique.">
+<meta property="og:url" content="https://jul1n.github.io/cosmics-store/visites/la-france-a-decouvert/">
+<meta property="og:image" content="https://jul1n.github.io/cosmics-store/visites/la-france-a-decouvert/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une machine de bureau verte : hémicycle miniature, cuves du déficit et de la dette, tiroir de dossiers.">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="modele.js">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="saut" href="#deficit">Aller au contenu</a>
+<header>
+  <a href="../../">Cosmics Store</a>
+  <a class="jouer" href="../../jeux/la-france-a-decouvert/">Jouer</a>
+</header>
+<main>
+<div class="parcours">
+  <div class="scene" id="scene"><noscript><img src="partage.png" width="1200" height="630" alt="La machine du jeu&nbsp;: un hémicycle miniature, deux cuves pour le déficit et la dette, deux tubes pour le climat social et un tiroir de dossiers."></noscript></div>
+  <p class="bulle" id="bulle" aria-hidden="true" hidden></p>
+
+  <section class="etape entree" data-etape="0">
+    <div class="texte">
+      <h1>La France <br>à Découvert</h1>
+      <p class="chapo">Un jeu où vous gouvernez de 2027 à l’élection de 2032. Il faut ramener le déficit sous 3&nbsp;% du PIB sans être renversé ni provoquer l’explosion sociale.</p>
+      <p><a class="bouton" href="../../jeux/la-france-a-decouvert/">Jouer dans le navigateur</a></p>
+      <p class="reserve">Modèle simplifié, à visée ludique. Ses chiffres et ses effets sont en cours de vérification.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="deficit" data-etape="1" aria-labelledby="t1">
+    <div class="texte">
+      <h2 id="t1">Le déficit de départ&nbsp;: 5,7&nbsp;% du PIB</h2>
+      <p>Les dépenses remplissent la cuve, les recettes la vident. Ce qui reste est le déficit de l’année.</p>
+      <dl class="releve">
+        <div><dt>Dépenses 2027</dt><dd>1 144,4&nbsp;Md€</dd></div>
+        <div><dt>Recettes 2027</dt><dd>971,9&nbsp;Md€</dd></div>
+        <div class="fort"><dt>Déficit</dt><dd>172,6&nbsp;Md€</dd></div>
+      </dl>
+      <p>La bague de laiton descend à 3 %&nbsp;: c’est le niveau à atteindre au dernier budget, celui de 2031.</p>
+    </div>
+  </section>
+
+  <section class="etape longue" id="reformes" data-etape="2" aria-labelledby="t2">
+    <div class="texte">
+      <h2 id="t2">Dix-sept réformes dans le tiroir</h2>
+      <p>Onze jouent sur les recettes, six sur les dépenses. Chacune déplace le déficit et la tension de cinq catégories de population. <span class="avec-js">Cochez-les ici, ou prenez les dossiers dans la machine.</span></p>
+      <dl class="releve quatre" id="r-reformes">
+        <div class="fort"><dt>Déficit / PIB</dt><dd id="o-pct">3,8&nbsp;%</dd></div>
+        <div><dt>Soit</dt><dd id="o-md">115,6&nbsp;Md€</dd></div>
+        <div><dt>Rue</dt><dd id="o-rue">67 / 100</dd></div>
+        <div><dt>Syndicats</dt><dd id="o-syn">20 / 100</dd></div>
+      </dl>
+      <p class="invisible" role="status" id="annonce"></p>
+      <form id="dossiers">
+        <div data-type="R+"><h3>Recettes en plus</h3><p class="ligne"><span>Hausse TVA (+1 pt)</span><b>+9&nbsp;Md€</b></p><p class="ligne"><span>Rétablir ISF «&nbsp;Climat&nbsp;»</span><b>+4&nbsp;Md€</b></p><p class="ligne"><span>Suppression d’un jour férié</span><b>+2,5&nbsp;Md€</b></p><p class="ligne"><span>Taxe superprofits</span><b>+3&nbsp;Md€</b></p><p class="ligne"><span>Hausse taxe carbone</span><b>+4&nbsp;Md€</b></p><p class="ligne"><span>Plan fraude fiscale</span><b>+1,5&nbsp;Md€</b></p><p class="ligne"><span>Flat tax (25 %)</span><b>+10&nbsp;Md€</b></p><p class="ligne"><span>TVA unique (20 %)</span><b>+45&nbsp;Md€</b></p><p class="ligne"><span>Taxe patrimoine 1&nbsp;% (> 1 M€)</span><b>+35&nbsp;Md€</b></p><p class="ligne"><span>Fin des niches sociales</span><b>+50&nbsp;Md€</b></p></div>
+        <div data-type="R-"><h3>Recettes en moins</h3><p class="ligne"><span>Zéro cotisations patronales</span><b>−80&nbsp;Md€</b></p></div>
+        <div data-type="D-"><h3>Dépenses en moins</h3><p class="ligne"><span>Désindexation des retraites</span><b>+5&nbsp;Md€</b></p><p class="ligne"><span>Réforme chômage</span><b>+2&nbsp;Md€</b></p><p class="ligne"><span>Coupe budget défense</span><b>+6&nbsp;Md€</b></p><p class="ligne"><span>Désendettement éclair</span><b>0&nbsp;Md€</b></p></div>
+        <div data-type="D+"><h3>Dépenses en plus</h3><p class="ligne"><span>Revalorisation du point d’indice (+1 %)</span><b>−4&nbsp;Md€</b></p><p class="ligne"><span>SMIC de convergence</span><b>−80&nbsp;Md€</b></p></div>
+      </form>
+      <p class="petit">Montants annuels codés dans le jeu, en milliards d’euros&nbsp;: + réduit le déficit, − le creuse. La sélection de départ mêle recettes, économies et dépense nouvelle pour montrer le mécanisme&nbsp;; ce n’est pas une recommandation. Dans le jeu, une réforme adoptée l’est pour tout le mandat.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="vote" data-etape="3" aria-labelledby="t3">
+    <div class="texte">
+      <h2 id="t3">577 sièges, aucune majorité acquise</h2>
+      <p>Chaque réforme passe au vote. Elle est adoptée si les «&nbsp;pour&nbsp;» dépassent les «&nbsp;contre&nbsp;»&nbsp;; les abstentions ne comptent pas.</p>
+      <p class="champ avec-js"><label for="s-vote">Texte soumis au vote</label><select id="s-vote"></select></p>
+      <dl class="releve" id="r-vote">
+        <div><dt><i class="pastille pour"></i>Pour</dt><dd id="v-pour">213</dd></div>
+        <div><dt><i class="pastille abst"></i>Abstention</dt><dd id="v-abst">171</dd></div>
+        <div><dt><i class="pastille contre"></i>Contre</dt><dd id="v-contre">193</dd></div>
+      </dl>
+      <p class="verdict" id="v-verdict" aria-live="polite">Réforme chômage&nbsp;: adoptée.</p>
+      <p class="petit">Voix en début de mandat, rue calme. Les sièges se remplissent du premier rang vers le dernier&nbsp;: leur place ne désigne aucun camp.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="motion" data-etape="4" aria-labelledby="t4">
+    <div class="texte">
+      <h2 id="t4">Au 49.3 répond une motion de censure</h2>
+      <p>En mode expert, le levier fait passer un texte sans vote, trois fois par an au plus. Une motion de censure suit. Si elle atteint 289 voix, le gouvernement tombe et la partie s’arrête.</p>
+      <p class="champ avec-js"><label for="s-motion">Texte passé par 49.3</label><select id="s-motion"></select></p>
+      <dl class="releve">
+        <div class="fort"><dt>Voix pour la motion</dt><dd id="m-voix">142</dd></div>
+        <div><dt>Il en faut</dt><dd>289</dd></div>
+      </dl>
+      <p class="verdict" id="m-verdict" aria-live="polite">Coupe budget défense&nbsp;: le gouvernement tient.</p>
+      <p class="petit">Calcul pour un premier 49.3, rue calme. Un deuxième dans l’année, ou une rue agitée, peut ajouter des voix à la motion. La bague de laiton suit le 289<sup>e</sup> siège.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="annees" data-etape="5" aria-labelledby="t5">
+    <div class="texte">
+      <h2 id="t5">Chaque déficit s’ajoute à la dette</h2>
+      <p>À la fin de l’année, la cuve du déficit se vide dans celle de la dette. Les intérêts augmentent, puis un nouveau budget commence. Au-delà de 140&nbsp;% du PIB, la partie est perdue.</p>
+      <table>
+        <caption>Vos dossiers, année par année <span class="petit">(en&nbsp;% du PIB)</span></caption>
+        <thead><tr><th scope="col">Budget</th><th scope="col">Déficit</th><th scope="col">Dette</th><th scope="col">Rue</th></tr></thead>
+        <tbody id="tableau"><tr><th scope="row">2027</th><td>3,8</td><td>108,6</td><td>67</td></tr><tr><th scope="row">2028</th><td>4,0</td><td>109,1</td><td>67</td></tr><tr><th scope="row">2029</th><td>4,3</td><td>109,9</td><td>81</td></tr><tr><th scope="row">2030</th><td>4,7</td><td>110,9</td><td>81</td></tr><tr><th scope="row">2031</th><td>5,1</td><td>112,2</td><td>81</td></tr></tbody>
+      </table>
+      <p class="petit">La dette est celle du début d’année. Exemple avec une seule crise, en 2029.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="crise" data-etape="6" aria-labelledby="t6">
+    <div class="texte">
+      <h2 id="t6">2029&nbsp;: une crise tombe</h2>
+      <p>À chaque changement d’année, le jeu a six chances sur dix d’en déclencher une, parmi cinq. Deux réponses possibles, chacune avec un coût ou une tension.</p>
+      <p class="champ avec-js"><label for="s-crise">Carte tirée</label><select id="s-crise"></select></p>
+      <fieldset id="choix"><legend id="c-nom">L’envolée des taux, 15&nbsp;Md€ de coût immédiat</legend>
+        <label><input type="radio" name="choix" value="0" checked><span><b id="c0">Austérité immédiate</b><small id="c0d">compense 15&nbsp;Md€&nbsp;; tension en hausse chez les précaires et les fonctionnaires</small></span></label>
+        <label><input type="radio" name="choix" value="1"><span><b id="c1">Ignorer et laisser filer</b><small id="c1d">aucune compensation&nbsp;; tension en hausse chez les retraités</small></span></label>
+      </fieldset>
+      <p class="verdict" id="c-verdict" aria-live="polite">Déficit 2029&nbsp;: 4,3&nbsp;% du PIB. Rue&nbsp;: 81 sur 100.</p>
+    </div>
+  </section>
+
+  <section class="etape" id="note" data-etape="7" aria-labelledby="t7">
+    <div class="texte">
+      <h2 id="t7">Le mandat finit par une note sur 100</h2>
+      <p>Le déficit compte pour moitié. La dette, le climat social et le recours au 49.3 font le reste. Un mandat interrompu divise la note par deux.</p>
+      <dl class="releve lignes" id="lignes"><div><dt>Déficit final</dt><dd>12 / 50</dd></div><div><dt>Trajectoire de la dette</dt><dd>2 / 20</dd></div><div><dt>Climat social</dt><dd>0 / 20</dd></div><div><dt>Recours au 49.3</dt><dd>6 / 10</dd></div></dl>
+      <p class="verdict" id="n-verdict" aria-live="polite">Mandat terminé, objectif manqué&nbsp;: 20 sur 100.</p>
+      <p class="petit">Note de votre exemple. Elle juge une partie, pas une politique réelle. Rue à 95&nbsp;: explosion sociale, fin de partie.</p>
+    </div>
+  </section>
+
+  <section class="etape fin" data-etape="8" aria-labelledby="t8">
+    <div class="texte">
+      <h2 id="t8">À vous de gouverner</h2>
+      <p>Le jeu va plus loin que cette machine&nbsp;:</p>
+      <ul>
+        <li>réformes réglables de 0 à 200&nbsp;% de leur intensité&nbsp;;</li>
+        <li>dissolution, qui redistribue les sièges selon le climat&nbsp;;</li>
+        <li>parts de l’État dans sept entreprises, à vendre ou à racheter&nbsp;;</li>
+        <li>projection de la dette et comparaison internationale.</li>
+      </ul>
+      <p><a class="bouton" href="../../jeux/la-france-a-decouvert/">Jouer dans le navigateur</a></p>
+      <p>Gratuit, sans compte, sur ordinateur et téléphone.</p>
+      <p class="reserve">Modèle simplifié, à visée ludique. Ses chiffres, ses effets et ses votes sont des choix de jeu, en cours de vérification&nbsp;; ils ne prédisent rien et ne recommandent aucune politique.</p>
+      <p><a href="../../">Retour au Cosmics Store</a> · <a href="CREDITS.md">Crédits</a></p>
+    </div>
+  </section>
+</div>
+</main>
+</body>
+</html>
